@@ -49,6 +49,20 @@ The presentation profile supports projected defense slides. The publication prof
 - B: engineering system flow, Microsoft YaHei, muted pastel modules, feedback and state transitions.
 - C: source-matched journal/network figure, paper-specific typography, graph nodes/edges, sensor waveforms, pooling geometry, readout and fusion layout.
 
+## Neutral-first journal visual style
+
+For original academic figures and remakes of existing figures, use a **neutral-first, source-matched journal style as the default starting point**. This is not a universal monochrome template: transfer the actual reference paper's visual grammar when it has a justified scientific role.
+
+- Start from a white canvas, near-black text, dark neutral outlines and grayscale structural fills. Avoid assigning a different pastel panel color to every module by default.
+- Use accent color only for source-grounded scientific identities or paths (for example, a primary learned-feature path versus a separate physical guardband). Reuse the same encoding consistently. One or two accents are often enough; there is no fixed color quota.
+- Let geometry, topology, line style, spatial grouping and internal marks carry scientific meaning. Do not use color as a substitute for object type, operation or edge semantics.
+- Keep ordinary labels black/dark gray. Avoid colored headings and colored explanatory prose. Preserve essential symbols, dimensions, units and branch labels.
+- Do not flatten or rasterize a style remake. Keep tensors, nodes, edges, operators, labels and annotations as editable native/vector objects.
+- Review both the color render and a grayscale render at final placement. The figure must retain its main hierarchy, node/edge distinctions and reading path in grayscale; accent colors must also have sufficient contrast on their actual background.
+- Record the reference style anchors (background/panel treatment, outline and line-weight hierarchy, typography, fill/white-space ratio, accent-color semantics, geometry and composition). A palette swap alone is not a style transfer.
+
+The implementation checklist, style audit template and the first AstroGraph baseline are in [NEUTRAL_FIRST_JOURNAL_STYLE.md](docs/NEUTRAL_FIRST_JOURNAL_STYLE.md). Trial 38 R6 is a **candidate baseline**, not an independently accepted or release-qualified template; adapt its accents to each figure's actual science rather than copying blue/orange mechanically.
+
 ## FigureSpec
 
 The UCI Wine scatter and distribution examples test a second chemistry dataset using `specs/wine_charts_v76.json`, `python tools/build_wine_scatter.py` and `python tools/validate_wine_scatter.py`. Its source does not report physical units for the selected measurements; the numeric axes disclose this, and coded cultivars are not named varieties.
