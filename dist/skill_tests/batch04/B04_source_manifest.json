@@ -128,11 +128,20 @@
         "year": 2022,
         "doi": "10.1155/2022/4734179",
         "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/4734179",
-        "pdf_url": "https://downloads.hindawi.com/journals/cin/2022/4734179.pdf",
+        "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/PMC9581621.1.pdf",
         "license": "Creative Commons Attribution (version not stated in the publisher PDF)",
         "license_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/4734179",
         "license_evidence_url": "https://downloads.hindawi.com/journals/cin/2022/4734179.pdf",
-        "license_version_verified": false
+        "license_version_verified": false,
+        "pmc_id": "PMC9581621",
+        "pmc_version": "1",
+        "pdf_fallback_urls": [
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/PMC9581621.1.pdf",
+          "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2022/4734179",
+          "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2022/4734179"
+        ],
+        "pmc_metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/metadata/PMC9581621.1.json",
+        "pmc_xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/PMC9581621.1.xml"
       },
       "figure": {
         "number": 2,
@@ -182,10 +191,17 @@
         "year": 2025,
         "doi": "10.1001/jamanetworkopen.2025.33277",
         "publisher_url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839228",
-        "pdf_url": "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf",
+        "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf",
         "license": "CC BY",
         "license_url": "https://jamanetwork.com/pages/cc-by-license-permissions/",
-        "license_version_verified": false
+        "license_version_verified": false,
+        "pmc_id": "PMC12457977",
+        "pmc_version": "1",
+        "pdf_fallback_urls": [
+          "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf"
+        ],
+        "pmc_metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/metadata/PMC12457977.1.json",
+        "pmc_xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.xml"
       },
       "figure": {
         "number": 1,
