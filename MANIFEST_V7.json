@@ -101,7 +101,9 @@
       "tools/test_composition_plan_v2_2.py",
       "tools/validate_figure_reconstruction_v2.py",
       "tools/compare_figure_render_v2.py",
-      "tools/test_figure_reconstruction_v2.py"
+      "tools/test_figure_reconstruction_v2.py",
+      "tools/fetch_batch04_sources.py",
+      "tools/test_batch04_source_manifest.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
@@ -123,7 +125,9 @@
       "docs/R2_1_HO33_RENDERER_FAILURE.md",
       "docs/R2_1_HO33_COMPOSITION_REVIEW.md",
       "docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md",
-      "docs/R2_RECONSTRUCTION_RECORD_V2.md"
+      "docs/R2_RECONSTRUCTION_RECORD_V2.md",
+      "docs/BATCH04_CANDIDATE_SELECTION_20261129.md",
+      "docs/HO33_USER_ACCEPTANCE_20261129.md"
     ],
     "generated_outputs": [
       "dist/C01_FBG_construction_v73.pptx",
@@ -195,10 +199,12 @@
     "heldout_cases": [
       "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json",
       "dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json",
-      "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json"
+      "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json",
+      "dist/skill_tests/batch04/B04_source_manifest.json"
     ],
     "workflows": [
-      ".github/workflows/r2-heldout-ho33.yml"
+      ".github/workflows/r2-heldout-ho33.yml",
+      ".github/workflows/batch04-source-intake.yml"
     ]
   },
   "source_policy": "Do not redistribute the publisher's original graphical abstract; keep only source links and editable derivative redraws."
