@@ -175,62 +175,50 @@
       "theme": "large_language_models",
       "difficulty": "L3-L4",
       "paper": {
-        "title": "Optimizing Order Sets With a Large Language Model–Powered Multiagent System",
+        "title": "A survey on LLM-based multi-agent systems: workflow, infrastructure, and challenges",
         "authors": [
-          "Siru Liu",
-          "Sean S. Huang",
-          "Allison B. McCoy",
-          "Aileen P. Wright",
-          "Sara Horst",
-          "Adam Wright"
+          "Xinyi Li",
+          "Sai Wang",
+          "Siqi Zeng",
+          "Yu Wu",
+          "Yi Yang"
         ],
-        "venue": "JAMA Network Open",
-        "volume": 8,
-        "issue": 9,
-        "article_number": "e2533277",
-        "year": 2025,
-        "doi": "10.1001/jamanetworkopen.2025.33277",
-        "publisher_url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839228",
-        "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf",
-        "license": "CC BY",
-        "license_url": "https://jamanetwork.com/pages/cc-by-license-permissions/",
-        "license_version_verified": false,
-        "pmc_id": "PMC12457977",
-        "pmc_version": "1",
-        "pdf_fallback_urls": [
-          "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf"
-        ],
-        "pmc_metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/metadata/PMC12457977.1.json",
-        "pmc_xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.xml"
+        "venue": "Vicinagearth",
+        "volume": 1,
+        "article_number": 9,
+        "year": 2024,
+        "doi": "10.1007/s44336-024-00009-2",
+        "publisher_url": "https://link.springer.com/article/10.1007/s44336-024-00009-2",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/s44336-024-00009-2.pdf",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "figure": {
         "number": 1,
-        "caption_anchor": "Overview of the Multiagent System Architecture and Evaluation Workflow",
-        "role": "agent architecture plus evaluation workflow"
+        "caption_anchor": "Overview of the general multi-agent system",
+        "role": "unified five-module LLM multi-agent workflow"
       },
       "visual_grammar": [
-        "order-set development input",
-        "five specialized LLM agents",
-        "manager-mediated sequential turn selection and broadcast",
-        "RAG/search/API evidence tools",
-        "suggestion synthesis",
-        "two evaluation cohorts and expert rating"
+        "agent profile and subtask allocation",
+        "multimodal perception: text, image and audio",
+        "self-action: external/internal knowledge, retrieval, short/long-term memory, reasoning and planning",
+        "mutual interaction: group planning and inter-agent communication",
+        "evolution: filtered trajectories, reflection, memory update and agent/tool selection"
       ],
       "hard_checks": [
-        "five named agents remain distinct",
-        "dashed inter-agent collaboration is not confused with directed dataflow",
-        "external search/retrieval/medication verification tools retain correct attachment points",
-        "manager orchestration is distinguished from the five agents",
-        "evaluation 1 and evaluation 2 remain separate branches with correct sample counts"
+        "five functional modules (profile, perception, self-action, mutual interaction, evolution) remain distinct",
+        "text/image/audio input modalities retain separate encoders and token/embedding conversion",
+        "external knowledge, internal knowledge, retrieval, related context, short-term and long-term memory remain separate",
+        "reasoning/planning trajectories distinguish successful and rejected/invalid paths",
+        "inter-agent collaboration and group planning remain connected to the task and agent",
+        "evolution preserves feedback from trajectories, reflection, memory storage and subsequent agent/tool use"
       ],
       "source_figure_image_urls": [
-        "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9d16/12457977/4009c0ec38f4/jamanetwopen-e2533277-g001.jpg"
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png",
+        "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png"
       ],
       "source_status": "pending",
-      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf",
-      "pdf_fallback_urls": [
-        "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf"
-      ]
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf"
     },
     {
       "case_id": "B04-36",
