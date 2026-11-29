@@ -27,20 +27,42 @@
         "source_url": "https://aclanthology.org/2024.findings-acl.812.pdf",
         "figure": "Figure 1",
         "page_index_zero_based": 3,
-        "source_review": "original publisher PDF page visually checked; compact source-native two-branch structure; source bytes and crop SHA256 must be retrieved before reconstruction",
+        "source_review": "Publisher PDF and exact Figure 1 crop retrieved, hashed, and visually inspected; selected as replacement reference candidate, awaiting user review; no reconstruction accepted.",
         "license_policy": "https://aclanthology.org/faq/copyright/",
         "license": "CC BY 4.0 (ACL 2024; third-party exceptions require check)",
-        "status": "candidate_pending_user_review_and_source_intake"
+        "status": "source_retrieved_and_crop_visually_confirmed_pending_user_reference_review",
+        "source_pdf_sha256": "574de7d31e74e26521bd4e5354c4ca426393581d398c2e3501956392ebb4e2c8",
+        "source_crop_sha256": "1f8964be495f17d1c821fdd1f8f02c538e57fb56883ea71f0912ed0a7d79b962",
+        "source_crop_dimensions": [
+          1844,
+          1163
+        ],
+        "source_intake_workflow": 46283474330,
+        "source_intake_artifact": 15318734084
       }
     },
     {
       "case_number": 43,
       "old_source_id": "B04-35",
-      "status": "user_requested_revision",
+      "status": "r2_local_review_candidate",
       "rejected_revision": "R1",
       "pptx_sha256": "ce251253ba8e179ecf7f80ad87887579352b027011dff331e6ddbb2d6d38dbce",
       "png_sha256": "e2129d26b73b6a96b88b181be6176b02d92e8374d246b4c5bd48fe41a5a0f30f",
-      "required": "Keep shared Self-Action, actual typed perception objects, knowledge/memory convergence, original profile/trajectory evidence, evolution fork, source-specific artwork boundaries."
+      "required": "Keep shared Self-Action, actual typed perception objects, knowledge/memory convergence, original profile/trajectory evidence, evolution fork, source-specific artwork boundaries.",
+      "r2": {
+        "pptx_sha256": "27e18468680a3d511b81c7c6e97ea32be5fab77a70f3ed5e0c1dbd5ec21297b3",
+        "png_sha256": "2828d9b5781cff1b373e32a3914b97c2f61f2245391b0b5766de80c796f03e28",
+        "native_objects": 628,
+        "raster_pictures": 5,
+        "text_runs": 109,
+        "min_native_font_pt": 10.5,
+        "runs_under_12pt": 14,
+        "out_of_canvas_ids": [],
+        "render_host": "LibreOffice Impress PDF/PNG",
+        "review_status": "pending_user_visual_review",
+        "artifacts": "Local review deliverables; hashes are not evidence of GitHub binary upload or Office 2016 validation.",
+        "limits": "Source icon contours are editable freeforms rather than semantic components; five localized artwork crops remain raster. Local source and render reviewed; no final fidelity PASS asserted."
+      }
     },
     {
       "case_number": 44,
