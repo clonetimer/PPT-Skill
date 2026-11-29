@@ -78,14 +78,7 @@
       "figure": {
         "number": 2,
         "caption_anchor": "Framework of the proposed MBRANet model",
-        "role": "full network architecture",
-        "manual_figure_bbox_pdf_points": [
-          113,
-          369,
-          499,
-          675
-        ],
-        "manual_page_index_zero_based": 3
+        "role": "full network architecture"
       },
       "visual_grammar": [
         "residual feature extractor",
@@ -151,7 +144,7 @@
         "manual_figure_bbox_pdf_points": [
           38,
           43,
-          315,
+          580,
           262
         ]
       },
@@ -203,14 +196,7 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Overview of the general multi-agent system",
-        "role": "unified five-module LLM multi-agent workflow",
-        "manual_page_index_zero_based": 1,
-        "manual_figure_bbox_pdf_points": [
-          40,
-          380,
-          537,
-          642
-        ]
+        "role": "unified five-module LLM multi-agent workflow"
       },
       "visual_grammar": [
         "agent profile and subtask allocation",
@@ -259,14 +245,7 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Hybrid Bayesian physics-informed neural network framework and its application to prognosis of Li-ion batteries",
-        "role": "two-panel framework and engineering application",
-        "manual_figure_bbox_pdf_points": [
-          64,
-          395,
-          540,
-          575
-        ],
-        "manual_page_index_zero_based": 1
+        "role": "two-panel framework and engineering application"
       },
       "visual_grammar": [
         "heterogeneous design/testbed/history/usage inputs",
