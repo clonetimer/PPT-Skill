@@ -1,0 +1,68 @@
+name: R2.2 source-aligned HO-33 skeleton
+
+on:
+  push:
+    branches:
+      - feature/r2-1-2-ho33-source-aligned-skeleton-20261129
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-source-aligned-skeleton:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout R2.2
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install rendering dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pymupdf python-pptx jsonschema cairosvg
+      - name: Fetch and verify source PDF and original figure crop
+        run: |
+          python tools/fetch_r2_heldout_source.py --out-dir artifacts/r2_ho_33/source
+      - name: Validate source-aligned composition plan
+        run: |
+          python tools/validate_composition_plan_v2_2.py dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json
+      - name: Run R2.2 composition and rendering tests
+        run: |
+          python tools/test_composition_plan_v2_2.py
+      - name: Render source-aligned semantic skeleton
+        run: |
+          python tools/render_composition_skeleton_v2_2.py \
+            dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json \
+            --pptx artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.pptx \
+            --svg artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.svg \
+            --review-only
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(
+              url="artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.svg",
+              write_to="artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.png",
+              output_width=1920,
+          )
+          PY
+      - name: Package review materials
+        run: |
+          cp dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json artifacts/r2_ho_33/
+          cp dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json artifacts/r2_ho_33/
+          cp dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json artifacts/r2_ho_33/COMPOSITION_PLAN.json
+          cat > artifacts/r2_ho_33/REVIEW_STATUS.md <<'EOF'
+          # HO-33 R2.2 composition review
+
+          This is a source-aligned semantic composition skeleton, not a finished scientific redraw.
+          The plan remains draft. Detailed decomposition and production drawing remain blocked until the user approves the whole-figure composition.
+          It uses source-specific primitives for ICL, LoRA, RAG, multimodal fusion, the central LM hub and time-series attention.
+          EOF
+      - name: Upload R2.2 review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: R2.2-HO-33-source-aligned-review
+          path: artifacts/r2_ho_33/
+          if-no-files-found: error
+          retention-days: 30
