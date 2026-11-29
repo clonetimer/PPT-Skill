@@ -297,7 +297,7 @@
         ],
         "label": "Hybrid model components",
         "semantic_role": "model_fusion",
-        "font_size": 8,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -312,7 +312,7 @@
         ],
         "label": "Target applications\nDiagnosis & prognosis\nDesign under uncertainty\nRobust control",
         "semantic_role": "target_applications",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#F4F4F4"
       },
       {
@@ -474,7 +474,7 @@
         ],
         "label": "⊗",
         "semantic_role": "tensor_operation",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "rnn1",
@@ -488,7 +488,7 @@
         ],
         "label": "RNN",
         "semantic_role": "recurrent_node",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#F6D6D6"
       },
       {
@@ -503,7 +503,7 @@
         ],
         "label": "RNN",
         "semantic_role": "recurrent_node",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#F6D6D6"
       },
       {
@@ -518,7 +518,7 @@
         ],
         "label": "RNN",
         "semantic_role": "recurrent_node",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#F6D6D6"
       },
       {
@@ -533,7 +533,7 @@
         ],
         "label": "Blue: Principle-based\nGreen: Data-driven\nYellow: Variational Bayes\nRed: Recurrent NN\nBlack: Tensor operations",
         "semantic_role": "node_type_legend",
-        "font_size": 8,
+        "font_size": 8.5,
         "align": "left"
       },
       {
@@ -570,7 +570,7 @@
         ],
         "label": "Battery aging parameter → usage parameter; reduced-order model vs hybrid model",
         "semantic_role": "plot_axes_semantics",
-        "font_size": 7.4,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -760,7 +760,7 @@
       }
     ]
   },
-  "composition_sha256": "22d3ec348c9709b7e3eee281dbad9066cc697c78c4efeff78f0a72209cad7192",
+  "composition_sha256": "5644853989a6a71d44285119e472059678fa6b6d80eb04b6a642dfa4ff5a329b",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
