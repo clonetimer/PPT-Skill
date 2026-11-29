@@ -53,7 +53,7 @@ class CompositionPlanTests(unittest.TestCase):
         for panel in changed["composition"]["panels"]:
             panel["source_bbox_status"] = "source_verified"
         changed["composition_sha256"] = __import__("validate_composition_plan_v2").canonical_digest(changed["composition"])
-        with self.assertRaisesRegex(CompositionPlanError, "source PDF and figure crop"):
+        with self.assertRaisesRegex(CompositionPlanError, "source PDF and crop SHA-256"):
             validate_plan(changed)
 
     def test_hierarchy_must_cover_every_panel_once(self):
