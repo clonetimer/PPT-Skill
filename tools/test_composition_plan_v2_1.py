@@ -21,7 +21,7 @@ class CompositionPlanV21Tests(unittest.TestCase):
         self.assertEqual(result["status"], "draft")
         self.assertEqual(result["panels"], 6)
         self.assertEqual(result["semantic_marks"], 21)
-        self.assertEqual(result["connectors"], 11)
+        self.assertEqual(result["connectors"], 20)
         self.assertFalse(result["drawing_allowed"])
 
     def test_draft_blocks_production_drawing(self):
