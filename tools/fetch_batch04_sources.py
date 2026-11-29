@@ -216,7 +216,7 @@ def main() -> int:
                 caption_rect.x0, caption_rect.y0, caption_rect.x1, caption_rect.y1
             ]
             direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
-            if direct_image:
+            if isinstance(direct_image, dict):
                 record.update(direct_image)
                 record["page_crop_candidate"] = extract_candidate(
                     doc, page_index, caption_rect, case_dir, case_id,
