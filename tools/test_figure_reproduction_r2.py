@@ -126,20 +126,20 @@ class FigureReproductionR2Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_baseline_planner_rejects_af3_specific_triangle_operator(self):
-        """Record the pre-R2 limitation: current 12-glyph planner has no SS2D grammar."""
+        """Record the pre-R2 limitation: current 12-glyph planner has no Pairformer triangle-operator grammar."""
         source = self.root / "brief.txt"
         source.write_text("Pairformer triangle updates feed residual additions and pair-biased single attention.", encoding="utf-8")
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         brief = {
-            "schema_version": "1.0", "id": "vmamba", "title": "SS2D",
-            "claim": "Four directional scans are processed and merged.",
+            "schema_version": "1.0", "id": "af3_pairformer", "title": "Pairformer",
+            "claim": "Pair and single representations are updated through triangle operations and residual paths.",
             "intent": "reconstruct", "medium": "figure",
             "canvas": {"width_in": 12, "height_in": 4},
             "evidence": [{"id": "src", "path": "brief.txt", "sha256": digest,
                           "locator": "line 1", "kind": "user_brief"}],
-            "nodes": [{"id": "scan", "kind": "triangle_update", "label": "Triangle update",
+            "nodes": [{"id": "triangle", "kind": "triangle_update", "label": "Triangle update",
                        "params": {}, "box": [1, 1, 3, 2], "evidence": ["src"]}],
-            "edges": [], "critical_edges": ["scan_in", "scan_out"], "unknowns": [],
+            "edges": [], "critical_edges": ["pair_to_triangle", "triangle_to_residual"], "unknowns": [],
         }
         with self.assertRaisesRegex(PlanError, "Unsupported|unsupported"):
             plan_figure(brief, self.root)
