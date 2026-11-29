@@ -97,6 +97,7 @@
         "heatmap and prediction are distinct outputs"
       ],
       "source_figure_image_urls": [
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.jpg"
       ],
@@ -145,7 +146,11 @@
         "answer prediction depends on final query and candidate entity representations"
       ],
       "source_figure_image_urls": [],
-      "source_status": "pending"
+      "source_status": "pending",
+      "pdf_fallback_urls": [
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2022/4734179",
+        "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2022/4734179"
+      ]
     },
     {
       "case_id": "B04-35",
@@ -192,8 +197,14 @@
         "manager orchestration is distinguished from the five agents",
         "evaluation 1 and evaluation 2 remain separate branches with correct sample counts"
       ],
-      "source_figure_image_urls": [],
-      "source_status": "pending"
+      "source_figure_image_urls": [
+        "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9d16/12457977/4009c0ec38f4/jamanetwopen-e2533277-g001.jpg"
+      ],
+      "source_status": "pending",
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf",
+      "pdf_fallback_urls": [
+        "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf"
+      ]
     },
     {
       "case_id": "B04-36",
@@ -238,6 +249,7 @@
         "battery forecast plot and legend retain their original data semantics"
       ],
       "source_figure_image_urls": [
+        "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png"
       ],
       "source_status": "pending"
