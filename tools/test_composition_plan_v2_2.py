@@ -7,6 +7,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from PIL import Image
 
 from validate_composition_plan_v2_2 import CompositionPlanError, ROOT, canonical_digest, validate_plan
 from render_composition_skeleton_v2_2 import render_skeleton
@@ -75,7 +76,9 @@ class R22CompositionRendererTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pptx_path = Path(tmp)/"review.pptx"
             svg_path = Path(tmp)/"review.svg"
-            result = render_skeleton(self.plan, pptx_path, svg_path, review_only=True)
+            source_path = Path(tmp)/"source.png"
+            Image.new("RGB", (2198, 1192), "white").save(source_path)
+            result = render_skeleton(self.plan, pptx_path, svg_path, review_only=True, source_image_path=source_path)
             self.assertTrue(result["review_only"])
             self.assertFalse(result["drawing_allowed"])
             svg = svg_path.read_text(encoding="utf-8")
@@ -94,12 +97,16 @@ class R22CompositionRendererTests(unittest.TestCase):
             deck = Presentation(pptx_path)
             shapes = list(deck.slides[0].shapes)
             self.assertGreater(len(shapes), 140)
+            self.assertEqual(sum(1 for shape in shapes if shape.shape_type == 13), 4)
+            self.assertEqual(svg.count("data:image/png;base64,"), 4)
             self.assertTrue(pptx_path.is_file())
 
     def test_source_footer_labels_are_rendered(self):
         with tempfile.TemporaryDirectory() as tmp:
             _, svg_path = Path(tmp)/"review.pptx", Path(tmp)/"review.svg"
-            render_skeleton(self.plan, Path(tmp)/"review.pptx", svg_path, review_only=True)
+            source_path = Path(tmp)/"source.png"
+            Image.new("RGB", (2198, 1192), "white").save(source_path)
+            render_skeleton(self.plan, Path(tmp)/"review.pptx", svg_path, review_only=True, source_image_path=source_path)
             svg = svg_path.read_text(encoding="utf-8")
             self.assertIn(">Multimodal</text>", svg)
             self.assertIn(">Time-series</text>", svg)
