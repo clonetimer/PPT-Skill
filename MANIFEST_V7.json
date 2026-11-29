@@ -90,7 +90,12 @@
       "tools/validate_composition_plan_v2.py",
       "tools/test_composition_plan_v2.py",
       "tools/render_composition_skeleton_v2.py",
-      "tools/test_composition_skeleton_v2.py"
+      "tools/test_composition_skeleton_v2.py",
+      "tools/validate_composition_plan_v2_1.py",
+      "tools/render_composition_skeleton_v2_1.py",
+      "tools/test_composition_plan_v2_1.py",
+      "tools/test_composition_skeleton_v2_1.py",
+      "tools/fetch_r2_heldout_source.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
@@ -108,7 +113,9 @@
       "docs/SCIENTIFIC_FIGURE_V76_COMPLETION_AUDIT.md",
       "docs/Q03_NATURE_PUBLICATION_CAPTION.md",
       "docs/R2_HELDOUT_FAILURE_AF3_FIG2.md",
-      "docs/R2_IMPLEMENTATION_FREEZE_20261129.md"
+      "docs/R2_IMPLEMENTATION_FREEZE_20261129.md",
+      "docs/R2_1_HO33_RENDERER_FAILURE.md",
+      "docs/R2_1_HO33_COMPOSITION_REVIEW.md"
     ],
     "generated_outputs": [
       "dist/C01_FBG_construction_v73.pptx",
@@ -158,7 +165,8 @@
       "specs/chart_spec_v76.schema.json",
       "specs/research_figure_benchmark_v76.json",
       "specs/output_profiles_v76.json",
-      "specs/composition_plan_v2.schema.json"
+      "specs/composition_plan_v2.schema.json",
+      "specs/composition_plan_v2_1.schema.json"
     ],
     "source_data": [
       "data/README.md",
@@ -173,6 +181,13 @@
     ],
     "evidence": [
       "evidence/heldout/AF3_Figure2_source.md"
+    ],
+    "heldout_cases": [
+      "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json",
+      "dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json"
+    ],
+    "workflows": [
+      ".github/workflows/r2-heldout-ho33.yml"
     ]
   },
   "source_policy": "Do not redistribute the publisher's original graphical abstract; keep only source links and editable derivative redraws."
