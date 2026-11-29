@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clonetimer/PPT-Skill/specs/composition_plan_v2.schema.json",
+  "title": "Composition-first scientific figure planning contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "figure_id",
+    "source",
+    "canvas",
+    "composition",
+    "composition_sha256",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "figure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "locator",
+        "source_pdf_sha256",
+        "source_crop_sha256",
+        "source_verified"
+      ],
+      "properties": {
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_pdf_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_crop_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "aspect_ratio"
+      ],
+      "properties": {
+        "aspect_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": [
+        "archetype",
+        "reading_order",
+        "panels",
+        "visual_hierarchy",
+        "negative_space_regions",
+        "alignment_rules",
+        "connector_corridors"
+      ],
+      "properties": {
+        "archetype": {
+          "enum": [
+            "single_field",
+            "multi_panel_grid",
+            "multi_panel_asymmetric",
+            "layered_mechanism",
+            "spatial_scientific_scene",
+            "quantitative_composite"
+          ]
+        },
+        "reading_order": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "bbox_norm",
+              "purpose",
+              "primary_claim",
+              "priority",
+              "density_target",
+              "alignment_group",
+              "source_bbox_status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bbox_norm": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "primary_claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "density_target": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "alignment_group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_bbox_status": {
+                "enum": [
+                  "source_verified",
+                  "estimated_unverified",
+                  "not_applicable"
+                ]
+              }
+            }
+          }
+        },
+        "visual_hierarchy": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "tertiary"
+          ],
+          "properties": {
+            "primary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "secondary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tertiary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "negative_space_regions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "alignment_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "connector_corridors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "composition_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "reviewer",
+        "review_date",
+        "evidence",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
