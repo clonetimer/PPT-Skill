@@ -44,7 +44,7 @@ class CompositionSkeletonV21Tests(unittest.TestCase):
             first_panel_x = float(rects[1].attrib["x"])
             self.assertGreater(first_panel_width, 500)
             self.assertGreater(first_panel_x, 4)
-            self.assertEqual(len(root.findall("svg:polyline", ns)), 11)
+            self.assertEqual(len(root.findall("svg:polyline", ns)), 20)
 
             deck = Presentation(pptx_path)
             shapes = list(deck.slides[0].shapes)
