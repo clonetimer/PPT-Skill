@@ -146,7 +146,14 @@
       "figure": {
         "number": 2,
         "caption_anchor": "Overview of our approach",
-        "role": "multi-panel method architecture"
+        "role": "multi-panel method architecture",
+        "manual_page_index_zero_based": 4,
+        "manual_figure_bbox_pdf_points": [
+          38,
+          43,
+          315,
+          262
+        ]
       },
       "visual_grammar": [
         "question and candidate subgraph retrieval",
@@ -196,7 +203,8 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Overview of the general multi-agent system",
-        "role": "unified five-module LLM multi-agent workflow"
+        "role": "unified five-module LLM multi-agent workflow",
+        "manual_page_index_zero_based": 1
       },
       "visual_grammar": [
         "agent profile and subtask allocation",
