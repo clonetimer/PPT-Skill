@@ -75,10 +75,10 @@ Before recursive decomposition, the low-detail skeleton must preserve the source
 - Every high-level panel must show its characteristic visual primitive: e.g. prompt/agent roles, parallel low-rank branches, database-query-retrieval grouping, modality-specific encoders and alignment matrix, a central hub, or a repeated attention/normalization stack.
 - Avoid generic rectangle substitution. Use distinct native PowerPoint primitives and connectors. Raster assets are reserved for source imagery/logos that cannot be faithfully represented as native geometry; document every such editability boundary.
 - The skeleton must expose major intra-panel routes as well as inter-panel convergence. Review both the full-page hierarchy and the scientific organization within each panel.
-- Render a draft only in review-only mode: `python tools/render_composition_skeleton_v2_2.py plan.json --pptx composition.pptx --svg composition.svg --review-only`.
+- Render a draft only in review-only mode: `python tools/render_composition_skeleton_v2_2.py plan.json --pptx composition.pptx --svg composition.svg --review-only --source-image source/figure.jpeg`. If a source-crop mark exists, the original verified image is required and the crop bounds must be recorded in the plan.
 - A passed renderer test is evidence of geometry and object construction only. It does not mean the academic composition has been approved.
 
-HO-33 R2.2 records the six source-aligned panels, 57 semantic marks and 34 typed routes in `dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json`. Its status remains `draft` until the user approves the whole-figure composition. See `docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md`.
+HO-33 R2.2 records the six source-aligned panels, 64 semantic marks and 35 typed routes, including four explicitly mapped source-crop logo assets in `dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json`. Its status remains `draft` until the user approves the whole-figure composition. See `docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md`.
 
 ## Scope
 
