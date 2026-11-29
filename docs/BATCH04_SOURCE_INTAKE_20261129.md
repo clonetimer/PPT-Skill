@@ -12,7 +12,7 @@ All four original PDFs were retrieved, their SHA-256 values frozen, and the targ
 | B04-33 | MBRANet Figure 2 | 3 | `c50fd91ace04836ea2e91b394f4e715a1b1461cb4e9e117bd0bd0d3f387e6231` | `a569344dac61d9113f452ea5184ebe13ed9f5e66eee1381a4f91494dd0a990a4` | 1772 × 973 |
 | B04-34 | Edge-Aware GNN Figure 2 | 4 | `87b0c4f2ede0a8df86e4d1576274fb8b13938164e2e6b462e0e38a73cd81ea71` | `d0ba38a97ab1e866ce47e2ddc830ee5fc33bcbb1411b2007801f64d6f6f39700` | 2168 × 1492 |
 | B04-35 | LLM multi-agent survey Figure 1 | 1 | `c39a7abf36a6df397138177cde5fe7015f120a9670438e91e357c6e1031555ce` | `918b32f4456c10027f9e492218221b1751aeb640fcfae4ce62721be92a51a848` | 1946 × 1141 |
-| B04-36 | Hybrid Bayesian PINN Figure 1 | 1 | `0303d072aec5fc6e48b4c487b8ceba7d20c0008512523c3177df627201c5ab69` | `d9831c20a7854fed242105806da5094e6ce1e6d2188cb45` | 2010 × 824 |
+| B04-36 | Hybrid Bayesian PINN Figure 1 | 1 | `0303d072aec5fc6e48b4c487b8ceba7d20c0008512523c3177df627201c5ab69` | `d9831c20a7854fed242105806da5094e6ce4a78b86e11d594a134e3d2188cb45` | 2010 × 824 |
 
 ## Extraction decisions
 
