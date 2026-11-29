@@ -1,0 +1,246 @@
+{
+  "schema_version": "batch04-source-intake.v1",
+  "batch_id": "B04",
+  "status": "candidate_locked_source_intake_pending",
+  "exclusion_scope": {
+    "cases": "01-32",
+    "additional_samples": [
+      "NN-01",
+      "NN-02",
+      "NN-03",
+      "NN-04",
+      "HO-33"
+    ],
+    "negative_samples": [
+      "AlphaFold 3 Figure 2"
+    ],
+    "known_prior_sources": [
+      "Deformable CNN",
+      "EdgeConv",
+      "Neural ODE",
+      "DeepONet",
+      "Swin",
+      "STN",
+      "SENet",
+      "MobileNets",
+      "ShuffleNet",
+      "ResNet",
+      "GVP",
+      "OpenVINS B-spline",
+      "GIN multi-task",
+      "Dual-branch attention",
+      "UCFNet",
+      "AWTA-ELCNN",
+      "Spacecraft dual-attention network",
+      "PINN",
+      "Reaction wheel model",
+      "Feature-weighted random forest",
+      "DenseNet",
+      "Yu & Koltun dilated convolution",
+      "Mask R-CNN",
+      "ESPCN",
+      "Feature Pyramid Networks",
+      "V2V-PoseNet",
+      "Graph RAG train-bogie diagnosis",
+      "LLM-TSFD",
+      "MultiCogniGraph",
+      "Random Forest + Model-Based Hybrid Satellite Attitude Fault Diagnosis",
+      "Wide ResNet variants component holdout",
+      "Mamba component trial",
+      "Swin Transformer component trial"
+    ],
+    "note": "Case 21 title was not recoverable from the archived summary; its documented diagram type (fault detection/isolation with Y/N branching, three decision trees and majority voting) is included in the exclusion review."
+  },
+  "cases": [
+    {
+      "case_id": "B04-33",
+      "theme": "neural_networks",
+      "difficulty": "L3-L4",
+      "paper": {
+        "title": "Automated thorax disease diagnosis using multi-branch residual attention network",
+        "authors": [
+          "Dongfang Li",
+          "Hua Huo",
+          "Shupei Jiao",
+          "Xiaowei Sun",
+          "Shuya Chen"
+        ],
+        "venue": "Scientific Reports",
+        "volume": 14,
+        "article_number": 11865,
+        "year": 2024,
+        "doi": "10.1038/s41598-024-62813-6",
+        "publisher_url": "https://www.nature.com/articles/s41598-024-62813-6",
+        "pdf_url": "https://www.nature.com/articles/s41598-024-62813-6.pdf",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "figure": {
+        "number": 2,
+        "caption_anchor": "Framework of the proposed MBRANet model",
+        "role": "full network architecture"
+      },
+      "visual_grammar": [
+        "residual feature extractor",
+        "coordinate-attention insertion",
+        "four-scale feature maps",
+        "FPN top-down/lateral fusion",
+        "multi-branch CSRA classifier",
+        "weighted decision fusion",
+        "lesion heatmap and final prediction"
+      ],
+      "hard_checks": [
+        "F1-F4 scale identity and order",
+        "top-down FPN edges and element-wise fusion nodes",
+        "all MFC/CSRA branches preserved",
+        "branch outputs y1-y4 and final y_final preserved",
+        "heatmap and prediction are distinct outputs"
+      ],
+      "source_figure_image_urls": [
+        "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
+        "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.jpg"
+      ],
+      "source_status": "pending"
+    },
+    {
+      "case_id": "B04-34",
+      "theme": "knowledge_graphs",
+      "difficulty": "L3-L4",
+      "paper": {
+        "title": "Edge-Aware Graph Neural Network for Multi-Hop Path Reasoning over Knowledge Base",
+        "authors": [
+          "Yanan Zhang",
+          "Li Jin",
+          "Xiaoyu Li",
+          "Hongqi Wang"
+        ],
+        "venue": "Computational Intelligence and Neuroscience",
+        "volume": 2022,
+        "article_number": 4734179,
+        "year": 2022,
+        "doi": "10.1155/2022/4734179",
+        "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/4734179",
+        "pdf_url": "https://downloads.hindawi.com/journals/cin/2022/4734179.pdf",
+        "license": "Creative Commons Attribution (version not stated in the publisher PDF)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "figure": {
+        "number": 2,
+        "caption_anchor": "Overview of our approach",
+        "role": "multi-panel method architecture"
+      },
+      "visual_grammar": [
+        "question and candidate subgraph retrieval",
+        "query-node insertion and query-graph construction",
+        "LSTM query encoder and node/edge embeddings",
+        "multi-hop graph update",
+        "query-aware edge attention and node/edge state updates",
+        "answer scoring"
+      ],
+      "hard_checks": [
+        "question node q must connect to topic entity",
+        "entity nodes and predicate edges remain distinct node/edge types",
+        "graph update must update entity, query and relation representations",
+        "hop order and recurrent states preserved",
+        "answer prediction depends on final query and candidate entity representations"
+      ],
+      "source_figure_image_urls": [],
+      "source_status": "pending"
+    },
+    {
+      "case_id": "B04-35",
+      "theme": "large_language_models",
+      "difficulty": "L3-L4",
+      "paper": {
+        "title": "Optimizing Order Sets With a Large Language Model–Powered Multiagent System",
+        "authors": [
+          "Siru Liu",
+          "Sean S. Huang",
+          "Allison B. McCoy",
+          "Aileen P. Wright",
+          "Sara Horst",
+          "Adam Wright"
+        ],
+        "venue": "JAMA Network Open",
+        "volume": 8,
+        "issue": 9,
+        "article_number": "e2533277",
+        "year": 2025,
+        "doi": "10.1001/jamanetworkopen.2025.33277",
+        "publisher_url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839228",
+        "pdf_url": "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf",
+        "license": "CC BY",
+        "license_url": "https://jamanetwork.com/pages/cc-by-license-permissions/"
+      },
+      "figure": {
+        "number": 1,
+        "caption_anchor": "Overview of the Multiagent System Architecture and Evaluation Workflow",
+        "role": "agent architecture plus evaluation workflow"
+      },
+      "visual_grammar": [
+        "order-set development input",
+        "five specialized LLM agents",
+        "manager-mediated sequential turn selection and broadcast",
+        "RAG/search/API evidence tools",
+        "suggestion synthesis",
+        "two evaluation cohorts and expert rating"
+      ],
+      "hard_checks": [
+        "five named agents remain distinct",
+        "dashed inter-agent collaboration is not confused with directed dataflow",
+        "external search/retrieval/medication verification tools retain correct attachment points",
+        "manager orchestration is distinguished from the five agents",
+        "evaluation 1 and evaluation 2 remain separate branches with correct sample counts"
+      ],
+      "source_figure_image_urls": [],
+      "source_status": "pending"
+    },
+    {
+      "case_id": "B04-36",
+      "theme": "mathematical_physics_fusion",
+      "difficulty": "L4",
+      "paper": {
+        "title": "A framework for Li-ion battery prognosis based on hybrid Bayesian physics-informed neural networks",
+        "authors": [
+          "Renato G. Nascimento",
+          "Felipe A. C. Viana",
+          "Matteo Corbetta",
+          "Chetan S. Kulkarni"
+        ],
+        "venue": "Scientific Reports",
+        "volume": 13,
+        "article_number": 13856,
+        "year": 2023,
+        "doi": "10.1038/s41598-023-33018-0",
+        "publisher_url": "https://www.nature.com/articles/s41598-023-33018-0",
+        "pdf_url": "https://www.nature.com/articles/s41598-023-33018-0.pdf",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "figure": {
+        "number": 1,
+        "caption_anchor": "Hybrid Bayesian physics-informed neural network framework and its application to prognosis of Li-ion batteries",
+        "role": "two-panel framework and engineering application"
+      },
+      "visual_grammar": [
+        "heterogeneous design/testbed/history/usage inputs",
+        "hybrid graph of principle-based, deep-learning and variational-Bayesian nodes",
+        "directed equation/data dependencies",
+        "battery prognostics deployment and outputs",
+        "RNN-based state update with tensor operations",
+        "uncertainty decomposition and forecast plot"
+      ],
+      "hard_checks": [
+        "physics-derived, data-driven and variational-Bayesian node types remain visually distinct",
+        "input sources and target applications remain separate groups",
+        "RNN recurrence and tensor operations retain direction",
+        "uncertainty types are not collapsed into one generic confidence band",
+        "battery forecast plot and legend retain their original data semantics"
+      ],
+      "source_figure_image_urls": [
+        "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png"
+      ],
+      "source_status": "pending"
+    }
+  ]
+}
