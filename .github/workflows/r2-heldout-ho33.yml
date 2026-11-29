@@ -1,9 +1,9 @@
-name: R2 held-out composition skeleton — HO-33
+name: R2.1 held-out composition skeleton — HO-33
 
 on:
   push:
     branches:
-      - feature/r2-heldout-trial33-large-models-phm-20261129
+      - feature/r2-1-composition-skeleton-visual-fidelity-20261129
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ jobs:
   build-composition-skeleton:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout frozen R2 implementation and HO-33 plan
+      - name: Checkout R2.1 and HO-33 plan
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,16 +26,20 @@ jobs:
       - name: Fetch and verify original source PDF and figure crop
         run: |
           python tools/fetch_r2_heldout_source.py --out-dir artifacts/r2_ho_33/source
-      - name: Validate frozen composition plan
+      - name: Validate semantic composition plan
         run: |
-          python tools/validate_composition_plan_v2.py dist/skill_tests/heldout_cases/R2_HO_33_composition_plan.json
-      - name: Render low-detail composition skeleton only
+          python tools/validate_composition_plan_v2_1.py dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json
+      - name: Run R2.1 mutation and render tests
         run: |
-          python tools/render_composition_skeleton_v2.py \
-            dist/skill_tests/heldout_cases/R2_HO_33_composition_plan.json \
+          python tools/test_composition_plan_v2_1.py
+          python tools/test_composition_skeleton_v2_1.py
+      - name: Render semantic composition skeleton in review-only mode
+        run: |
+          python tools/render_composition_skeleton_v2_1.py \
+            dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json \
             --pptx artifacts/r2_ho_33/R2_HO_33_composition_skeleton.pptx \
             --svg artifacts/r2_ho_33/R2_HO_33_composition_skeleton.svg \
-            --allow-rejected
+            --review-only
           python - <<'PY'
           import cairosvg
           cairosvg.svg2png(
@@ -46,19 +50,20 @@ jobs:
           PY
       - name: Package review materials
         run: |
-          cp dist/skill_tests/heldout_cases/R2_HO_33_composition_plan.json artifacts/r2_ho_33/
+          cp dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json artifacts/r2_ho_33/
           cp dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json artifacts/r2_ho_33/
+          cp docs/R2_1_HO33_RENDERER_FAILURE.md artifacts/r2_ho_33/
           cat > artifacts/r2_ho_33/REVIEW_STATUS.md <<'EOF'
-          # R2-HO-33 composition review
+          # R2.1-HO-33 composition review
 
-          This artifact is a low-detail composition skeleton, not a finished scientific redraw.
-          The plan status is draft and drawing_allowed is false. Detailed decomposition and full redraw remain blocked until the whole-figure composition is approved.
-          The original source crop is supplied unchanged with CC BY 4.0 attribution in the provenance record.
+          This is a semantic, low-detail composition skeleton, not a finished scientific redraw.
+          The plan is draft and drawing_allowed is false. Detailed decomposition and full redraw remain blocked until the whole-figure composition is approved.
+          The source crop is unchanged and distributed with CC BY 4.0 attribution.
           EOF
       - name: Upload composition review packet
         uses: actions/upload-artifact@v4
         with:
-          name: R2-HO-33-composition-review
+          name: R2.1-HO-33-composition-review
           path: artifacts/r2_ho_33/
           if-no-files-found: error
           retention-days: 30
