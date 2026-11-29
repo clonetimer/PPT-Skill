@@ -88,7 +88,9 @@
       "tools/build_deck_benchmark.py",
       "tools/validate_deck_benchmark.py",
       "tools/validate_composition_plan_v2.py",
-      "tools/test_composition_plan_v2.py"
+      "tools/test_composition_plan_v2.py",
+      "tools/render_composition_skeleton_v2.py",
+      "tools/test_composition_skeleton_v2.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
