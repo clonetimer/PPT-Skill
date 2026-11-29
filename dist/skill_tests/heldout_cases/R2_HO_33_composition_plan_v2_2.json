@@ -203,7 +203,8 @@
       "Within RAG, the RAG group heading and its internal rule remain distinct from the database, query-generation and retrieved-data sub-stages.",
       "Within the multimodal alignment region, the Alignment heading sits above the matrix and Concatenate sits below it; these labels must not overlap the matrix.",
       "The time-series left pipeline remains a narrow vertical column, separated from the right-side attention stack; the repeated stack must not overlap Signal/Condition, patching, embedding or prediction boxes.",
-      "The PHM task outputs are enclosed in the source-style bordered output region beneath the central LM hub."
+      "The PHM task outputs are enclosed in the source-style bordered output region beneath the central LM hub.",
+      "The four central LM-family logos are preserved as small unchanged source-image crops; surrounding oval, labels, routes and PHM task output remain native PowerPoint objects."
     ],
     "skeleton_marks": [
       {
@@ -771,66 +772,6 @@
         "stroke_width": 1.8
       },
       {
-        "id": "hub_model_1",
-        "panel_id": "panel_lm_hub",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.435,
-          0.565,
-          0.04,
-          0.05
-        ],
-        "label": "M1",
-        "semantic_role": "model_family",
-        "font_size": 5.6,
-        "fill": "#EAF2FF"
-      },
-      {
-        "id": "hub_model_2",
-        "panel_id": "panel_lm_hub",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.525,
-          0.565,
-          0.04,
-          0.05
-        ],
-        "label": "M2",
-        "semantic_role": "model_family",
-        "font_size": 5.6,
-        "fill": "#F0ECFF"
-      },
-      {
-        "id": "hub_model_3",
-        "panel_id": "panel_lm_hub",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.435,
-          0.645,
-          0.04,
-          0.05
-        ],
-        "label": "M3",
-        "semantic_role": "model_family",
-        "font_size": 5.6,
-        "fill": "#F5F5F5"
-      },
-      {
-        "id": "hub_model_4",
-        "panel_id": "panel_lm_hub",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.525,
-          0.645,
-          0.04,
-          0.05
-        ],
-        "label": "M4",
-        "semantic_role": "model_family",
-        "font_size": 5.6,
-        "fill": "#E8F6FF"
-      },
-      {
         "id": "hub_lms_label",
         "panel_id": "panel_lm_hub",
         "kind": "text",
@@ -1127,6 +1068,94 @@
         "label": "Concatenate",
         "semantic_role": "concatenation_label",
         "font_size": 6.8
+      },
+      {
+        "id": "hub_logo_1",
+        "panel_id": "panel_lm_hub",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.439,
+          0.5696,
+          0.0341,
+          0.0587
+        ],
+        "label": "",
+        "semantic_role": "source_model_logo",
+        "source_bbox_px": [
+          965,
+          679,
+          1040,
+          749
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "source_figure_1"
+      },
+      {
+        "id": "hub_logo_2",
+        "panel_id": "panel_lm_hub",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.5255,
+          0.5654,
+          0.0341,
+          0.0587
+        ],
+        "label": "",
+        "semantic_role": "source_model_logo",
+        "source_bbox_px": [
+          1155,
+          674,
+          1230,
+          749
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "source_figure_1"
+      },
+      {
+        "id": "hub_logo_3",
+        "panel_id": "panel_lm_hub",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.439,
+          0.6535,
+          0.0341,
+          0.0671
+        ],
+        "label": "",
+        "semantic_role": "source_model_logo",
+        "source_bbox_px": [
+          965,
+          779,
+          1040,
+          859
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "source_figure_1"
+      },
+      {
+        "id": "hub_logo_4",
+        "panel_id": "panel_lm_hub",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.5255,
+          0.6535,
+          0.0364,
+          0.0671
+        ],
+        "label": "",
+        "semantic_role": "source_model_logo",
+        "source_bbox_px": [
+          1155,
+          779,
+          1235,
+          859
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "source_figure_1"
       }
     ],
     "connectors": [
@@ -1753,7 +1782,8 @@
     "Multimodal uses three differently colored trapezoidal encoders, thin embedding bars, a brace, dashed alignment matrix, concatenation bars and a tapered LM glyph.",
     "Time-series uses a vertical tokenization/embedding/prediction path alongside a dashed repeated attention and add/layer-normalization stack.",
     "Connectors are thin, mostly orthogonal or short direct routes; the five method-family arrows converge on the central oval.",
-    "White background, dark neutral outlines and restrained source-semantic pastel fills; no generic card shadows or decorative panels."
+    "White background, dark neutral outlines and restrained source-semantic pastel fills; no generic card shadows or decorative panels.",
+    "The four model-family logos inside the central oval are retained as unchanged crops from the source figure; only these complex logo assets are raster, while the hub geometry and all labels remain native."
   ],
   "review": {
     "status": "draft",
@@ -1768,5 +1798,5 @@
       "Awaiting user review of the source-aligned semantic skeleton before detailed recursive decomposition."
     ]
   },
-  "composition_sha256": "e685fef3a0737da1bbdd994d8ee176853c2567ee1feb0d9c4254d4ecfbbddc7e"
+  "composition_sha256": "dbe92b3b74d2582a214692ad33717555dffa313d0cf8925601743184c6bf7691"
 }
