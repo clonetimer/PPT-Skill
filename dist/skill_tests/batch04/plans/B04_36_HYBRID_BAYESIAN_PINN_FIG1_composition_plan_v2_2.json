@@ -33,8 +33,8 @@
           0.31,
           0.96
         ],
-        "purpose": "Panel (a): hybrid Bayesian physics-informed framework",
-        "primary_claim": "Panel (a): hybrid Bayesian physics-informed framework",
+        "purpose": "(a) Hybrid Bayesian physics-informed framework",
+        "primary_claim": "(a) Hybrid Bayesian physics-informed framework",
         "priority": 1,
         "density_target": "high",
         "alignment_group": "left_framework",
@@ -50,8 +50,8 @@
           0.65,
           0.49
         ],
-        "purpose": "Panel (b): Li-ion battery prognosis application",
-        "primary_claim": "Panel (b): Li-ion battery prognosis application",
+        "purpose": "(b) Li-ion battery prognosis application",
+        "primary_claim": "(b) Li-ion battery prognosis application",
         "priority": 1,
         "density_target": "high",
         "alignment_group": "right_application",
@@ -730,7 +730,7 @@
       }
     ]
   },
-  "composition_sha256": "b6cca42b32e2dd2a3306471836725d1fe3b54219eb58c4d5eca764942692db88",
+  "composition_sha256": "91e6e79586c44dd325ec10abb03a0e6f4aa75f6cf5981879f7840f236e648f9d",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
