@@ -225,7 +225,7 @@
         ],
         "label": "Thought\nDecompose goal and choose next action",
         "semantic_role": "group_planning_thought",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -240,7 +240,7 @@
         ],
         "label": "Action\nRetrieve / interact / execute",
         "semantic_role": "group_planning_action",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -255,7 +255,7 @@
         ],
         "label": "Observation\nCheck response and environment",
         "semantic_role": "group_planning_observation",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -270,7 +270,7 @@
         ],
         "label": "Reflection\nRevise answer from evidence",
         "semantic_role": "group_planning_reflection",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -313,7 +313,7 @@
         ],
         "label": "Text",
         "semantic_role": "modality_label",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "perception_image",
@@ -340,7 +340,7 @@
         ],
         "label": "Image",
         "semantic_role": "modality_label",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "perception_audio",
@@ -367,7 +367,7 @@
         ],
         "label": "Audio",
         "semantic_role": "modality_label",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "perception_vector",
@@ -381,7 +381,7 @@
         ],
         "label": "Vector /\nEmbedding",
         "semantic_role": "perception_embedding",
-        "font_size": 7.2,
+        "font_size": 8.5,
         "fill": "#E4EAF8"
       },
       {
@@ -446,7 +446,7 @@
         ],
         "label": "Profile\nName · Description\nIntention / role",
         "semantic_role": "agent_profile_card",
-        "font_size": 8.2,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -506,7 +506,7 @@
         ],
         "label": "External DB",
         "semantic_role": "external_knowledge",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "internal_knowledge",
@@ -520,7 +520,7 @@
         ],
         "label": "Internal",
         "semantic_role": "internal_knowledge",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "related_context",
@@ -534,7 +534,7 @@
         ],
         "label": "Related\ncontext",
         "semantic_role": "retrieved_context",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "retrieval_label",
@@ -548,7 +548,7 @@
         ],
         "label": "Retrieval / grounding",
         "semantic_role": "retrieval_process",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -578,7 +578,7 @@
         ],
         "label": "Short-term",
         "semantic_role": "short_term_memory",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "long_memory",
@@ -592,7 +592,7 @@
         ],
         "label": "Long-term",
         "semantic_role": "long_term_memory",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "history_memory",
@@ -606,7 +606,7 @@
         ],
         "label": "History\nexperience",
         "semantic_role": "episodic_memory",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -651,7 +651,7 @@
         ],
         "label": "Trajectory A\nAction\nObservation\nThought\nReward: 1.0\n✓ Successful",
         "semantic_role": "successful_trajectory",
-        "font_size": 7.2,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -666,7 +666,7 @@
         ],
         "label": "Trajectory B\nAction\nObservation\nThought\nReward: 0.0\n× Rejected",
         "semantic_role": "failed_trajectory",
-        "font_size": 7.2,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       },
       {
@@ -711,7 +711,7 @@
         ],
         "label": "Memory",
         "semantic_role": "evolved_memory",
-        "font_size": 6.8
+        "font_size": 8.5
       },
       {
         "id": "filtered_trajectories",
@@ -725,7 +725,7 @@
         ],
         "label": "Filtered\ntrajectories",
         "semantic_role": "filtered_trajectories",
-        "font_size": 6.6
+        "font_size": 8.5
       },
       {
         "id": "reflection_agent",
@@ -739,7 +739,7 @@
         ],
         "label": "Reflection",
         "semantic_role": "reflection_agent",
-        "font_size": 6.6
+        "font_size": 8.5
       },
       {
         "id": "storage",
@@ -753,7 +753,7 @@
         ],
         "label": "Storage",
         "semantic_role": "memory_storage",
-        "font_size": 6.6
+        "font_size": 8.5
       },
       {
         "id": "agent_tool_selection",
@@ -767,7 +767,7 @@
         ],
         "label": "Suitable agents / tools\nPlan · Tool · Reflect\nOther Agent",
         "semantic_role": "agent_tool_selection",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#FFFFFF"
       }
     ],
@@ -1009,10 +1009,78 @@
             0.84
           ]
         ]
+      },
+      {
+        "id": "text_to_embedding",
+        "from_panel": "perception",
+        "to_panel": "perception",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.38,
+            0.12
+          ],
+          [
+            0.555,
+            0.12
+          ]
+        ]
+      },
+      {
+        "id": "image_to_embedding",
+        "from_panel": "perception",
+        "to_panel": "perception",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.46,
+            0.12
+          ],
+          [
+            0.555,
+            0.12
+          ]
+        ]
+      },
+      {
+        "id": "audio_to_embedding",
+        "from_panel": "perception",
+        "to_panel": "perception",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.55,
+            0.12
+          ],
+          [
+            0.555,
+            0.12
+          ]
+        ]
+      },
+      {
+        "id": "embedding_to_tokens",
+        "from_panel": "perception",
+        "to_panel": "perception",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.59,
+            0.155
+          ],
+          [
+            0.59,
+            0.16
+          ]
+        ]
       }
     ]
   },
-  "composition_sha256": "fec7445f2636191f8a8aa3b07bad1ecf1518a4735c015d514492b2aa35c3d059",
+  "composition_sha256": "9a7857e5add582f267c4ac8f6ee720d12cc416660b65312558fe2cb872a5fab8",
   "source_style_anchors": [
     "Five pastel functional regions with unequal sizes; avoid a uniform card grid.",
     "Mutual Interaction uses an original illustrated task scene and a detailed group-planning trace.",
