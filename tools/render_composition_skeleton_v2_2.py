@@ -188,6 +188,7 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
     height = width / plan["canvas"]["aspect_ratio"]
     comp = plan["composition"]
     panels = {p["id"]:p for p in comp["panels"]}
+    source_image = Image.open(source_image_path).convert("RGB") if source_image_path else None
     prs=Presentation()
     prs.slide_width=Inches(width)
     prs.slide_height=Inches(height)
