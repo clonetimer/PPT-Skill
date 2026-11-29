@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Fetch B04 source PDFs and produce reviewable figure-crop candidates.
+
+A crop produced here is a candidate until the figure bounds and embedded assets
+are manually checked against the publisher page. PDF and crop hashes are separate.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import fitz
+from PIL import Image
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "dist/skill_tests/batch04/B04_source_manifest.json"
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "PPT-Skill-B04/1.0 (academic figure reproduction; source attribution retained)"},
+    )
+    with urllib.request.urlopen(request, timeout=90) as response:
+        data = response.read()
+        content_type = response.headers.get("Content-Type", "")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError(f"expected PDF bytes from {url}, got content-type={content_type!r}")
+    return data
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+def locate_caption(doc: fitz.Document, anchor: str):
+    needle = norm(anchor)
+    for page_index, page in enumerate(doc):
+        page_text = norm(page.get_text("text"))
+        if needle in page_text:
+            rects = page.search_for(anchor)
+            if rects:
+                return page_index, min(rects, key=lambda r: (r.y0, r.x0))
+            # Text may be split across lines; use the caption block that contains
+            # the longest token sequence from the anchor.
+            blocks = page.get_text("blocks")
+            tokens = [t for t in needle.split(" ") if len(t) > 4]
+            candidates = []
+            for block in blocks:
+                block_text = norm(block[4])
+                score = sum(token in block_text for token in tokens)
+                if score >= max(2, int(len(tokens) * 0.6)):
+                    candidates.append((score, fitz.Rect(block[:4])))
+            if candidates:
+                return page_index, max(candidates, key=lambda item: item[0])[1]
+    return None, None
+
+
+def extract_candidate(doc: fitz.Document, page_index: int, caption_rect: fitz.Rect, out_dir: Path, case_id: str):
+    page = doc[page_index]
+    candidates = []
+    for image_info in page.get_images(full=True):
+        xref = image_info[0]
+        for rect in page.get_image_rects(xref):
+            if rect.width >= 120 and rect.height >= 60 and rect.y1 <= caption_rect.y0 + 4:
+                candidates.append((rect.width * rect.height, xref, rect))
+    if candidates:
+        _, xref, rect = max(candidates, key=lambda item: item[0])
+        image_info = doc.extract_image(xref)
+        image_bytes = image_info["image"]
+        ext = image_info.get("ext", "bin")
+        path = out_dir / f"{case_id}_figure_candidate.{ext}"
+        path.write_bytes(image_bytes)
+        return {
+            "path": str(path),
+            "sha256": sha256(image_bytes),
+            "extraction_method": "largest_embedded_image_xobject_above_caption",
+            "image_xref": xref,
+            "figure_bbox_pdf_points": [rect.x0, rect.y0, rect.x1, rect.y1],
+            "crop_status": "candidate_unreviewed",
+        }
+
+    # Vector-only fallback: retain a high-resolution page crop above the caption.
+    page_rect = page.rect
+    top = max(page_rect.y0, page_rect.y0 + 0.035 * page_rect.height)
+    bottom = max(top + 30, caption_rect.y0 - 0.018 * page_rect.height)
+    clip = fitz.Rect(
+        page_rect.x0 + 0.035 * page_rect.width,
+        top,
+        page_rect.x1 - 0.035 * page_rect.width,
+        min(bottom, page_rect.y1),
+    )
+    pix = page.get_pixmap(matrix=fitz.Matrix(3.5, 3.5), clip=clip, alpha=False)
+    image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+    path = out_dir / f"{case_id}_page_crop_candidate.png"
+    image.save(path, format="PNG")
+    return {
+        "path": str(path),
+        "sha256": sha256(path.read_bytes()),
+        "extraction_method": "high_resolution_page_crop_above_caption",
+        "image_xref": None,
+        "figure_bbox_pdf_points": [clip.x0, clip.y0, clip.x1, clip.y1],
+        "crop_status": "candidate_unreviewed_manual_bounds_required",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, required=True)
+    args = parser.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    results = []
+    failures = []
+
+    for case in manifest["cases"]:
+        case_id = case["case_id"]
+        case_dir = args.out_dir / case_id
+        case_dir.mkdir(parents=True, exist_ok=True)
+        record = {
+            "case_id": case_id,
+            "paper_doi": case["paper"]["doi"],
+            "figure_number": case["figure"]["number"],
+            "license": case["paper"]["license"],
+            "pdf_url": case["paper"]["pdf_url"],
+            "fetch_status": "pending",
+        }
+        try:
+            pdf_bytes = fetch(case["paper"]["pdf_url"])
+            pdf_path = case_dir / f"{case_id}_source.pdf"
+            pdf_path.write_bytes(pdf_bytes)
+            record["source_pdf_path"] = str(pdf_path)
+            record["source_pdf_sha256"] = sha256(pdf_bytes)
+            record["source_pdf_size_bytes"] = len(pdf_bytes)
+
+            doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+            page_index, caption_rect = locate_caption(doc, case["figure"]["caption_anchor"])
+            if page_index is None:
+                raise ValueError(f"caption anchor not found: {case['figure']['caption_anchor']}")
+            record["page_index_zero_based"] = page_index
+            record["page_number_one_based"] = page_index + 1
+            record["caption_bbox_pdf_points"] = [
+                caption_rect.x0, caption_rect.y0, caption_rect.x1, caption_rect.y1
+            ]
+            crop = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
+            record.update(crop)
+            record["fetch_status"] = "source_pdf_and_crop_candidate_created"
+            record["manual_review_required"] = True
+        except Exception as exc:
+            record["fetch_status"] = "failed"
+            record["error"] = f"{type(exc).__name__}: {exc}"
+            failures.append(case_id)
+        results.append(record)
+
+    receipt = {
+        "schema_version": "batch04-source-receipt.v1",
+        "batch_id": manifest["batch_id"],
+        "source_count": len(results),
+        "successful_count": sum(r["fetch_status"] == "source_pdf_and_crop_candidate_created" for r in results),
+        "failed_cases": failures,
+        "all_crops_require_manual_review": True,
+        "cases": results,
+    }
+    receipt_path = args.out_dir / "B04_source_intake_receipt.json"
+    receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(receipt, ensure_ascii=False, indent=2))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
