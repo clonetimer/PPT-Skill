@@ -263,8 +263,8 @@
         "panel_id": "retrieval",
         "kind": "text",
         "bbox_norm": [
-          0.3,
-          0.33,
+          0.29,
+          0.315,
           0.09,
           0.025
         ],
@@ -396,12 +396,12 @@
         "panel_id": "encoder",
         "kind": "text",
         "bbox_norm": [
-          0.61,
+          0.56,
           0.545,
-          0.27,
-          0.03
+          0.38,
+          0.02
         ],
-        "label": "Hidden states / query vector",
+        "label": "LSTM hidden states",
         "semantic_role": "query_hidden_states",
         "font_size": 8.5
       },
@@ -411,9 +411,9 @@
         "kind": "round_rect",
         "bbox_norm": [
           0.55,
-          0.59,
+          0.6,
           0.17,
-          0.045
+          0.04
         ],
         "label": "Entity embeddings",
         "semantic_role": "entity_embeddings",
@@ -425,9 +425,9 @@
         "kind": "round_rect",
         "bbox_norm": [
           0.75,
-          0.59,
+          0.6,
           0.18,
-          0.045
+          0.04
         ],
         "label": "Predicate / edge embeddings",
         "semantic_role": "edge_embeddings",
@@ -631,8 +631,8 @@
         "kind": "text",
         "bbox_norm": [
           0.31,
-          0.34,
-          0.09,
+          0.365,
+          0.11,
           0.025
         ],
         "label": "release_year",
@@ -771,9 +771,9 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.6,
-          0.55,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -785,9 +785,9 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.64,
-          0.55,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -798,10 +798,10 @@
         "panel_id": "encoder",
         "kind": "ellipse",
         "bbox_norm": [
-          0.68,
-          0.55,
+          0.6799999999999999,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -813,9 +813,9 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.72,
-          0.55,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -827,9 +827,9 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.76,
-          0.55,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -841,9 +841,9 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.8,
-          0.55,
+          0.568,
           0.025,
-          0.025
+          0.02
         ],
         "label": "",
         "semantic_role": "lstm_hidden_state",
@@ -1176,7 +1176,7 @@
       }
     ]
   },
-  "composition_sha256": "da56d6df5a2b517c6463fe2ece6855ca518c7359aa77e9354ed596047c08e7a3",
+  "composition_sha256": "d5cc27273f5f28447ad3929f0d4762b01bd512cc006c4c80d9a48f3605f96ad1",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
