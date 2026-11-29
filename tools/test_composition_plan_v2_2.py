@@ -23,8 +23,8 @@ class R22CompositionPlanTests(unittest.TestCase):
         result = validate_plan(self.plan)
         self.assertEqual(result["status"], "draft")
         self.assertEqual(result["panels"], 6)
-        self.assertEqual(result["semantic_marks"], 57)
-        self.assertEqual(result["connectors"], 34)
+        self.assertEqual(result["semantic_marks"], 64)
+        self.assertEqual(result["connectors"], 35)
         self.assertFalse(result["drawing_allowed"])
 
     def test_draft_blocks_production_drawing(self):
@@ -83,7 +83,12 @@ class R22CompositionRendererTests(unittest.TestCase):
             self.assertIn('height="868"', svg)
             self.assertEqual(svg.count("marker-end="), 33)
             self.assertIn("Low-Rank", svg)
-            self.assertIn("Database", svg)
+            self.assertIn("RAG</text>", svg)
+            self.assertIn("Database</text>", svg)
+            self.assertIn("Query", svg)
+            self.assertIn("Retrieve", svg)
+            self.assertIn("Alignment</text>", svg)
+            self.assertIn("Concatenate</text>", svg)
             self.assertIn("Multi-head", svg)
             from pptx import Presentation
             deck = Presentation(pptx_path)
