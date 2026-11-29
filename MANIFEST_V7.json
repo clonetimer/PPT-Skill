@@ -98,7 +98,10 @@
       "tools/fetch_r2_heldout_source.py",
       "tools/validate_composition_plan_v2_2.py",
       "tools/render_composition_skeleton_v2_2.py",
-      "tools/test_composition_plan_v2_2.py"
+      "tools/test_composition_plan_v2_2.py",
+      "tools/validate_figure_reconstruction_v2.py",
+      "tools/compare_figure_render_v2.py",
+      "tools/test_figure_reconstruction_v2.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
@@ -171,7 +174,8 @@
       "specs/output_profiles_v76.json",
       "specs/composition_plan_v2.schema.json",
       "specs/composition_plan_v2_1.schema.json",
-      "specs/composition_plan_v2_2.schema.json"
+      "specs/composition_plan_v2_2.schema.json",
+      "specs/figure_reconstruction_v2.schema.json"
     ],
     "source_data": [
       "data/README.md",
