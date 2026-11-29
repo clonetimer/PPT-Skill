@@ -66,6 +66,7 @@ jobs:
           python tools/test_release_readiness.py
           python tools/validate_composition_plan_v2.py dist/skill_tests/heldout_failures/AF3_Figure2_composition_plan_negative.json
           python tools/test_composition_plan_v2.py
+          python tools/test_composition_skeleton_v2.py
           python tools/validate_output_profiles.py
           python tools/test_output_profiles.py
           python tools/check_scientific_accessibility.py
