@@ -86,7 +86,9 @@
       "tools/validate_output_profiles.py",
       "tools/test_output_profiles.py",
       "tools/build_deck_benchmark.py",
-      "tools/validate_deck_benchmark.py"
+      "tools/validate_deck_benchmark.py",
+      "tools/validate_composition_plan_v2.py",
+      "tools/test_composition_plan_v2.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
@@ -102,7 +104,8 @@
       "docs/SCIENTIFIC_FIGURE_GAP_AND_UPGRADE_PLAN_2026.md",
       "docs/SCIENTIFIC_FIGURE_REVIEW_FORM_V76.md",
       "docs/SCIENTIFIC_FIGURE_V76_COMPLETION_AUDIT.md",
-      "docs/Q03_NATURE_PUBLICATION_CAPTION.md"
+      "docs/Q03_NATURE_PUBLICATION_CAPTION.md",
+      "docs/R2_HELDOUT_FAILURE_AF3_FIG2.md"
     ],
     "generated_outputs": [
       "dist/C01_FBG_construction_v73.pptx",
@@ -138,9 +141,36 @@
       "dist/DECK01_c01_defense_slide_2.png",
       "dist/DECK01_c01_defense_slide_3.png"
     ],
-    "planning_specs": ["specs/deck_spec_v75.example.json", "specs/deck_spec_v75.schema.json"],
-    "scientific_contracts": ["specs/figure_contracts_v76.json", "specs/figure_spec_v76.schema.json", "specs/c01_expected_topology_v76.json", "specs/c01_standalone_expected_topology_v76.json", "specs/iris_charts_v76.json", "specs/wine_charts_v76.json", "specs/chart_spec_v76.schema.json", "specs/research_figure_benchmark_v76.json", "specs/output_profiles_v76.json"],
-    "source_data": ["data/README.md", "data/iris_uci.csv", "data/wine_uci.data", "data/cell_scikit_image_v026.png"]
+    "planning_specs": [
+      "specs/deck_spec_v75.example.json",
+      "specs/deck_spec_v75.schema.json"
+    ],
+    "scientific_contracts": [
+      "specs/figure_contracts_v76.json",
+      "specs/figure_spec_v76.schema.json",
+      "specs/c01_expected_topology_v76.json",
+      "specs/c01_standalone_expected_topology_v76.json",
+      "specs/iris_charts_v76.json",
+      "specs/wine_charts_v76.json",
+      "specs/chart_spec_v76.schema.json",
+      "specs/research_figure_benchmark_v76.json",
+      "specs/output_profiles_v76.json",
+      "specs/composition_plan_v2.schema.json"
+    ],
+    "source_data": [
+      "data/README.md",
+      "data/iris_uci.csv",
+      "data/wine_uci.data",
+      "data/cell_scikit_image_v026.png"
+    ],
+    "heldout_failures": [
+      "dist/skill_tests/heldout_failures/AF3_Figure2_heldout_negative.json",
+      "dist/skill_tests/heldout_failures/AF3_Figure2_reconstruction_negative.json",
+      "dist/skill_tests/heldout_failures/AF3_Figure2_composition_plan_negative.json"
+    ],
+    "evidence": [
+      "evidence/heldout/AF3_Figure2_source.md"
+    ]
   },
   "source_policy": "Do not redistribute the publisher's original graphical abstract; keep only source links and editable derivative redraws."
 }
