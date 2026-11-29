@@ -65,7 +65,8 @@ class ReconstructionRecordTests(unittest.TestCase):
     def test_tree_cycle_fails(self):
         record=sample_record()
         record["visual_unit_tree"]["units"][0]["child_ids"]=["panel_a"]
-        record["visual_unit_tree"]["units"][1]["child_ids"]=["node_a"]
+        record["visual_unit_tree"]["units"][1]["child_ids"]=[]
+        record["visual_unit_tree"]["units"][2]["parent_id"]="node_b"
         record["visual_unit_tree"]["units"][2]["child_ids"]=["node_b"]
         record["visual_unit_tree"]["units"][3]["parent_id"]="node_a"
         record["visual_unit_tree"]["units"][3]["child_ids"]=["node_a"]
