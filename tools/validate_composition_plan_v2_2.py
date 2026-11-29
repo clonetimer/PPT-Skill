@@ -75,6 +75,11 @@ def validate_plan(plan: dict, require_approved: bool = False) -> dict:
             raise CompositionPlanError(f"mark {mark['id']} is outside the canvas")
         if not bbox_inside(mark["bbox_norm"], panel_map[mark["panel_id"]]["bbox_norm"]):
             raise CompositionPlanError(f"mark {mark['id']} is outside its panel")
+        if mark["kind"] == "source_crop":
+            sx, sy, sw, sh = mark.get("source_bbox_px", [0, 0, 0, 0])
+            source = plan["source"]
+            if sx < 0 or sy < 0 or sw <= 0 or sh <= 0 or sx + sw > source.get("source_image_width", 0) or sy + sh > source.get("source_image_height", 0):
+                raise CompositionPlanError(f"source crop {mark['id']} is outside the frozen source image")
         counts[mark["panel_id"]] += 1
     empty = [pid for pid, count in counts.items() if count == 0]
     if empty:
