@@ -63,9 +63,9 @@
         "id": "forecast",
         "bbox_norm": [
           0.34,
-          0.58,
+          0.55,
           0.65,
-          0.4
+          0.44
         ],
         "purpose": "Quantitative forecast and uncertainty plot",
         "primary_claim": "Quantitative forecast and uncertainty plot",
@@ -234,7 +234,7 @@
           0.27,
           0.34
         ],
-        "label": "Hybrid graph model",
+        "label": "",
         "semantic_role": "hybrid_graph_model",
         "font_size": 10,
         "bold": true,
@@ -252,7 +252,7 @@
         ],
         "label": "Principle-\nbased",
         "semantic_role": "principle_based_models",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "fill": "#DCEBFA"
       },
       {
@@ -267,7 +267,7 @@
         ],
         "label": "Deep neural\nnetworks",
         "semantic_role": "deep_learning_models",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "fill": "#DCEFD9"
       },
       {
@@ -282,7 +282,7 @@
         ],
         "label": "Variational\nBayesian",
         "semantic_role": "variational_bayesian_nodes",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "fill": "#FFF0C9"
       },
       {
@@ -364,7 +364,7 @@
         ],
         "label": "Deployment examples\n• Electric cars / trucks\n• Unmanned aerial vehicles\n• Urban air mobility\n• Power storage",
         "semantic_role": "deployment_examples",
-        "font_size": 7.4,
+        "font_size": 8.5,
         "align": "left"
       },
       {
@@ -379,7 +379,7 @@
         ],
         "label": "Actionable outcomes\n• State of charge\n• State of health\n• Probability of failure",
         "semantic_role": "actionable_outcomes",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "align": "left"
       },
       {
@@ -392,7 +392,7 @@
           0.205,
           0.39
         ],
-        "label": "Hybrid physics-informed neural network",
+        "label": "",
         "semantic_role": "hybrid_pinn_architecture",
         "font_size": 8.2,
         "bold": true,
@@ -410,7 +410,7 @@
         ],
         "label": "P",
         "semantic_role": "principle_node",
-        "font_size": 8,
+        "font_size": 8.5,
         "bold": true,
         "fill": "#DCEBFA"
       },
@@ -426,7 +426,7 @@
         ],
         "label": "P",
         "semantic_role": "principle_node",
-        "font_size": 8,
+        "font_size": 8.5,
         "bold": true,
         "fill": "#DCEBFA"
       },
@@ -442,7 +442,7 @@
         ],
         "label": "VB",
         "semantic_role": "variational_bayesian_node",
-        "font_size": 7.5,
+        "font_size": 8.5,
         "bold": true,
         "fill": "#FFF0C9"
       },
@@ -458,7 +458,7 @@
         ],
         "label": "D",
         "semantic_role": "data_driven_node",
-        "font_size": 8,
+        "font_size": 8.5,
         "bold": true,
         "fill": "#DCEFD9"
       },
@@ -533,7 +533,7 @@
         ],
         "label": "Blue: Principle-based\nGreen: Data-driven\nYellow: Variational Bayes\nRed: Recurrent NN\nBlack: Tensor operations",
         "semantic_role": "node_type_legend",
-        "font_size": 6.8,
+        "font_size": 8,
         "align": "left"
       },
       {
@@ -541,10 +541,10 @@
         "panel_id": "forecast",
         "kind": "source_crop",
         "bbox_norm": [
-          0.36,
-          0.63,
-          0.62,
-          0.3
+          0.55,
+          0.56,
+          0.44,
+          0.43
         ],
         "label": "Original forecast plot with uncertainty bands",
         "semantic_role": "forecast_uncertainty_plot",
@@ -571,6 +571,36 @@
         "label": "Battery aging parameter → usage parameter; reduced-order model vs hybrid model",
         "semantic_role": "plot_axes_semantics",
         "font_size": 7.4,
+        "bold": true
+      },
+      {
+        "id": "hybrid_graph_heading",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.05,
+          0.4,
+          0.24,
+          0.04
+        ],
+        "label": "Hybrid graph model",
+        "semantic_role": "hybrid_graph_heading",
+        "font_size": 9.5,
+        "bold": true
+      },
+      {
+        "id": "pinn_heading",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.655,
+          0.115,
+          0.19,
+          0.045
+        ],
+        "label": "Hybrid physics-informed NN",
+        "semantic_role": "pinn_heading",
+        "font_size": 8.5,
         "bold": true
       }
     ],
@@ -661,23 +691,6 @@
         ]
       },
       {
-        "id": "battery_to_model",
-        "from_panel": "application",
-        "to_panel": "application",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.465,
-            0.22
-          ],
-          [
-            0.65,
-            0.22
-          ]
-        ]
-      },
-      {
         "id": "model_to_rnn",
         "from_panel": "application",
         "to_panel": "application",
@@ -747,7 +760,7 @@
       }
     ]
   },
-  "composition_sha256": "a5c373a9b9cb475ebcfa173359703fd6c90f201aad9d6bc547789aeaf8da761c",
+  "composition_sha256": "22d3ec348c9709b7e3eee281dbad9066cc697c78c4efeff78f0a72209cad7192",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
