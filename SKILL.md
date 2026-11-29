@@ -66,6 +66,20 @@ R2.1 extends the composition-first gate from panel rectangles and prose claims t
 
 The first R2 HO-33 attempt exposed an SVG scaling defect and a prose-only skeleton that omitted hub-and-spoke relations. The R2.1 failure record and corrected review workflow are retained under `docs/R2_1_HO33_RENDERER_FAILURE.md` and `docs/R2_1_HO33_COMPOSITION_REVIEW.md`.
 
+## R2.2 source-aligned semantic skeleton
+
+Before recursive decomposition, the low-detail skeleton must preserve the source figure's visible scientific grammar, not just its panel count and prose claims.
+
+- Use `specs/composition_plan_v2_2.schema.json` for source-aligned plans that include panel frame/title placement, source-specific primitive marks and typed routes.
+- Preserve panel boundaries and title bands from the original image. Do not invent a heavy enclosing frame or heading where the source uses an unframed central region.
+- Every high-level panel must show its characteristic visual primitive: e.g. prompt/agent roles, parallel low-rank branches, database-query-retrieval grouping, modality-specific encoders and alignment matrix, a central hub, or a repeated attention/normalization stack.
+- Avoid generic rectangle substitution. Use distinct native PowerPoint primitives and connectors. Raster assets are reserved for source imagery/logos that cannot be faithfully represented as native geometry; document every such editability boundary.
+- The skeleton must expose major intra-panel routes as well as inter-panel convergence. Review both the full-page hierarchy and the scientific organization within each panel.
+- Render a draft only in review-only mode: `python tools/render_composition_skeleton_v2_2.py plan.json --pptx composition.pptx --svg composition.svg --review-only`.
+- A passed renderer test is evidence of geometry and object construction only. It does not mean the academic composition has been approved.
+
+HO-33 R2.2 records the six source-aligned panels, 57 semantic marks and 34 typed routes in `dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json`. Its status remains `draft` until the user approves the whole-figure composition. See `docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md`.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
