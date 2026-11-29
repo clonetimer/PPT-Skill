@@ -1,0 +1,834 @@
+{
+  "schema_version": "2.2.0",
+  "figure_id": "B04_34_EDGE_AWARE_GNN_FIG2",
+  "source": {
+    "locator": "Computational Intelligence and Neuroscience (2022), Article 4734179, Figure 2 — Edge-Aware GNN multi-hop reasoning",
+    "source_pdf_sha256": "87b0c4f2ede0a8df86e4d1576274fb8b13938164e2e6b462e0e38a73cd81ea71",
+    "source_crop_sha256": "d0ba38a97ab1e866ce47e2ddc830ee5fc33bcbb1411b2007801f64d6f6f39700",
+    "source_verified": true,
+    "source_image_width": 2168,
+    "source_image_height": 1492,
+    "source_pdf_page_index_zero_based": 4,
+    "source_crop_selector": "page_crop_candidate",
+    "source_image_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/CIN2022-4734179.002.jpg",
+    "paper_doi": "10.1155/2022/4734179",
+    "license": "CC BY (version not specified in PMC metadata)"
+  },
+  "canvas": {
+    "aspect_ratio": 1.4530831099195711
+  },
+  "composition": {
+    "archetype": "five_region_two_column_graph_reasoning",
+    "reading_order": [
+      "retrieval",
+      "query_graph",
+      "encoder",
+      "multi_hop",
+      "answer"
+    ],
+    "panels": [
+      {
+        "id": "retrieval",
+        "bbox_norm": [
+          0.02,
+          0.02,
+          0.46,
+          0.43
+        ],
+        "purpose": "Question and knowledge-base retrieval",
+        "primary_claim": "Question and knowledge-base retrieval",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "left_top",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "query_graph",
+        "bbox_norm": [
+          0.52,
+          0.02,
+          0.46,
+          0.25
+        ],
+        "purpose": "Query graph construction",
+        "primary_claim": "Query graph construction",
+        "priority": 2,
+        "density_target": "medium",
+        "alignment_group": "right_top",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "encoder",
+        "bbox_norm": [
+          0.52,
+          0.31,
+          0.46,
+          0.34
+        ],
+        "purpose": "Graph encoder",
+        "primary_claim": "Graph encoder",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "right_middle",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "multi_hop",
+        "bbox_norm": [
+          0.02,
+          0.5,
+          0.46,
+          0.48
+        ],
+        "purpose": "Multi-hop graph update",
+        "primary_claim": "Multi-hop graph update",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "left_bottom",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "answer",
+        "bbox_norm": [
+          0.52,
+          0.69,
+          0.46,
+          0.29
+        ],
+        "purpose": "Answer prediction",
+        "primary_claim": "Answer prediction",
+        "priority": 2,
+        "density_target": "medium",
+        "alignment_group": "right_bottom",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "solid",
+        "title_position": "top"
+      }
+    ],
+    "visual_hierarchy": {
+      "primary": [
+        "retrieval",
+        "encoder",
+        "multi_hop"
+      ],
+      "secondary": [
+        "query_graph",
+        "answer"
+      ],
+      "tertiary": []
+    },
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Preserve the five-region two-column composition: retrieved candidate subgraph at upper left, query graph at upper right, graph encoder at mid-right, multi-hop update at lower left, answer prediction at lower right.",
+      "Entity nodes are gray ellipses; query node is orange; answer entity is warm red; predicate labels belong on directed edges.",
+      "Keep the question-token/LSTM encoder distinct from entity and relation/edge embeddings.",
+      "Multi-hop graph update is a sequence of graph states (0-hop, L−1-hop, L-hop), not a generic list.",
+      "Answer prediction combines final candidate entity representations and query vector at an explicit score aggregation operator."
+    ],
+    "connector_corridors": [
+      "Question and retrieved knowledge subgraph lead to query graph construction.",
+      "Query graph and question tokens feed the graph encoder; typed entity and predicate representations remain distinct.",
+      "Encoded graph state is iteratively updated across hops; final graph/query representations feed answer prediction."
+    ],
+    "skeleton_marks": [
+      {
+        "id": "question",
+        "panel_id": "retrieval",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.05,
+          0.1,
+          0.4,
+          0.075
+        ],
+        "label": "Question: The film written by Peter Viertel was in which languages?",
+        "semantic_role": "natural_language_question",
+        "font_size": 8.5,
+        "fill": "#FFF7E9"
+      },
+      {
+        "id": "gc_label",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.07,
+          0.19,
+          0.1,
+          0.035
+        ],
+        "label": "Retrieved Gc",
+        "semantic_role": "retrieved_subgraph",
+        "font_size": 8,
+        "bold": true
+      },
+      {
+        "id": "peter",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.1,
+          0.27,
+          0.095,
+          0.065
+        ],
+        "label": "Peter\nViertel",
+        "semantic_role": "entity_node",
+        "font_size": 7.3,
+        "fill": "#F6D27C"
+      },
+      {
+        "id": "film",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.235,
+          0.27,
+          0.12,
+          0.065
+        ],
+        "label": "Decision\nBefore Dawn",
+        "semantic_role": "entity_node",
+        "font_size": 6.9,
+        "fill": "#E6E6E6"
+      },
+      {
+        "id": "german",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.37,
+          0.35,
+          0.075,
+          0.06
+        ],
+        "label": "German",
+        "semantic_role": "answer_entity",
+        "font_size": 7.3,
+        "fill": "#E65C55"
+      },
+      {
+        "id": "saboteur",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.23,
+          0.205,
+          0.085,
+          0.055
+        ],
+        "label": "Saboteur",
+        "semantic_role": "entity_node",
+        "font_size": 6.8,
+        "fill": "#E6E6E6"
+      },
+      {
+        "id": "thriller",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.37,
+          0.22,
+          0.075,
+          0.055
+        ],
+        "label": "Thriller",
+        "semantic_role": "entity_node",
+        "font_size": 6.8,
+        "fill": "#E6E6E6"
+      },
+      {
+        "id": "written_by",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.14,
+          0.24,
+          0.1,
+          0.025
+        ],
+        "label": "written_by",
+        "semantic_role": "predicate_edge",
+        "font_size": 6.4
+      },
+      {
+        "id": "in_language",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.3,
+          0.33,
+          0.09,
+          0.025
+        ],
+        "label": "in_language",
+        "semantic_role": "predicate_edge",
+        "font_size": 6.4
+      },
+      {
+        "id": "retrieval_caption",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.08,
+          0.4,
+          0.35,
+          0.03
+        ],
+        "label": "Candidate entities and relations from knowledge base",
+        "semantic_role": "retrieval_context",
+        "font_size": 7.2
+      },
+      {
+        "id": "gq_question",
+        "panel_id": "query_graph",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.55,
+          0.09,
+          0.38,
+          0.065
+        ],
+        "label": "Normalized question → query representation",
+        "semantic_role": "query_text",
+        "font_size": 7.6,
+        "fill": "#FFF7E9"
+      },
+      {
+        "id": "qnode",
+        "panel_id": "query_graph",
+        "kind": "diamond",
+        "bbox_norm": [
+          0.56,
+          0.18,
+          0.065,
+          0.055
+        ],
+        "label": "q",
+        "semantic_role": "query_node",
+        "font_size": 8,
+        "fill": "#F5A623"
+      },
+      {
+        "id": "topic",
+        "panel_id": "query_graph",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.67,
+          0.18,
+          0.1,
+          0.055
+        ],
+        "label": "Peter\nViertel",
+        "semantic_role": "topic_entity",
+        "font_size": 6.9,
+        "fill": "#F6D27C"
+      },
+      {
+        "id": "predicate",
+        "panel_id": "query_graph",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.82,
+          0.18,
+          0.12,
+          0.055
+        ],
+        "label": "written_by",
+        "semantic_role": "query_relation",
+        "font_size": 6.7,
+        "fill": "#E7E7E7"
+      },
+      {
+        "id": "gq_label",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.57,
+          0.24,
+          0.37,
+          0.025
+        ],
+        "label": "Query graph Gq: query node + topic entity + predicate",
+        "semantic_role": "query_graph_semantics",
+        "font_size": 6.9,
+        "bold": true
+      },
+      {
+        "id": "tokens",
+        "panel_id": "encoder",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.55,
+          0.39,
+          0.39,
+          0.055
+        ],
+        "label": "Question token sequence",
+        "semantic_role": "question_tokens",
+        "font_size": 7.8,
+        "fill": "#F3F3F3"
+      },
+      {
+        "id": "lstm",
+        "panel_id": "encoder",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.58,
+          0.47,
+          0.33,
+          0.075
+        ],
+        "label": "LSTM query encoder",
+        "semantic_role": "lstm_encoder",
+        "font_size": 8.5,
+        "fill": "#F7E5D7"
+      },
+      {
+        "id": "hidden",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.61,
+          0.545,
+          0.27,
+          0.03
+        ],
+        "label": "Hidden states / query vector",
+        "semantic_role": "query_hidden_states",
+        "font_size": 7.3
+      },
+      {
+        "id": "entity_emb",
+        "panel_id": "encoder",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.55,
+          0.59,
+          0.17,
+          0.045
+        ],
+        "label": "Entity embeddings",
+        "semantic_role": "entity_embeddings",
+        "font_size": 6.9
+      },
+      {
+        "id": "edge_emb",
+        "panel_id": "encoder",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.75,
+          0.59,
+          0.18,
+          0.045
+        ],
+        "label": "Predicate / edge embeddings",
+        "semantic_role": "edge_embeddings",
+        "font_size": 6.7
+      },
+      {
+        "id": "hop0",
+        "panel_id": "multi_hop",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.05,
+          0.61,
+          0.115,
+          0.2
+        ],
+        "label": "0-hop\nInitial\nsubgraph",
+        "semantic_role": "hop_state",
+        "font_size": 8,
+        "fill": "#F3F3F3"
+      },
+      {
+        "id": "hop_mid",
+        "panel_id": "multi_hop",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.19,
+          0.68,
+          0.13,
+          0.2
+        ],
+        "label": "(L−1)-hop\nUpdated\nsubgraph",
+        "semantic_role": "hop_state",
+        "font_size": 8,
+        "fill": "#F3F3F3"
+      },
+      {
+        "id": "hop_final",
+        "panel_id": "multi_hop",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.35,
+          0.76,
+          0.105,
+          0.17
+        ],
+        "label": "L-hop\nFinal\nsubgraph",
+        "semantic_role": "hop_state",
+        "font_size": 8,
+        "fill": "#F6E0C7"
+      },
+      {
+        "id": "hop_time",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.06,
+          0.9,
+          0.36,
+          0.035
+        ],
+        "label": "Time / message-passing depth →",
+        "semantic_role": "hop_time_axis",
+        "font_size": 7.6,
+        "bold": true
+      },
+      {
+        "id": "candidate",
+        "panel_id": "answer",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.55,
+          0.77,
+          0.39,
+          0.055
+        ],
+        "label": "Final candidate entity representations",
+        "semantic_role": "candidate_vectors",
+        "font_size": 7.6
+      },
+      {
+        "id": "query_vector",
+        "panel_id": "answer",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.55,
+          0.86,
+          0.14,
+          0.055
+        ],
+        "label": "Query vector",
+        "semantic_role": "query_vector",
+        "font_size": 7.2
+      },
+      {
+        "id": "score_sum",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.74,
+          0.855,
+          0.05,
+          0.06
+        ],
+        "label": "⊕",
+        "semantic_role": "score_aggregation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "score",
+        "panel_id": "answer",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.82,
+          0.85,
+          0.13,
+          0.07
+        ],
+        "label": "Relevant score",
+        "semantic_role": "answer_score",
+        "font_size": 7.5,
+        "fill": "#F4E2C5"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "question_to_gq",
+        "from_panel": "retrieval",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.46,
+            0.135
+          ],
+          [
+            0.55,
+            0.135
+          ]
+        ]
+      },
+      {
+        "id": "gq_to_encoder",
+        "from_panel": "query_graph",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.75,
+            0.27
+          ],
+          [
+            0.75,
+            0.31
+          ]
+        ]
+      },
+      {
+        "id": "encoder_to_hops",
+        "from_panel": "encoder",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.54,
+            0.61
+          ],
+          [
+            0.46,
+            0.7
+          ]
+        ]
+      },
+      {
+        "id": "hops_to_answer",
+        "from_panel": "multi_hop",
+        "to_panel": "answer",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.47,
+            0.85
+          ],
+          [
+            0.55,
+            0.85
+          ]
+        ]
+      },
+      {
+        "id": "peter_to_film",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.195,
+            0.3
+          ],
+          [
+            0.235,
+            0.3
+          ]
+        ]
+      },
+      {
+        "id": "film_to_german",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.355,
+            0.31
+          ],
+          [
+            0.37,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "q_to_topic",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.625,
+            0.205
+          ],
+          [
+            0.67,
+            0.205
+          ]
+        ]
+      },
+      {
+        "id": "topic_to_relation",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.77,
+            0.205
+          ],
+          [
+            0.82,
+            0.205
+          ]
+        ]
+      },
+      {
+        "id": "tokens_to_lstm",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.75,
+            0.445
+          ],
+          [
+            0.75,
+            0.47
+          ]
+        ]
+      },
+      {
+        "id": "lstm_to_emb",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.75,
+            0.545
+          ],
+          [
+            0.65,
+            0.59
+          ]
+        ]
+      },
+      {
+        "id": "hop0_to_mid",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.165,
+            0.72
+          ],
+          [
+            0.19,
+            0.78
+          ]
+        ]
+      },
+      {
+        "id": "mid_to_final",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.32,
+            0.79
+          ],
+          [
+            0.35,
+            0.84
+          ]
+        ]
+      },
+      {
+        "id": "candidate_to_score",
+        "from_panel": "answer",
+        "to_panel": "answer",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.74,
+            0.825
+          ],
+          [
+            0.765,
+            0.855
+          ]
+        ]
+      },
+      {
+        "id": "query_to_score",
+        "from_panel": "answer",
+        "to_panel": "answer",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.69,
+            0.89
+          ],
+          [
+            0.74,
+            0.89
+          ]
+        ]
+      },
+      {
+        "id": "score_to_output",
+        "from_panel": "answer",
+        "to_panel": "answer",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.79,
+            0.885
+          ],
+          [
+            0.82,
+            0.885
+          ]
+        ]
+      }
+    ]
+  },
+  "composition_sha256": "9a36ae6a716df6d954d0fe27644d4940c16c286481c43661c56d3f42ee5bf728",
+  "source_style_anchors": [
+    "Five source-framed regions in an asymmetrical two-column layout.",
+    "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
+    "Relations are labeled on directed graph edges, not encoded as generic text cards.",
+    "Graph encoder contains token sequence and LSTM hidden-state structure.",
+    "Multi-hop update uses nested graph snapshots with a time arrow.",
+    "Answer prediction has two inputs, a plus/aggregation operator and a relevant-score vector."
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "Pending user whole-figure composition review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "Original PDF and source page-crop hashes frozen in B04_source_intake_receipt.json.",
+      "Original Figure 2 inspected at 2168 × 1492 px."
+    ],
+    "reasons": [
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+    ]
+  }
+}
