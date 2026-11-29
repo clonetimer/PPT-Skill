@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "figure_id": "R2_HO_33_LARGE_MODELS_PHM_FIG1",
+  "source": {
+    "locator": "PDF page 2 (1-based; printed page 77), Figure 1 image XObject; image bbox on page [71.5, 66.4, 523.7, 311.7] PDF points; extracted source image 2198x1192 px.",
+    "source_pdf_sha256": "77d5c66aaf3cababbe1580d024fb398b4c2ef2d5b1d16733832af776f42f753b",
+    "source_crop_sha256": "99e4f6c6f5c2e97a66b3e4bbacba42d17d7b972292c5d7c4b0f2e546305537d6",
+    "source_verified": true,
+    "source_image_width": 2198,
+    "source_image_height": 1192,
+    "source_pdf_page_index_zero_based": 1,
+    "source_pdf_image_xref": 14,
+    "source_image_bbox_pdf_points": [71.5, 66.4, 523.7, 311.7]
+  },
+  "canvas": {"aspect_ratio": 1.8439597315436242},
+  "composition": {
+    "archetype": "multi_panel_grid",
+    "reading_order": ["panel_icl", "panel_finetuning", "panel_rag", "panel_multimodal", "panel_lm_hub", "panel_timeseries"],
+    "panels": [
+      {"id":"panel_icl","bbox_norm":[0.003185,0.005872,0.32848,0.48406],"purpose":"In-context learning","primary_claim":"Prompt templates combine user query, observed behavior and domain context; agent roles support recommendation, evaluation, observation and failure extraction.","priority":2,"density_target":"high","alignment_group":"top_row","source_bbox_status":"source_verified","source_bbox_px":[7,7,729,584]},
+      {"id":"panel_finetuning","bbox_norm":[0.33212,0.005872,0.33485,0.48406],"purpose":"Fine-tuning","primary_claim":"Low-rank adaptation updates lightweight A/B parameter branches around frozen pretrained weights, then combines the adapted components.","priority":2,"density_target":"high","alignment_group":"top_row","source_bbox_status":"source_verified","source_bbox_px":[730,7,1466,584]},
+      {"id":"panel_rag","bbox_norm":[0.667425,0.005872,0.328935,0.48406],"purpose":"Retrieval-augmented generation","primary_claim":"Sensor context enters a RAG path that queries a database, retrieves data and supplies a response generator.","priority":2,"density_target":"high","alignment_group":"top_row","source_bbox_status":"source_verified","source_bbox_px":[1467,7,2190,584]},
+      {"id":"panel_multimodal","bbox_norm":[0.003185,0.490772,0.32848,0.503356],"purpose":"Multimodal learning","primary_claim":"Signal, image and text encoders are aligned and concatenated before the LM produces an answer or result.","priority":2,"density_target":"high","alignment_group":"bottom_row","source_bbox_status":"source_verified","source_bbox_px":[7,585,729,1185]},
+      {"id":"panel_lm_hub","bbox_norm":[0.33212,0.490772,0.33485,0.503356],"purpose":"Central LM hub and PHM tasks","primary_claim":"The central LM hub integrates five method families and supports anomaly detection, fault diagnosis, RUL prediction and maintenance recommendation.","priority":1,"density_target":"medium","alignment_group":"bottom_center","source_bbox_status":"source_verified","source_bbox_px":[730,585,1466,1185]},
+      {"id":"panel_timeseries","bbox_norm":[0.667425,0.490772,0.328935,0.503356],"purpose":"Time-series learning","primary_claim":"Signal and condition inputs are patch-tokenized, embedded and processed by stacked multi-head attention and normalization blocks to predict fault type or RUL.","priority":2,"density_target":"high","alignment_group":"bottom_row","source_bbox_status":"source_verified","source_bbox_px":[1467,585,2190,1185]}
+    ],
+    "visual_hierarchy": {"primary":["panel_lm_hub"],"secondary":["panel_icl","panel_finetuning","panel_rag","panel_multimodal","panel_timeseries"],"tertiary":[]},
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Use three equal vertical columns with source-verified dividers at x=729/730 and x=1466/1467 px.",
+      "Align the three method-family panels on a shared top-row baseline and common height.",
+      "Align the three lower panels on a shared bottom-row baseline and common height.",
+      "Keep the LM hub in the lower centre column; do not turn it into a detached side legend or move it outside the five incoming method paths.",
+      "Preserve the distinct header/footer bands: method-family headings at the top and Multimodal/Time-series labels at the bottom."
+    ],
+    "connector_corridors": [
+      "In-context learning panel -> central LM hub.",
+      "Fine-tuning panel -> central LM hub.",
+      "RAG panel -> central LM hub.",
+      "Multimodal panel -> central LM hub.",
+      "Time-series panel -> central LM hub.",
+      "Central LM hub -> four PHM task outputs."
+    ]
+  },
+  "source_style_anchors": [
+    "A compact 3-column by 2-row scientific taxonomy grid, with thin neutral panel rules and a stable outer frame.",
+    "Three method families occupy the top row; Multimodal, central LM hub and Time-series occupy the bottom row.",
+    "A single oval LM hub with model glyphs is the visual centre; five source pathways converge on it.",
+    "Pastel color is local and semantic: distinct encoders/adaptation/prompt objects, not a global pastel-card treatment.",
+    "Thin dark connectors and small arrowheads route directly between functional objects; preserve the convergent hub topology.",
+    "Serif typography, compact labels, aligned panel headers and restrained text hierarchy.",
+    "Distinct scientific primitives for prompt/agent, low-rank weights, RAG database, modality encoders and time-series attention; do not normalize every module to the same cuboid."
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "Pending user whole-figure composition review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "Original PDF page 2 inspected at full-page scale.",
+      "Figure 1 extracted from the PDF as an embedded image object and its exact source PDF and crop SHA-256 values recorded.",
+      "Panel dividers and bounds measured against the extracted 2198x1192 source image."
+    ],
+    "reasons": ["Awaiting user review of the low-detail composition skeleton before detailed decomposition."]
+  },
+  "composition_sha256": "7d4a30a0d12a0fdeddf10c2376fb4194c7ef0c988c59e5d08c335e5e8d924c5e"
+}
