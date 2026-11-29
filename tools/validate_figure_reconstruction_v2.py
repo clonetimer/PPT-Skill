@@ -67,6 +67,10 @@ def validate_record(record: dict, require_ready: bool = False) -> dict:
         active.remove(uid)
         visited.add(uid)
     walk(root_id)
+    # Also inspect disconnected components so a cycle cannot hide behind the root.
+    for uid in unit_ids:
+        if uid not in visited:
+            walk(uid)
     if visited != set(unit_ids):
         raise ReconstructionRecordError("visual-unit tree contains unreachable units")
 
