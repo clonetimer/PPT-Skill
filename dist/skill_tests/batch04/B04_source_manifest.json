@@ -81,20 +81,21 @@
         "role": "full network architecture"
       },
       "visual_grammar": [
-        "residual feature extractor",
-        "coordinate-attention insertion",
-        "four-scale feature maps",
-        "FPN top-down/lateral fusion",
-        "multi-branch CSRA classifier",
-        "weighted decision fusion",
-        "lesion heatmap and final prediction"
+        "feature extractor with repeated Conv Block and Identity Block stages",
+        "four aligned feature maps F1–F4",
+        "feature fusion using element-wise sums and upsampling to form F1′–F4′",
+        "MFC with four CSRA branches and λ values 0.5, 0.4, 0.3 and 0.1",
+        "four branch predictions y1–y4 with weights w1–w4 and weighted sigmoid fusion",
+        "separate heat-map and diagnosis-results outputs",
+        "lower Conv Block and Identity Block operator insets with different shortcut semantics"
       ],
       "hard_checks": [
-        "F1-F4 scale identity and order",
-        "top-down FPN edges and element-wise fusion nodes",
-        "all MFC/CSRA branches preserved",
-        "branch outputs y1-y4 and final y_final preserved",
-        "heatmap and prediction are distinct outputs"
+        "preserve four feature lanes F1–F4 and corresponding fused maps F1′–F4′",
+        "preserve element-wise sum and upsampling relations; do not substitute FPN terminology or generic concatenation",
+        "all four CSRA branches and their λ values remain distinct",
+        "branch outputs y1–y4 and weights w1–w4 converge at weighted sum before sigmoid",
+        "heat map and diagnosis-results list remain separate outputs",
+        "Conv Block projection shortcut and Identity Block identity shortcut remain distinct; coordinate attention and residual addition are preserved"
       ],
       "source_figure_image_urls": [
         "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
@@ -288,19 +289,20 @@
         "role": "two-panel framework and engineering application"
       },
       "visual_grammar": [
-        "heterogeneous design/testbed/history/usage inputs",
-        "hybrid graph of principle-based, deep-learning and variational-Bayesian nodes",
-        "directed equation/data dependencies",
-        "battery prognostics deployment and outputs",
-        "RNN-based state update with tensor operations",
-        "uncertainty decomposition and forecast plot"
+        "panel (a): four heterogeneous inputs (design, testbed, historical and usage data)",
+        "panel (a): hybrid graph model with principle-based, deep-neural-network and variational-Bayesian components",
+        "panel (a): target applications in diagnosis/prognosis, design under uncertainty and robust control",
+        "panel (b): Li-ion battery application context, deployment examples and actionable health/prognosis outputs",
+        "panel (b): hybrid physics-informed neural-network graph with principle-based, data-driven, variational-Bayesian, recurrent-neural-network and tensor-operation types",
+        "panel (b): quantitative forecast plot comparing reduced-order and hybrid models with observations and uncertainty"
       ],
       "hard_checks": [
-        "physics-derived, data-driven and variational-Bayesian node types remain visually distinct",
-        "input sources and target applications remain separate groups",
-        "RNN recurrence and tensor operations retain direction",
-        "uncertainty types are not collapsed into one generic confidence band",
-        "battery forecast plot and legend retain their original data semantics"
+        "preserve the two-panel narrative: general framework (a) and Li-ion battery prognosis application (b)",
+        "four heterogeneous input sources remain separate and feed the hybrid graph model",
+        "principle-based, deep-learning and variational-Bayesian model components remain visually distinct",
+        "target applications remain separate from the input/model groups",
+        "application panel preserves battery, deployment examples, actionable outputs and the five node-type legend",
+        "forecast plot remains a data figure with original axes, observations, model curves and uncertainty bands; do not redraw it as a mechanism diagram"
       ],
       "source_figure_image_urls": [
         "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
