@@ -101,7 +101,18 @@
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.jpg"
       ],
-      "source_status": "pending"
+      "source_status": "source_verified",
+      "source_pdf_sha256": "c50fd91ace04836ea2e91b394f4e715a1b1461cb4e9e117bd0bd0d3f387e6231",
+      "source_figure_sha256": "a569344dac61d9113f452ea5184ebe13ed9f5e66eee1381a4f91494dd0a990a4",
+      "source_image_dimensions": [
+        1772,
+        973
+      ],
+      "page_index_zero_based": 3,
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "license_status": "CC BY 4.0 verified against publisher notice",
+      "source_hashes_frozen": true
     },
     {
       "case_id": "B04-34",
@@ -164,11 +175,29 @@
         "answer prediction depends on final query and candidate entity representations"
       ],
       "source_figure_image_urls": [],
-      "source_status": "pending",
+      "source_status": "source_verified",
       "pdf_fallback_urls": [
         "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2022/4734179",
         "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2022/4734179"
-      ]
+      ],
+      "source_pdf_sha256": "87b0c4f2ede0a8df86e4d1576274fb8b13938164e2e6b462e0e38a73cd81ea71",
+      "source_figure_sha256": "d0ba38a97ab1e866ce47e2ddc830ee5fc33bcbb1411b2007801f64d6f6f39700",
+      "source_image_dimensions": [
+        2168,
+        1492
+      ],
+      "page_index_zero_based": 4,
+      "source_figure_bbox_pdf_points": [
+        38,
+        75,
+        580,
+        448
+      ],
+      "source_figure_image_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/CIN2022-4734179.002.jpg",
+      "pmc_metadata_sha256": "746a21dd83a6098656bd9fa8d0f92921d0c6e94c5e9330fbbf64527c1e88567c",
+      "crop_method": "source_pdf_vector_page_crop",
+      "license_status": "CC BY confirmed by PMC OA metadata; version not stated",
+      "source_hashes_frozen": true
     },
     {
       "case_id": "B04-35",
@@ -196,14 +225,7 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Overview of the general multi-agent system",
-        "role": "unified five-module LLM multi-agent workflow",
-        "manual_page_index_zero_based": 1,
-        "manual_figure_bbox_pdf_points": [
-          40,
-          380,
-          555,
-          655
-        ]
+        "role": "unified five-module LLM multi-agent workflow"
       },
       "visual_grammar": [
         "agent profile and subtask allocation",
@@ -224,8 +246,19 @@
         "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png"
       ],
-      "source_status": "pending",
-      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf"
+      "source_status": "source_verified",
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12457977.1/PMC12457977.1.pdf",
+      "source_pdf_sha256": "c39a7abf36a6df397138177cde5fe7015f120a9670438e91e357c6e1031555ce",
+      "source_figure_sha256": "918b32f4456c10027f9e492218221b1751aeb640fcfae4ce62721be92a51a848",
+      "source_image_dimensions": [
+        1946,
+        1141
+      ],
+      "page_index_zero_based": 1,
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "license_status": "CC BY 4.0 verified against publisher notice",
+      "source_hashes_frozen": true
     },
     {
       "case_id": "B04-36",
@@ -273,7 +306,18 @@
         "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
         "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png"
       ],
-      "source_status": "pending"
+      "source_status": "source_verified",
+      "source_pdf_sha256": "0303d072aec5fc6e48b4c487b8ceba7d20c0008512523c3177df627201c5ab69",
+      "source_figure_sha256": "d9831c20a7854fed242105806da5094e6ce4a78b86e11d594a134e3d2188cb45",
+      "source_image_dimensions": [
+        2010,
+        824
+      ],
+      "page_index_zero_based": 1,
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "license_status": "CC BY 4.0 verified against publisher notice",
+      "source_hashes_frozen": true
     }
   ]
 }
