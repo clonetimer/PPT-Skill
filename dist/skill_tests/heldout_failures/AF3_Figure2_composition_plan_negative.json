@@ -1,0 +1,139 @@
+{
+  "schema_version": "2.0.0",
+  "figure_id": "AF3_Figure2_heldout_negative",
+  "source": {
+    "locator": "Nature 630 (2024), Fig. 2, PDF page index 2 (printed p.495); original source pixels not verified in this attempt.",
+    "source_pdf_sha256": null,
+    "source_crop_sha256": null,
+    "source_verified": false
+  },
+  "canvas": {
+    "aspect_ratio": 0.968054211035818
+  },
+  "composition": {
+    "archetype": "multi_panel_asymmetric",
+    "reading_order": [
+      "panel_a",
+      "panel_b",
+      "panel_d",
+      "panel_c",
+      "caption"
+    ],
+    "panels": [
+      {
+        "id": "panel_a",
+        "bbox_norm": [
+          0.03,
+          0.02,
+          0.94,
+          0.18
+        ],
+        "purpose": "Pairformer architecture",
+        "primary_claim": "Pair and single representations interact through distinct triangle and attention operators.",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "upper_band",
+        "source_bbox_status": "estimated_unverified"
+      },
+      {
+        "id": "panel_b",
+        "bbox_norm": [
+          0.03,
+          0.22,
+          0.47,
+          0.28
+        ],
+        "purpose": "Diffusion module",
+        "primary_claim": "Token-level and atom-level representations are conditioned and transformed.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "lower_left",
+        "source_bbox_status": "estimated_unverified"
+      },
+      {
+        "id": "panel_d",
+        "bbox_norm": [
+          0.5,
+          0.22,
+          0.47,
+          0.28
+        ],
+        "purpose": "Training curves",
+        "primary_claim": "LDDT evolves across training and fine-tuning phases.",
+        "priority": 3,
+        "density_target": "medium",
+        "alignment_group": "lower_right",
+        "source_bbox_status": "estimated_unverified"
+      },
+      {
+        "id": "panel_c",
+        "bbox_norm": [
+          0.03,
+          0.51,
+          0.94,
+          0.29
+        ],
+        "purpose": "Training setup",
+        "primary_claim": "Inference, ground truth, mini-rollout and training modules contribute to losses and metrics.",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "lower_full_width",
+        "source_bbox_status": "estimated_unverified"
+      },
+      {
+        "id": "caption",
+        "bbox_norm": [
+          0.03,
+          0.82,
+          0.94,
+          0.16
+        ],
+        "purpose": "Figure caption and evidence boundary",
+        "primary_claim": "Explain panel-specific details and disclose visual-trace-only chart status.",
+        "priority": 3,
+        "density_target": "medium",
+        "alignment_group": "footer",
+        "source_bbox_status": "estimated_unverified"
+      }
+    ],
+    "visual_hierarchy": {
+      "primary": [
+        "panel_a",
+        "panel_c"
+      ],
+      "secondary": [
+        "panel_b"
+      ],
+      "tertiary": [
+        "panel_d",
+        "caption"
+      ]
+    },
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Panels are aligned to a common left and right margin.",
+      "Panel b and panel d share a baseline and lower-row alignment.",
+      "Panel c spans the full content width.",
+      "Caption columns align to the figure's left and right content margins."
+    ],
+    "connector_corridors": [
+      "Pair/single stream corridor in panel a.",
+      "Token/atom conditioning corridor in panel b.",
+      "Training dataflow and shared-weight corridor in panel c."
+    ]
+  },
+  "composition_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "review": {
+    "status": "rejected",
+    "reviewer": "User review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "User explicitly identified poor organization and scattered element layout; designated this case a negative example."
+    ],
+    "reasons": [
+      "Global composition is not coherent.",
+      "Visual elements are spatially scattered.",
+      "Original source page/crop was not verified before layout coordinates were authored."
+    ]
+  }
+}
