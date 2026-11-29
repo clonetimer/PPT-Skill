@@ -17,7 +17,7 @@ from compare_figure_render_v2 import run as compare_run
 
 def sample_record():
     units = [
-        {"id":"root","parent_id":None,"kind":"figure","source_bbox_norm":[0,0,1,1],"semantic_type":"figure","visual_grammar":"multi-panel","critical":True,"child_ids":["panel_a","node_a","node_b"]},
+        {"id":"root","parent_id":None,"kind":"figure","source_bbox_norm":[0,0,1,1],"semantic_type":"figure","visual_grammar":"multi-panel","critical":True,"child_ids":["panel_a"]},
         {"id":"panel_a","parent_id":"root","kind":"panel","source_bbox_norm":[0,0,1,1],"semantic_type":"panel","visual_grammar":"single panel","critical":False,"child_ids":["node_a","node_b"]},
         {"id":"node_a","parent_id":"panel_a","kind":"atomic","source_bbox_norm":[.1,.2,.2,.2],"semantic_type":"encoder","visual_grammar":"trapezoid","critical":True,"child_ids":[]},
         {"id":"node_b","parent_id":"panel_a","kind":"atomic","source_bbox_norm":[.6,.2,.2,.2],"semantic_type":"decoder","visual_grammar":"round_rect","critical":True,"child_ids":[]}
