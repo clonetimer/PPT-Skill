@@ -12,7 +12,7 @@ The first approved neural-network batch (ResNet, Transformer, GAT, TCN) demonstr
 
 The existing PR #22 branch already adds evidence-linked FigurePlan, a bounded semantic glyph vocabulary, critical-edge mutation tests, and a native compiler. Its design explicitly limits automatic semantic inference and routes source redraws to source-specific FigureSpec. It does not yet provide a complete reference-analysis package, recursive visual-unit contract, style-anchor contract, source-to-output visual-unit mapping, or a source/render comparison report.
 
-The current baseline FigurePlan vocabulary has 12 kinds. A VMamba SS2D figure requires source-specific patch grids, four directional traversal sequences, repeated parallel S6 processing, equation-rich substructure, and inverse reconstruction paths. The baseline planner rejects cross_scan as an unsupported kind rather than silently pretending it is a generic process box. This is the intended RED baseline.
+The current baseline FigurePlan vocabulary has 12 kinds. A AlphaFold 3 Figure 2 requires source-specific patch grids, four directional traversal sequences, repeated parallel S6 processing, equation-rich substructure, and inverse reconstruction paths. The baseline planner rejects cross_scan as an unsupported kind rather than silently pretending it is a generic process box. This is the intended RED baseline.
 
 ## Approved approaches
 
@@ -39,9 +39,9 @@ The contract is an extension of the existing R01–R09 source/mapping gate, not 
 - Extend the open PR #22 scientific-figure branch; do not create a parallel rendering engine.
 - Keep existing R01–R09 checks and existing FigureSpec/semantic FigurePlan behavior.
 - Add a reference-PDF analysis utility, R2 contract validation, source/render comparison, stable output element identity where needed, and tests.
-- Add one complex held-out reproduction: VMamba, Visual State Space Model, NeurIPS 2024, Figure 2 (SS2D).
-- Use the paper's public arXiv v4 PDF as the held-out source. Do not commit the full copyrighted paper or a full-page source image; CI downloads it for the test artifact and records its hash and locator.
-- Keep the final diagram's text, grid cells, operators and connectors native/editable. No full-slide raster. Preserve the original's white background, dashed group regions, source-defined scan-path colors, and compact math hierarchy; do not force the neutral-first palette over the source's own visual grammar.
+- Add one complex held-out reproduction: AlphaFold 3, Nature 2024, Figure 2 (architectural and training details).
+- Use the Nature version-of-record PDF for Accurate structure prediction of biomolecular interactions with AlphaFold 3 (DOI 10.1038/s41586-024-07487-w), page index 2 / printed page 495. The article is CC BY 4.0. Do not commit the full paper; CI downloads it for the test artifact and records the runtime hash and figure crop locator.
+- Keep panel titles, module labels, operators, arrays, connectors and formulas native/editable. Use licensed source crops only for complex molecule artwork and panel d's plot, whose raw datapoints are not available; record these as replaceable raster assets, not editable charts. Never use a full-slide raster. Preserve the source's four-panel composition, white background, fine neutral outlines, green/blue/red activation roles, yellow ground-truth paths, green prediction paths, stop-gradient symbols and curve legend; do not force a neutral-first palette over the paper's visual grammar.
 - Do not begin the next four-figure knowledge-graph batch until the held-out case has passed technical and visual review and the user has approved it.
 
 ## Non-goals
@@ -56,9 +56,9 @@ The contract is an extension of the existing R01–R09 source/mapping gate, not 
 ## Acceptance
 
 1. Unit tests cover PDF analysis, source hash invalidation, style-anchor requirements, tree acyclicity/bounds, mapping completeness, relation direction/endpoint mutations, text coverage, comparison output and the rule that automated critique cannot approve itself.
-2. CI renders the VMamba held-out PPTX, SVG, PDF and PNG from one source spec; runs R01–R09 preparation, PPTX strict audit, and source/render comparison.
+2. CI renders the AlphaFold 3 held-out PPTX, SVG, PDF and PNG from one source spec; runs R01–R09 preparation, PPTX strict audit, and source/render comparison.
 3. The held-out report includes source hash/page/crop, source-style anchors, unit/mark/edge coverage, missing text, connector mapping, editability inventory, visual comparison image, and unresolved review items.
-4. The actual source and output previews are inspected at the same display size. Four scan orders, four independent S6 paths, equations/parameter sources, merge paths and 3×3 input/output correspondence must be traceable.
+4. The actual source and output previews are inspected at the same display size. All four panels must preserve their panel order and content. Panel a: pair and single streams, four triangle operations, transition blocks, residual sums and pair-biased single attention. Panel b: per-token/per-atom conditioning, random rotation/translation, local atom attention (3 blocks), global token attention (24 blocks), local atom attention (3 blocks), and molecular output. Panel c: trunk handoff, inference diffusion, 20-iteration mini-rollout, ground truth/permuted ground truth, 48 samples, training diffusion, shared weights, confidence/metrics/loss and stop-gradient. Panel d: the original training curves and stage boundaries; do not invent datapoints.
 5. No scientific or visual hard failure is hidden by an aggregate score. A human/user review remains pending until actually performed.
 
 ## External methods reviewed
