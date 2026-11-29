@@ -1,0 +1,65 @@
+{
+  "schema_version": "r2-heldout-source.v1",
+  "trial_id": "R2-HO-33",
+  "status": "source_frozen_composition_review_pending",
+  "paper": {
+    "title": "Large Models for Machine Monitoring and Fault Diagnostics: Opportunities, Challenges, and Future Direction",
+    "authors": ["Xuefeng Chen","Yaguo Lei","Yan-Fu Li","Simon Parkinson","Xiang Li","Jinxin Liu","Fan Lu","Huan Wang","Zisheng Wang","Bin Yang","Shilong Ye","Zhibin Zhao"],
+    "venue": "Journal of Dynamics, Monitoring and Diagnostics",
+    "volume": 4,
+    "issue": 2,
+    "pages": "76–90",
+    "year": 2025,
+    "doi": "10.37965/jdmd.2025.832",
+    "paper_type": "Future Direction Paper / review",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher_pdf_url": "https://ojs.istp-press.com/dmd/article/download/832/610/6864"
+  },
+  "figure": {
+    "number": 1,
+    "caption": "LLMs in PHM.",
+    "pdf_page_1_based": 2,
+    "printed_page": 77,
+    "pdf_page_index_zero_based": 1,
+    "image_object_xref": 14,
+    "image_bbox_pdf_points": [71.5,66.4,523.7,311.7],
+    "extracted_image_dimensions_px": [2198,1192],
+    "extracted_image_file": "source/large_models_phm_figure1.jpeg",
+    "extraction_method": "Extracted the embedded Figure 1 image XObject from the source PDF without re-encoding."
+  },
+  "integrity": {
+    "source_pdf_sha256": "77d5c66aaf3cababbe1580d024fb398b4c2ef2d5b1d16733832af776f42f753b",
+    "source_crop_sha256": "99e4f6c6f5c2e97a66b3e4bbacba42d17d7b972292c5d7c4b0f2e546305537d6",
+    "source_pdf_size_bytes": 1014627,
+    "source_crop_size_bytes": 1269967,
+    "source_crop_sha256_scope": "SHA-256 of original embedded JPEG bytes extracted from PDF image XObject xref 14, not a hash of a re-rendered page screenshot."
+  },
+  "attribution": {
+    "required_credit": "Chen, X., Lei, Y., Li, Y., Parkinson, S., Li, X., Liu, J., Lu, F., Wang, H., Wang, Z., Yang, B., Ye, S., & Zhao, Z. (2025). Large Models for Machine Monitoring and Fault Diagnostics: Opportunities, Challenges, and Future Direction. Journal of Dynamics, Monitoring and Diagnostics, 4(2), 76–90. https://doi.org/10.37965/jdmd.2025.832. CC BY 4.0.",
+    "change_notice": "The source figure is preserved as an unchanged reference. Any subsequent redraw will be a derivative adaptation with layout, glyph and typography changes clearly disclosed and attributed."
+  },
+  "deduplication": {
+    "checked_prior_cases": [
+      "Trials 01–20: no matching title in the recorded 20-case inventory.",
+      "Trial 21: recorded visual content concerns fault detection/isolation, Y/N branching, three decision trees and majority voting; this is not the present six-family LM taxonomy.",
+      "Trial 22: DenseNet, original paper Figure 1.",
+      "Trial 23: Yu & Koltun, ICLR 2016, Figure 1.",
+      "Trial 24: Mask R-CNN authors' extension, Figure 3.",
+      "Trial 25: ESPCN, CVPR 2016, Figure 1.",
+      "Trial 26: FPN, CVPR 2017, Figure 3.",
+      "Trial 27: Mask R-CNN, ICCV 2017, Figure 1.",
+      "Trial 28: V2V-PoseNet, CVPR 2018, Figure 3.",
+      "Trial 29: Graph RAG-based fault diagnosis for train bogies, Figure 1.",
+      "Trial 30: LLM-TSFD, Figure 2.",
+      "Trial 31: MultiCogniGraph, Figure 2.",
+      "Trial 32: Random Forest and Model-Based Hybrid Fault Diagnosis for Satellite Attitude Control Systems, Figure 4."
+    ],
+    "result": "No duplicate source paper or figure was found in the recorded prior 1–32 inventory. Trial 21 has no recoverable title, but its recorded diagram content is structurally distinct from this figure."
+  },
+  "limitations": [
+    "This is a conceptual review taxonomy, not an empirical architecture or measured result.",
+    "The figure is a compact raster embedded in the PDF; source typography and internal details must be preserved without inventing unreadable labels.",
+    "The original is CC BY 4.0; the attribution and change notice must accompany every derivative output."
+  ]
+}
