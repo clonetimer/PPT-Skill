@@ -28,6 +28,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-dejavu-core
       - name: Enforce academic figure delivery gate and regression mutations
         run: python tools/test_academic_delivery_gate.py
+      - name: Check R2 high-fidelity figure reproduction contracts
+        run: python tools/test_figure_reproduction_r2.py
       - name: Check semantic figure planning and native compilation
         run: |
           python tools/test_scientific_figure_plan.py
