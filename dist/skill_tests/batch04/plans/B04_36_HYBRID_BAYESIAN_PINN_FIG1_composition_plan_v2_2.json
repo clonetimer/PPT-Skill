@@ -322,13 +322,13 @@
         "bbox_norm": [
           0.36,
           0.12,
-          0.105,
-          0.18
+          0.09,
+          0.19
         ],
         "label": "Li-ion battery",
         "semantic_role": "battery_image",
         "source_bbox_px": [
-          980,
+          1020,
           110,
           1210,
           300
@@ -730,7 +730,7 @@
       }
     ]
   },
-  "composition_sha256": "4a61dcb9642cde8ee40f33b71542173ba743ac5933afbc72a82e008174368c14",
+  "composition_sha256": "4f394fc315cbc4262a863d494c24a9031d01d44e76de0bcd66695fcaaf726fbe",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
