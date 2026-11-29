@@ -457,7 +457,7 @@
           0.03,
           0.04
         ],
-        "label": "⊗",
+        "label": "×",
         "semantic_role": "tensor_operation",
         "font_size": 8.5
       },
@@ -730,7 +730,7 @@
       }
     ]
   },
-  "composition_sha256": "577737c8ab47b8f54337937211fd615c6f261945fa30afe1465ed785aedd9765",
+  "composition_sha256": "4a61dcb9642cde8ee40f33b71542173ba743ac5933afbc72a82e008174368c14",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
