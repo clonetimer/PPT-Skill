@@ -12,7 +12,7 @@ The first approved neural-network batch (ResNet, Transformer, GAT, TCN) demonstr
 
 The existing PR #22 branch already adds evidence-linked FigurePlan, a bounded semantic glyph vocabulary, critical-edge mutation tests, and a native compiler. Its design explicitly limits automatic semantic inference and routes source redraws to source-specific FigureSpec. It does not yet provide a complete reference-analysis package, recursive visual-unit contract, style-anchor contract, source-to-output visual-unit mapping, or a source/render comparison report.
 
-The current baseline FigurePlan vocabulary has 12 kinds. A AlphaFold 3 Figure 2 requires source-specific patch grids, four directional traversal sequences, repeated parallel S6 processing, equation-rich substructure, and inverse reconstruction paths. The baseline planner rejects cross_scan as an unsupported kind rather than silently pretending it is a generic process box. This is the intended RED baseline.
+The current baseline FigurePlan vocabulary has 12 kinds. A AlphaFold 3 Figure 2 requires source-specific patch grids, four directional traversal sequences, repeated parallel S6 processing, equation-rich substructure, and inverse reconstruction paths. The baseline planner rejects triangle_update as an unsupported kind rather than silently pretending it is a generic process box. This is the intended RED baseline.
 
 ## Approved approaches
 
