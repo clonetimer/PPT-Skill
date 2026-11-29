@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import math
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -87,10 +91,20 @@ def add_polyline(slide, pts, color="#52646A", width=0.9):
         add_line(slide, a[0], a[1], b[0], b[1], color, width)
 
 
-def render_custom(slide, mark, x, y, w, h, font_size, fill, stroke, dashed):
+def render_custom(slide, mark, x, y, w, h, font_size, fill, stroke, dashed, source_image=None):
     kind = mark["kind"]
     label = mark.get("label", "")
     sw = mark.get("stroke_width", 0.8)
+    if kind == "source_crop":
+        if source_image is None:
+            raise ValueError(f"source image is required for source crop mark {mark['id']}")
+        sx, sy, sw, sh = mark["source_bbox_px"]
+        crop = source_image.crop((sx, sy, sx + sw, sy + sh))
+        buffer = BytesIO()
+        crop.save(buffer, format="PNG")
+        buffer.seek(0)
+        slide.shapes.add_picture(buffer, Inches(x), Inches(y), width=Inches(w), height=Inches(h))
+        return
     if kind == "text":
         add_text(slide, label, x, y, w, h, mark.get("font_size", 8), mark.get("bold", False), mark.get("align", "center"))
         return
@@ -166,7 +180,7 @@ def render_custom(slide, mark, x, y, w, h, font_size, fill, stroke, dashed):
         add_text(slide,label,x,y+h*.72,w,h*.25,mark.get("font_size",6.5),mark.get("bold",False))
 
 
-def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False):
+def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, source_image_path: Path | None = None):
     gate = validate_plan(plan, require_approved=not review_only)
     if plan["review"]["status"] != "approved" and not review_only:
         raise ValueError("draft plan is review-only; production drawing is blocked")
@@ -217,7 +231,7 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False):
         render_custom(
             slide,mark,x*width,y*height,w*width,h*height,
             mark.get("font_size",7.5),mark.get("fill","#FFFFFF"),
-            mark.get("stroke","#52646A"),mark.get("dashed",False)
+            mark.get("stroke","#52646A"),mark.get("dashed",False),source_image
         )
 
     # Same geometry in SVG preview, scaled to the full canvas.
@@ -250,7 +264,16 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False):
         dash=' stroke-dasharray="5 4"' if mark.get("dashed") else ""
         sw=1.2
         label=mark.get("label","")
-        if kind in {"rect","round_rect","ellipse","diamond","parallelogram","trapezoid","cube"}:
+        if kind == "source_crop":
+            if source_image is None:
+                raise ValueError(f"source image is required for source crop mark {mark['id']}")
+            sx0, sy0, sw0, sh0 = mark["source_bbox_px"]
+            crop = source_image.crop((sx0, sy0, sx0 + sw0, sy0 + sh0))
+            buf = BytesIO()
+            crop.save(buf, format="PNG")
+            data = base64.b64encode(buf.getvalue()).decode("ascii")
+            svg.append(f'<image x="{X:.2f}" y="{Y:.2f}" width="{W:.2f}" height="{H:.2f}" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
+        elif kind in {"rect","round_rect","ellipse","diamond","parallelogram","trapezoid","cube"}:
             if kind=="ellipse":
                 svg.append(f'<ellipse cx="{X+W/2:.2f}" cy="{Y+H/2:.2f}" rx="{W/2:.2f}" ry="{H/2:.2f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash}/>')
             elif kind=="diamond":
@@ -338,9 +361,10 @@ def main():
     parser.add_argument("--pptx",type=Path,required=True)
     parser.add_argument("--svg",type=Path,required=True)
     parser.add_argument("--review-only",action="store_true")
+    parser.add_argument("--source-image",type=Path)
     args=parser.parse_args()
     plan=json.loads(args.plan.read_text(encoding="utf-8"))
-    result=render_skeleton(plan,args.pptx,args.svg,review_only=args.review_only)
+    result=render_skeleton(plan,args.pptx,args.svg,review_only=args.review_only,source_image_path=args.source_image)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 
