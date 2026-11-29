@@ -80,6 +80,18 @@ Before recursive decomposition, the low-detail skeleton must preserve the source
 
 HO-33 R2.2 records the six source-aligned panels, 64 semantic marks and 35 typed routes, including four explicitly mapped source-crop logo assets in `dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json`. Its status remains `draft` until the user approves the whole-figure composition. See `docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md`.
 
+## R2 reconstruction mapping and render diagnostics
+
+The composition skeleton is only the macro-layout gate. Once that composition is approved, use `specs/figure_reconstruction_v2.schema.json` to maintain the recursive visual-unit tree, an independent source topology graph and the source-unit-to-FigureSpec/PPTX element map.
+
+- The visual-unit tree must be acyclic, rooted and fully reachable; parent and child declarations must agree.
+- The topology graph must be independently derived from the source. Preserve node/port identity, direction, relation type and a source-derived critical-edge list. Report critical-edge recall explicitly.
+- Every atomic source visual unit must map to one or more stable FigureSpec element IDs. Record source/target bounding boxes, semantic type, visual grammar, implementation route, connector ports, editability and review status.
+- Source logos or complex image assets may remain raster only when their source bbox/hash, attribution, change notice and raster editability boundary are recorded. All surrounding structure should remain native/editable where practical.
+- Run `python tools/validate_figure_reconstruction_v2.py record.json` during development and `--require-ready` only for a fully reviewed release candidate.
+- Use `python tools/compare_figure_render_v2.py --record record.json --source source.png --render rendered.png --output visual-diagnostics.json` for region-aligned MAE/SSIM/edge-F1 diagnostics. These metrics are explicitly non-gating and cannot compensate for missing scientific elements or incorrect topology.
+- A release-ready record requires complete leaf mapping, no duplicate target element IDs, 100% recall of source-declared critical topology edges, reviewed render regions, all technical gates passed, independent review and explicit user approval.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
