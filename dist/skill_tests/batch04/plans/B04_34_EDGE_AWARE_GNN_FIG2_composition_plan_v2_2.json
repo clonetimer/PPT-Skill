@@ -1005,23 +1005,6 @@
         ]
       },
       {
-        "id": "lstm_to_emb",
-        "from_panel": "encoder",
-        "to_panel": "encoder",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.75,
-            0.545
-          ],
-          [
-            0.65,
-            0.59
-          ]
-        ]
-      },
-      {
         "id": "hop0_to_mid",
         "from_panel": "multi_hop",
         "to_panel": "multi_hop",
@@ -1173,10 +1156,44 @@
             0.845
           ]
         ]
+      },
+      {
+        "id": "hidden_to_entity_embeddings",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.64,
+            0.595
+          ],
+          [
+            0.64,
+            0.605
+          ]
+        ]
+      },
+      {
+        "id": "hidden_to_edge_embeddings",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.8,
+            0.595
+          ],
+          [
+            0.84,
+            0.605
+          ]
+        ]
       }
     ]
   },
-  "composition_sha256": "abcf7751a032232047c0dc0f04920e7ff7fd8c2edadc18c61ebe3c771c3213d7",
+  "composition_sha256": "b50e974ca950d9e11d81bd0d8439d1a7692868f204030982685c2f460560c949",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
