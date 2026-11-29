@@ -98,8 +98,8 @@ def render_custom(slide, mark, x, y, w, h, font_size, fill, stroke, dashed, sour
     if kind == "source_crop":
         if source_image is None:
             raise ValueError(f"source image is required for source crop mark {mark['id']}")
-        sx, sy, sw, sh = mark["source_bbox_px"]
-        crop = source_image.crop((sx, sy, sx + sw, sy + sh))
+        sx, sy, ex, ey = mark["source_bbox_px"]
+        crop = source_image.crop((sx, sy, ex, ey))
         buffer = BytesIO()
         crop.save(buffer, format="PNG")
         buffer.seek(0)
@@ -268,8 +268,8 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
         if kind == "source_crop":
             if source_image is None:
                 raise ValueError(f"source image is required for source crop mark {mark['id']}")
-            sx0, sy0, sw0, sh0 = mark["source_bbox_px"]
-            crop = source_image.crop((sx0, sy0, sx0 + sw0, sy0 + sh0))
+            sx0, sy0, ex0, ey0 = mark["source_bbox_px"]
+            crop = source_image.crop((sx0, sy0, ex0, ey0))
             buf = BytesIO()
             crop.save(buf, format="PNG")
             data = base64.b64encode(buf.getvalue()).decode("ascii")
