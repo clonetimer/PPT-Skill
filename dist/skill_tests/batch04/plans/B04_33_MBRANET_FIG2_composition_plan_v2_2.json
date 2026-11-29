@@ -538,21 +538,6 @@
         "bold": true
       },
       {
-        "id": "weights",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.81,
-          0.18,
-          0.055,
-          0.25
-        ],
-        "label": "w1\nw2\nw3\nw4",
-        "semantic_role": "branch_weights",
-        "font_size": 8.5,
-        "bold": true
-      },
-      {
         "id": "sum",
         "panel_id": "main",
         "kind": "ellipse",
@@ -952,6 +937,66 @@
         "label": "X",
         "semantic_role": "block_input",
         "font_size": 9,
+        "bold": true
+      },
+      {
+        "id": "w1",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.83,
+          0.135,
+          0.035,
+          0.025
+        ],
+        "label": "w1",
+        "semantic_role": "branch_weight",
+        "font_size": 8.5,
+        "bold": true
+      },
+      {
+        "id": "w2",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.83,
+          0.225,
+          0.035,
+          0.025
+        ],
+        "label": "w2",
+        "semantic_role": "branch_weight",
+        "font_size": 8.5,
+        "bold": true
+      },
+      {
+        "id": "w3",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.83,
+          0.315,
+          0.035,
+          0.025
+        ],
+        "label": "w3",
+        "semantic_role": "branch_weight",
+        "font_size": 8.5,
+        "bold": true
+      },
+      {
+        "id": "w4",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.83,
+          0.405,
+          0.035,
+          0.025
+        ],
+        "label": "w4",
+        "semantic_role": "branch_weight",
+        "font_size": 8.5,
         "bold": true
       }
     ],
@@ -1675,7 +1720,7 @@
       }
     ]
   },
-  "composition_sha256": "071a63908ff76e464813151a3bdf3e6cb766085b2f6040df33075d5d702c5863",
+  "composition_sha256": "1b6f31a59d1066638dd17ea60b9ed5da082a2e4d9d0dbd9197913b29b158030a",
   "source_style_anchors": [
     "Blue feature-extractor region, pale orange feature-fusion region and blue-gray MFC region.",
     "Four repeated scale lanes stay aligned from F1–F4 through F1′–F4′, CSRA1–CSRA4 and y1–y4.",
