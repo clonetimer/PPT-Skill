@@ -11,14 +11,14 @@ B04 starts the next four real-paper figure reproductions, with one figure in eac
 
 | Case | Theme | Paper / figure | Main visual grammar |
 |---|---|---|---|
-| B04-33 | Neural networks | Li et al., MBRANet, Figure 2 (2024) | Residual coordinate attention, four-scale features, FPN fusion, multi-branch CSRA classifier |
+| B04-33 | Neural networks | Li et al., MBRANet, Figure 2 (2024) | Repeated Conv/Identity feature extractor, four-scale feature maps, sum/upsampling feature fusion, four CSRA branches and weighted sigmoid diagnosis |
 | B04-34 | Knowledge graphs | Zhang et al., Edge-Aware GNN for Multi-Hop Path Reasoning over Knowledge Base, Figure 2 (2022) | Query graph, typed entities/relations, graph encoder, multi-hop updates, answer scoring |
 | B04-35 | LLMs | Li et al., A Survey on LLM-Based Multi-Agent Systems, Figure 1 (2024) | Five-module workflow: profile, perception, self-action, mutual interaction and evolution |
 | B04-36 | Mathematical/physics fusion | Nascimento et al., Hybrid Bayesian Physics-Informed Neural Network for Li-ion Battery Prognosis, Figure 1 (2023) | Heterogeneous data, physics/data/Bayesian graph nodes, RNN state update, uncertainty-aware prognosis |
 
 ## 2. Why these four
 
-- **B04-33** is not a repeat of the earlier ResNet or dual-branch-attention examples. Its central challenge is the full chain from residual coordinate attention to four-scale feature extraction, top-down FPN fusion, four class-specific classifier branches and weighted decision fusion. It exercises nested topology and multi-scale data typing.
+- **B04-33** is not a repeat of the earlier ResNet or dual-branch-attention examples. Its central challenge is the full chain from repeated Conv/Identity feature extraction to four aligned feature maps, sum/upsampling feature fusion, four CSRA branches and weighted sigmoid diagnosis. It exercises nested topology and multi-scale data typing.
 - **B04-34** is a knowledge-base question-answering graph, not another generic GNN or GraphRAG application. The figure combines question-conditioned graph construction, typed entity and predicate representations, iterative message passing and answer scoring.
 - **B04-35** is a unified LLM-based multi-agent framework with five distinct lifecycle modules. Its figure combines multimodal perception, knowledge/memory/retrieval, reasoning/planning trajectories, agent interaction and reflection-driven evolution. It tests a broader agent workflow and the distinction between inputs, internal state, collaboration and self-improvement.
 - **B04-36** combines mathematical models, learned components and Bayesian uncertainty in one engineering application. It tests the visual expression of physical equations, neural recurrence, heterogeneous data and uncertainty rather than another plain PINN block diagram.
