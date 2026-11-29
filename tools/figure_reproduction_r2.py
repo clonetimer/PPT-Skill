@@ -15,7 +15,7 @@ import fitz
 from PIL import Image, ImageChops, ImageDraw
 from pptx import Presentation
 
-from reference_figure_analysis import analyze_reference_pdf
+from reference_figure_analysis import analyze_reference_pdf, find_figure_bbox_from_anchors
 
 
 class ReproductionError(ValueError):
