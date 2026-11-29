@@ -13,6 +13,7 @@ from pathlib import Path
 
 import fitz
 from PIL import Image, ImageChops, ImageDraw
+from pptx import Presentation
 
 from reference_figure_analysis import analyze_reference_pdf
 
@@ -236,6 +237,33 @@ def _fit(image, max_w, max_h):
     scale = min(max_w / image.width, max_h / image.height)
     size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
     return image.resize(size, Image.Resampling.LANCZOS)
+
+
+def extract_pptx_element_map(pptx_path):
+    """Return stable semantic shape names and PowerPoint shape IDs."""
+    deck = Presentation(pptx_path)
+    result = {}
+    for slide_index, slide in enumerate(deck.slides):
+        for shape in slide.shapes:
+            name = str(getattr(shape, "name", "") or "")
+            if name:
+                result[name] = {"shape_id": int(shape.shape_id), "slide_index": slide_index,
+                                "shape_type": str(shape.shape_type)}
+    return result
+
+
+def validate_rendered_mapping(pptx_path, mapping):
+    """Check that every FigureSpec element referenced by the contract survived in PPTX."""
+    actual = extract_pptx_element_map(pptx_path)
+    required = set()
+    for section in ("visual_units", "source_marks", "relations"):
+        for item in mapping.get(section, {}).values():
+            required.update(item.get("element_ids", []))
+    missing = [element_id for element_id in sorted(required)
+               if element_id not in actual and not any(name.startswith(element_id + "__") for name in actual)]
+    _need(not missing, "PPTX is missing stable FigureSpec element identities: " + ", ".join(missing))
+    return {"passed": True, "mapped_element_count": len(required),
+            "actual_named_shape_count": len(actual), "shape_map": actual}
 
 
 def compare_reference_render(reference_analysis, contract, mapping, candidate_pdf, output_dir):
