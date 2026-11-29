@@ -1,0 +1,1652 @@
+{
+  "schema_version": "2.2.0",
+  "figure_id": "R2_HO_33_SOURCE_ALIGNED_SKELETON_V22",
+  "source": {
+    "locator": "PDF page 2 (1-based; printed page 77), Figure 1 image XObject; image bbox on page [71.5, 66.4, 523.7, 311.7] PDF points; extracted source image 2198x1192 px.",
+    "source_pdf_sha256": "77d5c66aaf3cababbe1580d024fb398b4c2ef2d5b1d16733832af776f42f753b",
+    "source_crop_sha256": "99e4f6c6f5c2e97a66b3e4bbacba42d17d7b972292c5d7c4b0f2e546305537d6",
+    "source_verified": true,
+    "source_image_width": 2198,
+    "source_image_height": 1192,
+    "source_pdf_page_index_zero_based": 1,
+    "source_pdf_image_xref": 14,
+    "source_image_bbox_pdf_points": [
+      71.5,
+      66.4,
+      523.7,
+      311.7
+    ]
+  },
+  "canvas": {
+    "aspect_ratio": 1.8439597315436242
+  },
+  "composition": {
+    "archetype": "multi_panel_grid",
+    "reading_order": [
+      "panel_icl",
+      "panel_finetuning",
+      "panel_rag",
+      "panel_multimodal",
+      "panel_lm_hub",
+      "panel_timeseries"
+    ],
+    "panels": [
+      {
+        "id": "panel_icl",
+        "bbox_norm": [
+          0.003185,
+          0.005872,
+          0.32848,
+          0.48406
+        ],
+        "purpose": "In-context learning",
+        "primary_claim": "Agent roles and a structured prompt template condition the LM with observed behaviour and domain context.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "top_row",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          7,
+          7,
+          729,
+          584
+        ],
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "panel_finetuning",
+        "bbox_norm": [
+          0.33212,
+          0.005872,
+          0.33485,
+          0.48406
+        ],
+        "purpose": "Fine-tuning",
+        "primary_claim": "Low-rank A/B adaptation branches update frozen pretrained weights and are merged into adapted weights.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "top_row",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          730,
+          7,
+          1466,
+          584
+        ],
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "panel_rag",
+        "bbox_norm": [
+          0.667425,
+          0.005872,
+          0.328935,
+          0.48406
+        ],
+        "purpose": "RAG",
+        "primary_claim": "Sensor observations drive database retrieval and query generation before a response is produced.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "top_row",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          1467,
+          7,
+          2190,
+          584
+        ],
+        "frame_style": "solid",
+        "title_position": "top"
+      },
+      {
+        "id": "panel_multimodal",
+        "bbox_norm": [
+          0.003185,
+          0.490772,
+          0.32848,
+          0.503356
+        ],
+        "purpose": "Multimodal",
+        "primary_claim": "Signal, image and text encoders produce aligned embeddings that are concatenated and passed through an LM.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "bottom_row",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          7,
+          585,
+          729,
+          1185
+        ],
+        "frame_style": "solid",
+        "title_position": "bottom"
+      },
+      {
+        "id": "panel_lm_hub",
+        "bbox_norm": [
+          0.33212,
+          0.490772,
+          0.33485,
+          0.503356
+        ],
+        "purpose": "Central LM hub and PHM tasks",
+        "primary_claim": "A central LM hub integrates five method families and supports four PHM tasks.",
+        "priority": 1,
+        "density_target": "medium",
+        "alignment_group": "bottom_center",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          730,
+          585,
+          1466,
+          1185
+        ],
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "panel_timeseries",
+        "bbox_norm": [
+          0.667425,
+          0.490772,
+          0.328935,
+          0.503356
+        ],
+        "purpose": "Time-series",
+        "primary_claim": "Signal and condition are patch-tokenized, embedded, processed by repeated attention/normalization and used to predict fault type or RUL.",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "bottom_row",
+        "source_bbox_status": "source_verified",
+        "source_bbox_px": [
+          1467,
+          585,
+          2190,
+          1185
+        ],
+        "frame_style": "solid",
+        "title_position": "bottom"
+      }
+    ],
+    "visual_hierarchy": {
+      "primary": [
+        "panel_lm_hub"
+      ],
+      "secondary": [
+        "panel_icl",
+        "panel_finetuning",
+        "panel_rag",
+        "panel_multimodal",
+        "panel_timeseries"
+      ],
+      "tertiary": []
+    },
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Use three equal vertical columns with source-verified dividers at x=729/730 and x=1466/1467 px.",
+      "Align the three method-family panels on a shared top-row baseline and common height.",
+      "Align the three lower panels on a shared bottom-row baseline and common height.",
+      "Keep the LM hub in the lower centre column; do not turn it into a detached side legend or move it outside the five incoming method paths.",
+      "Preserve the distinct header/footer bands: method-family headings at the top and Multimodal/Time-series labels at the bottom."
+    ],
+    "connector_corridors": [
+      "Three top-row methods remain independent and converge from their lower edges toward the central LM hub.",
+      "Multimodal and time-series paths enter the central LM hub laterally from left and right.",
+      "The LM hub feeds the PHM task block vertically below.",
+      "Within ICL, agent roles are listed separately from the dashed prompt-template content.",
+      "Within fine-tuning, the pretrained weights and A/B low-rank branches remain parallel and merge into H.",
+      "Within RAG, database, query generation and retrieved data form a horizontal subflow inside a single RAG container.",
+      "Within multimodal learning, signal/image/text encoders produce separate embeddings that are grouped and aligned before concatenation, LM and answer/result.",
+      "Within time-series learning, the vertical prediction path is distinct from the repeated attention/normalization stack on its right."
+    ],
+    "skeleton_marks": [
+      {
+        "id": "icl_agent_chip",
+        "panel_id": "panel_icl",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.105,
+          0.095,
+          0.065
+        ],
+        "label": "Agent",
+        "semantic_role": "agent_chip",
+        "fill": "#E9F7FB"
+      },
+      {
+        "id": "icl_robot",
+        "panel_id": "panel_icl",
+        "kind": "robot",
+        "bbox_norm": [
+          0.145,
+          0.098,
+          0.065,
+          0.085
+        ],
+        "label": "",
+        "semantic_role": "robot_icon"
+      },
+      {
+        "id": "icl_prompt_heading",
+        "panel_id": "panel_icl",
+        "kind": "text",
+        "bbox_norm": [
+          0.215,
+          0.105,
+          0.105,
+          0.06
+        ],
+        "label": "Prompt Template",
+        "semantic_role": "prompt_heading",
+        "font_size": 8.5,
+        "bold": true
+      },
+      {
+        "id": "icl_role_list",
+        "panel_id": "panel_icl",
+        "kind": "text",
+        "bbox_norm": [
+          0.018,
+          0.195,
+          0.175,
+          0.265
+        ],
+        "label": "• Recommender\n• Evaluator\n• Observation\n• Failure Extraction",
+        "semantic_role": "agent_roles",
+        "font_size": 8.1,
+        "align": "left"
+      },
+      {
+        "id": "icl_prompt_box",
+        "panel_id": "panel_icl",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.195,
+          0.195,
+          0.125,
+          0.265
+        ],
+        "label": "Query:\nReturning the observed\nbehavior…\nFull description:\n[observed]\nAnswer: …",
+        "semantic_role": "prompt_template",
+        "font_size": 6.6,
+        "align": "left",
+        "dashed": true
+      },
+      {
+        "id": "icl_document_icon",
+        "panel_id": "panel_icl",
+        "kind": "document",
+        "bbox_norm": [
+          0.278,
+          0.215,
+          0.027,
+          0.05
+        ],
+        "label": "",
+        "semantic_role": "prompt_document"
+      },
+      {
+        "id": "ft_lora_label",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.343,
+          0.09,
+          0.105,
+          0.11
+        ],
+        "label": "Low-Rank\nAdaptation",
+        "semantic_role": "low_rank_adaptation",
+        "font_size": 7.5,
+        "fill": "#EAF1F8"
+      },
+      {
+        "id": "ft_llm_cube",
+        "panel_id": "panel_finetuning",
+        "kind": "cube",
+        "bbox_norm": [
+          0.345,
+          0.235,
+          0.105,
+          0.19
+        ],
+        "label": "LLMs",
+        "semantic_role": "base_model",
+        "font_size": 8
+      },
+      {
+        "id": "ft_x_input",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.49,
+          0.085,
+          0.105,
+          0.05
+        ],
+        "label": "X",
+        "semantic_role": "input_activation",
+        "fill": "#E9F7D9",
+        "font_size": 8.5,
+        "bold": true,
+        "dashed": true
+      },
+      {
+        "id": "ft_pretrained",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.465,
+          0.19,
+          0.09,
+          0.16
+        ],
+        "label": "Pretrained\nWeights",
+        "semantic_role": "frozen_weights",
+        "fill": "#DDF4F8",
+        "font_size": 7.5,
+        "dashed": true
+      },
+      {
+        "id": "ft_adapter_a",
+        "panel_id": "panel_finetuning",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.575,
+          0.175,
+          0.075,
+          0.085
+        ],
+        "label": "A",
+        "semantic_role": "low_rank_a",
+        "fill": "#E8E3FC",
+        "font_size": 9,
+        "bold": true,
+        "dashed": true
+      },
+      {
+        "id": "ft_adapter_b",
+        "panel_id": "panel_finetuning",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.575,
+          0.275,
+          0.075,
+          0.085
+        ],
+        "label": "B",
+        "semantic_role": "low_rank_b",
+        "fill": "#E8E3FC",
+        "font_size": 9,
+        "bold": true,
+        "dashed": true
+      },
+      {
+        "id": "ft_pretrained_out",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.465,
+          0.37,
+          0.09,
+          0.045
+        ],
+        "label": "",
+        "semantic_role": "frozen_output",
+        "fill": "#DDF4F8",
+        "dashed": true
+      },
+      {
+        "id": "ft_adapter_out",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.575,
+          0.37,
+          0.075,
+          0.045
+        ],
+        "label": "",
+        "semantic_role": "adapter_output",
+        "fill": "#E8E3FC",
+        "dashed": true
+      },
+      {
+        "id": "ft_plus",
+        "panel_id": "panel_finetuning",
+        "kind": "text",
+        "bbox_norm": [
+          0.545,
+          0.425,
+          0.03,
+          0.04
+        ],
+        "label": "+",
+        "semantic_role": "merge_operator",
+        "font_size": 16,
+        "bold": true
+      },
+      {
+        "id": "ft_merged_h",
+        "panel_id": "panel_finetuning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.5,
+          0.455,
+          0.12,
+          0.035
+        ],
+        "label": "H",
+        "semantic_role": "merged_weights",
+        "fill": "#E9F7D9",
+        "font_size": 8,
+        "bold": true,
+        "dashed": true
+      },
+      {
+        "id": "rag_waveform",
+        "panel_id": "panel_rag",
+        "kind": "waveform",
+        "bbox_norm": [
+          0.69,
+          0.1,
+          0.055,
+          0.055
+        ],
+        "label": "",
+        "semantic_role": "sensor_waveform"
+      },
+      {
+        "id": "rag_sensor_box",
+        "panel_id": "panel_rag",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.765,
+          0.105,
+          0.18,
+          0.055
+        ],
+        "label": "Sensors",
+        "semantic_role": "sensor_input",
+        "font_size": 8.5
+      },
+      {
+        "id": "rag_container",
+        "panel_id": "panel_rag",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.22,
+          0.285,
+          0.205
+        ],
+        "label": "RAG",
+        "semantic_role": "rag_container",
+        "font_size": 8,
+        "bold": true
+      },
+      {
+        "id": "rag_database",
+        "panel_id": "panel_rag",
+        "kind": "database",
+        "bbox_norm": [
+          0.715,
+          0.285,
+          0.055,
+          0.075
+        ],
+        "label": "Database",
+        "semantic_role": "database_retrieval",
+        "font_size": 6.5
+      },
+      {
+        "id": "rag_query",
+        "panel_id": "panel_rag",
+        "kind": "brain",
+        "bbox_norm": [
+          0.815,
+          0.28,
+          0.055,
+          0.075
+        ],
+        "label": "Query\nGeneration",
+        "semantic_role": "query_generation",
+        "font_size": 6.3
+      },
+      {
+        "id": "rag_retrieve",
+        "panel_id": "panel_rag",
+        "kind": "document",
+        "bbox_norm": [
+          0.91,
+          0.28,
+          0.045,
+          0.075
+        ],
+        "label": "Retrieve\nData",
+        "semantic_role": "retrieved_data",
+        "font_size": 6.2
+      },
+      {
+        "id": "rag_response",
+        "panel_id": "panel_rag",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.79,
+          0.435,
+          0.13,
+          0.05
+        ],
+        "label": "Response Generator",
+        "semantic_role": "response_generation",
+        "font_size": 6.8
+      },
+      {
+        "id": "mm_signal_icon",
+        "panel_id": "panel_multimodal",
+        "kind": "waveform",
+        "bbox_norm": [
+          0.012,
+          0.56,
+          0.045,
+          0.06
+        ],
+        "label": "",
+        "semantic_role": "signal_icon"
+      },
+      {
+        "id": "mm_signal_encoder",
+        "panel_id": "panel_multimodal",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.065,
+          0.545,
+          0.085,
+          0.085
+        ],
+        "label": "Signal\nencoder",
+        "semantic_role": "signal_encoder",
+        "fill": "#F3F6C9",
+        "font_size": 7.4
+      },
+      {
+        "id": "mm_signal_embed",
+        "panel_id": "panel_multimodal",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.17,
+          0.565,
+          0.018,
+          0.065
+        ],
+        "label": "",
+        "semantic_role": "signal_embedding",
+        "fill": "#F3F6C9"
+      },
+      {
+        "id": "mm_image_icon",
+        "panel_id": "panel_multimodal",
+        "kind": "image_icon",
+        "bbox_norm": [
+          0.012,
+          0.66,
+          0.045,
+          0.06
+        ],
+        "label": "",
+        "semantic_role": "image_icon"
+      },
+      {
+        "id": "mm_image_encoder",
+        "panel_id": "panel_multimodal",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.065,
+          0.645,
+          0.085,
+          0.085
+        ],
+        "label": "Image\nencoder",
+        "semantic_role": "image_encoder",
+        "fill": "#F2DFF7",
+        "font_size": 7.4
+      },
+      {
+        "id": "mm_image_embed",
+        "panel_id": "panel_multimodal",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.17,
+          0.665,
+          0.018,
+          0.065
+        ],
+        "label": "",
+        "semantic_role": "image_embedding",
+        "fill": "#F2DFF7"
+      },
+      {
+        "id": "mm_text_icon",
+        "panel_id": "panel_multimodal",
+        "kind": "document",
+        "bbox_norm": [
+          0.012,
+          0.76,
+          0.045,
+          0.06
+        ],
+        "label": "",
+        "semantic_role": "text_icon"
+      },
+      {
+        "id": "mm_text_encoder",
+        "panel_id": "panel_multimodal",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.065,
+          0.745,
+          0.085,
+          0.085
+        ],
+        "label": "Text\nencoder",
+        "semantic_role": "text_encoder",
+        "fill": "#E3F4D9",
+        "font_size": 7.4
+      },
+      {
+        "id": "mm_text_embed",
+        "panel_id": "panel_multimodal",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.17,
+          0.765,
+          0.018,
+          0.065
+        ],
+        "label": "",
+        "semantic_role": "text_embedding",
+        "fill": "#E3F4D9"
+      },
+      {
+        "id": "mm_embedding_bracket",
+        "panel_id": "panel_multimodal",
+        "kind": "bracket",
+        "bbox_norm": [
+          0.195,
+          0.575,
+          0.025,
+          0.255
+        ],
+        "label": "",
+        "semantic_role": "embedding_group"
+      },
+      {
+        "id": "mm_alignment_box",
+        "panel_id": "panel_multimodal",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.225,
+          0.565,
+          0.095,
+          0.255
+        ],
+        "label": "Alignment\n\nConcatenate",
+        "semantic_role": "alignment_fusion",
+        "font_size": 7.1,
+        "dashed": true
+      },
+      {
+        "id": "mm_alignment_matrix",
+        "panel_id": "panel_multimodal",
+        "kind": "matrix",
+        "bbox_norm": [
+          0.25,
+          0.625,
+          0.06,
+          0.075
+        ],
+        "label": "",
+        "semantic_role": "alignment_matrix"
+      },
+      {
+        "id": "mm_concat_bars",
+        "panel_id": "panel_multimodal",
+        "kind": "stack",
+        "bbox_norm": [
+          0.238,
+          0.74,
+          0.03,
+          0.075
+        ],
+        "label": "",
+        "semantic_role": "concatenated_embeddings"
+      },
+      {
+        "id": "mm_lm_block",
+        "panel_id": "panel_multimodal",
+        "kind": "trapezoid",
+        "bbox_norm": [
+          0.278,
+          0.75,
+          0.032,
+          0.07
+        ],
+        "label": "LM",
+        "semantic_role": "multimodal_lm",
+        "font_size": 6.5
+      },
+      {
+        "id": "mm_answer",
+        "panel_id": "panel_multimodal",
+        "kind": "chat_bubble",
+        "bbox_norm": [
+          0.306,
+          0.755,
+          0.025,
+          0.06
+        ],
+        "label": "",
+        "semantic_role": "answer_result"
+      },
+      {
+        "id": "hub_oval",
+        "panel_id": "panel_lm_hub",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.395,
+          0.535,
+          0.21,
+          0.205
+        ],
+        "label": "",
+        "semantic_role": "central_lm_hub",
+        "stroke": "#35434B",
+        "stroke_width": 1.8
+      },
+      {
+        "id": "hub_model_1",
+        "panel_id": "panel_lm_hub",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.435,
+          0.565,
+          0.04,
+          0.05
+        ],
+        "label": "M1",
+        "semantic_role": "model_family",
+        "font_size": 5.6,
+        "fill": "#EAF2FF"
+      },
+      {
+        "id": "hub_model_2",
+        "panel_id": "panel_lm_hub",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.525,
+          0.565,
+          0.04,
+          0.05
+        ],
+        "label": "M2",
+        "semantic_role": "model_family",
+        "font_size": 5.6,
+        "fill": "#F0ECFF"
+      },
+      {
+        "id": "hub_model_3",
+        "panel_id": "panel_lm_hub",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.435,
+          0.645,
+          0.04,
+          0.05
+        ],
+        "label": "M3",
+        "semantic_role": "model_family",
+        "font_size": 5.6,
+        "fill": "#F5F5F5"
+      },
+      {
+        "id": "hub_model_4",
+        "panel_id": "panel_lm_hub",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.525,
+          0.645,
+          0.04,
+          0.05
+        ],
+        "label": "M4",
+        "semantic_role": "model_family",
+        "font_size": 5.6,
+        "fill": "#E8F6FF"
+      },
+      {
+        "id": "hub_lms_label",
+        "panel_id": "panel_lm_hub",
+        "kind": "text",
+        "bbox_norm": [
+          0.48,
+          0.6,
+          0.045,
+          0.035
+        ],
+        "label": "LMs",
+        "semantic_role": "central_model_label",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "hub_tasks",
+        "panel_id": "panel_lm_hub",
+        "kind": "text",
+        "bbox_norm": [
+          0.34,
+          0.8,
+          0.32,
+          0.14
+        ],
+        "label": "Anomaly Detection\nFault Diagnosis\nRUL Prediction\nMaintenance Recommendation",
+        "semantic_role": "phm_tasks",
+        "font_size": 9,
+        "bold": true
+      },
+      {
+        "id": "ts_signal",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.545,
+          0.095,
+          0.055
+        ],
+        "label": "Signal",
+        "semantic_role": "signal_input",
+        "font_size": 7.6
+      },
+      {
+        "id": "ts_condition",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.79,
+          0.545,
+          0.115,
+          0.055
+        ],
+        "label": "Condition",
+        "semantic_role": "condition_input",
+        "font_size": 7.6
+      },
+      {
+        "id": "ts_patch",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.625,
+          0.215,
+          0.055
+        ],
+        "label": "Patch / Tokenize",
+        "semantic_role": "patch_tokenize",
+        "font_size": 8
+      },
+      {
+        "id": "ts_embedding",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.715,
+          0.215,
+          0.055
+        ],
+        "label": "Embedding",
+        "semantic_role": "embedding",
+        "font_size": 8
+      },
+      {
+        "id": "ts_large_model",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.805,
+          0.13,
+          0.055
+        ],
+        "label": "Large Model",
+        "semantic_role": "time_series_model",
+        "font_size": 8
+      },
+      {
+        "id": "ts_fault_rul",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.895,
+          0.13,
+          0.045
+        ],
+        "label": "Fault type / RUL",
+        "semantic_role": "prediction",
+        "font_size": 7.2
+      },
+      {
+        "id": "ts_attention_container",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.835,
+          0.575,
+          0.135,
+          0.335
+        ],
+        "label": "",
+        "semantic_role": "attention_stack_container",
+        "dashed": true
+      },
+      {
+        "id": "ts_attention_1",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.855,
+          0.6,
+          0.095,
+          0.075
+        ],
+        "label": "Multi-head\nAttention",
+        "semantic_role": "multihead_attention",
+        "font_size": 6.5
+      },
+      {
+        "id": "ts_norm_1",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.855,
+          0.69,
+          0.095,
+          0.065
+        ],
+        "label": "Add &\nLayer Norm",
+        "semantic_role": "add_norm",
+        "font_size": 6.5
+      },
+      {
+        "id": "ts_attention_2",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.855,
+          0.765,
+          0.095,
+          0.065
+        ],
+        "label": "Multi-head\nAttention",
+        "semantic_role": "multihead_attention",
+        "font_size": 6.5
+      },
+      {
+        "id": "ts_norm_2",
+        "panel_id": "panel_timeseries",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.855,
+          0.84,
+          0.095,
+          0.055
+        ],
+        "label": "Add &\nLayer Norm",
+        "semantic_role": "add_norm",
+        "font_size": 6.2
+      },
+      {
+        "id": "ts_n_times",
+        "panel_id": "panel_timeseries",
+        "kind": "text",
+        "bbox_norm": [
+          0.84,
+          0.55,
+          0.04,
+          0.025
+        ],
+        "label": "N ×",
+        "semantic_role": "repeat_depth",
+        "font_size": 7,
+        "bold": true
+      }
+    ],
+    "connectors": [
+      {
+        "id": "icl_observation_prompt",
+        "from_panel": "panel_icl",
+        "to_panel": "panel_icl",
+        "kind": "context",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.175,
+            0.335
+          ],
+          [
+            0.195,
+            0.335
+          ]
+        ]
+      },
+      {
+        "id": "ft_x_to_weights",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.535,
+            0.135
+          ],
+          [
+            0.51,
+            0.19
+          ]
+        ]
+      },
+      {
+        "id": "ft_x_to_a",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.56,
+            0.135
+          ],
+          [
+            0.61,
+            0.175
+          ]
+        ]
+      },
+      {
+        "id": "ft_weights_to_out",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.51,
+            0.35
+          ],
+          [
+            0.51,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "ft_a_to_out",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.612,
+            0.26
+          ],
+          [
+            0.612,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "ft_b_to_out",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.612,
+            0.36
+          ],
+          [
+            0.612,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "ft_weights_merge",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.51,
+            0.415
+          ],
+          [
+            0.54,
+            0.44
+          ]
+        ]
+      },
+      {
+        "id": "ft_adapter_merge",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.612,
+            0.415
+          ],
+          [
+            0.575,
+            0.44
+          ]
+        ]
+      },
+      {
+        "id": "rag_sensor_to_container",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_rag",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.855,
+            0.16
+          ],
+          [
+            0.855,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "rag_db_to_query",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_rag",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.775,
+            0.325
+          ],
+          [
+            0.81,
+            0.325
+          ]
+        ]
+      },
+      {
+        "id": "rag_query_to_data",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_rag",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.87,
+            0.325
+          ],
+          [
+            0.905,
+            0.325
+          ]
+        ]
+      },
+      {
+        "id": "rag_retrieval_to_response",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_rag",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.855,
+            0.425
+          ],
+          [
+            0.855,
+            0.435
+          ]
+        ]
+      },
+      {
+        "id": "mm_signal_to_embed",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.15,
+            0.588
+          ],
+          [
+            0.17,
+            0.598
+          ]
+        ]
+      },
+      {
+        "id": "mm_image_to_embed",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.15,
+            0.688
+          ],
+          [
+            0.17,
+            0.698
+          ]
+        ]
+      },
+      {
+        "id": "mm_text_to_embed",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.15,
+            0.788
+          ],
+          [
+            0.17,
+            0.798
+          ]
+        ]
+      },
+      {
+        "id": "mm_embed_to_align",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.188,
+            0.598
+          ],
+          [
+            0.225,
+            0.598
+          ]
+        ]
+      },
+      {
+        "id": "mm_align_to_concat",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.275,
+            0.71
+          ],
+          [
+            0.275,
+            0.74
+          ]
+        ]
+      },
+      {
+        "id": "mm_concat_to_lm",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.268,
+            0.777
+          ],
+          [
+            0.278,
+            0.785
+          ]
+        ]
+      },
+      {
+        "id": "mm_lm_to_answer",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.31,
+            0.785
+          ],
+          [
+            0.315,
+            0.785
+          ]
+        ]
+      },
+      {
+        "id": "ts_input_to_patch",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.795,
+            0.6
+          ],
+          [
+            0.795,
+            0.625
+          ]
+        ]
+      },
+      {
+        "id": "ts_patch_to_embedding",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.795,
+            0.68
+          ],
+          [
+            0.795,
+            0.715
+          ]
+        ]
+      },
+      {
+        "id": "ts_embedding_to_model",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.795,
+            0.77
+          ],
+          [
+            0.795,
+            0.805
+          ]
+        ]
+      },
+      {
+        "id": "ts_model_to_prediction",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.755,
+            0.86
+          ],
+          [
+            0.755,
+            0.895
+          ]
+        ]
+      },
+      {
+        "id": "ts_stack_attention1",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.9,
+            0.675
+          ],
+          [
+            0.9,
+            0.69
+          ]
+        ]
+      },
+      {
+        "id": "ts_stack_norm1",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.9,
+            0.755
+          ],
+          [
+            0.9,
+            0.765
+          ]
+        ]
+      },
+      {
+        "id": "ts_stack_attention2",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.9,
+            0.83
+          ],
+          [
+            0.9,
+            0.84
+          ]
+        ]
+      },
+      {
+        "id": "ts_embedding_to_stack",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.905,
+            0.74
+          ],
+          [
+            0.94,
+            0.74
+          ]
+        ]
+      },
+      {
+        "id": "ts_stack_to_model",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.855,
+            0.87
+          ],
+          [
+            0.82,
+            0.83
+          ]
+        ]
+      },
+      {
+        "id": "icl_to_lm_hub",
+        "from_panel": "panel_icl",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.32,
+            0.485
+          ],
+          [
+            0.36,
+            0.51
+          ],
+          [
+            0.42,
+            0.56
+          ]
+        ]
+      },
+      {
+        "id": "finetune_to_lm_hub",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.5,
+            0.485
+          ],
+          [
+            0.5,
+            0.535
+          ]
+        ]
+      },
+      {
+        "id": "rag_to_lm_hub",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.675,
+            0.485
+          ],
+          [
+            0.64,
+            0.51
+          ],
+          [
+            0.58,
+            0.56
+          ]
+        ]
+      },
+      {
+        "id": "multimodal_to_lm_hub",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.325,
+            0.7
+          ],
+          [
+            0.365,
+            0.7
+          ],
+          [
+            0.405,
+            0.65
+          ]
+        ]
+      },
+      {
+        "id": "timeseries_to_lm_hub",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.675,
+            0.7
+          ],
+          [
+            0.635,
+            0.7
+          ],
+          [
+            0.595,
+            0.65
+          ]
+        ]
+      },
+      {
+        "id": "lm_hub_to_phm_tasks",
+        "from_panel": "panel_lm_hub",
+        "to_panel": "panel_lm_hub",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.5,
+            0.74
+          ],
+          [
+            0.5,
+            0.79
+          ]
+        ]
+      }
+    ]
+  },
+  "source_style_anchors": [
+    "Three compact top-row method panels feed a central model hub; lower-left and lower-right panels feed the same hub laterally.",
+    "Panel titles are centered at the top for ICL, Fine-tuning and RAG; Multimodal and Time-series are centered in bottom footer bands.",
+    "The central LM hub has no extra panel title or heavy panel frame; the oval itself carries the LMs label.",
+    "ICL uses a robot glyph, bullet role list and a dashed prompt-template field.",
+    "Fine-tuning distinguishes the LLM cube, frozen pretrained weights, parallel A/B trapezoids, separate output bars, plus merge and H output.",
+    "RAG groups database, query-generation and retrieved-data icons in one rounded container between Sensors and Response Generator.",
+    "Multimodal uses three differently colored trapezoidal encoders, thin embedding bars, a brace, dashed alignment matrix, concatenation bars and a tapered LM glyph.",
+    "Time-series uses a vertical tokenization/embedding/prediction path alongside a dashed repeated attention and add/layer-normalization stack.",
+    "Connectors are thin, mostly orthogonal or short direct routes; the five method-family arrows converge on the central oval.",
+    "White background, dark neutral outlines and restrained source-semantic pastel fills; no generic card shadows or decorative panels."
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "Pending user whole-figure composition review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "Original embedded Figure 1 JPEG extracted from the source PDF and source PDF/crop hashes verified.",
+      "All six source panel regions were inspected individually at native 2198x1192 crop scale.",
+      "The skeleton now represents the principal source-specific object grammar and all five hub pathways."
+    ],
+    "reasons": [
+      "Awaiting user review of the source-aligned semantic skeleton before detailed recursive decomposition."
+    ]
+  },
+  "composition_sha256": "ec643b53d56b2cdfa55946ad28d330903c414348a7ded7f67e961cc7265873b7"
+}
