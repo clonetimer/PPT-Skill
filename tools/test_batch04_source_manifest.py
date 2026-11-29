@@ -48,7 +48,7 @@ class Batch04ManifestTests(unittest.TestCase):
         for case in self.data["cases"]:
             self.assertTrue(case["paper"]["license"])
             self.assertTrue(case["paper"]["license_url"].startswith("https://"))
-            self.assertEqual(case["source_status"], "pending")
+            self.assertEqual(case["source_status"], "source_verified")
 
 
 if __name__ == "__main__":
