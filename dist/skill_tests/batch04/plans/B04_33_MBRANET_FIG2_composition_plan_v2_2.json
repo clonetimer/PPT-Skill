@@ -306,7 +306,7 @@
           0.035,
           0.045
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "elementwise_sum",
         "font_size": 10,
         "bold": true
@@ -321,7 +321,7 @@
           0.035,
           0.045
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "elementwise_sum",
         "font_size": 10,
         "bold": true
@@ -336,7 +336,7 @@
           0.035,
           0.045
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "elementwise_sum",
         "font_size": 10,
         "bold": true
@@ -547,7 +547,7 @@
           0.04,
           0.06
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "weighted_sum",
         "font_size": 11,
         "bold": true
@@ -671,7 +671,7 @@
           0.04,
           0.06
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "residual_add",
         "font_size": 10
       },
@@ -743,7 +743,7 @@
           0.04,
           0.06
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "residual_add",
         "font_size": 10
       },
@@ -772,7 +772,7 @@
           0.035,
           0.05
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "legend_operator",
         "font_size": 9
       },
@@ -1417,7 +1417,7 @@
         "arrow_end": true,
         "points_norm": [
           [
-            0.3,
+            0.305,
             0.805
           ],
           [
@@ -1468,7 +1468,7 @@
         "arrow_end": true,
         "points_norm": [
           [
-            0.68,
+            0.685,
             0.805
           ],
           [
@@ -1667,7 +1667,7 @@
         ]
       },
       {
-        "id": "upsample_f4_f3",
+        "id": "upsampling_vertical",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
@@ -1675,52 +1675,18 @@
         "color": "#E86C75",
         "points_norm": [
           [
-            0.335,
+            0.39,
             0.46
           ],
           [
-            0.4,
-            0.46
-          ],
-          [
-            0.47,
-            0.37
-          ],
-          [
-            0.505,
-            0.37
-          ]
-        ]
-      },
-      {
-        "id": "upsample_f3_f2",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "color": "#E86C75",
-        "points_norm": [
-          [
-            0.335,
-            0.37
-          ],
-          [
-            0.4,
-            0.37
-          ],
-          [
-            0.47,
-            0.27
-          ],
-          [
-            0.505,
-            0.27
+            0.39,
+            0.16
           ]
         ]
       }
     ]
   },
-  "composition_sha256": "1b6f31a59d1066638dd17ea60b9ed5da082a2e4d9d0dbd9197913b29b158030a",
+  "composition_sha256": "6da20d86967ce16a8054408e0f5e474e4ec97d245114a65c695221670836d577",
   "source_style_anchors": [
     "Blue feature-extractor region, pale orange feature-fusion region and blue-gray MFC region.",
     "Four repeated scale lanes stay aligned from F1–F4 through F1′–F4′, CSRA1–CSRA4 and y1–y4.",
