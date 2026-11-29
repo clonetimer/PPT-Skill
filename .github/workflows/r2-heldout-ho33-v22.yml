@@ -38,7 +38,7 @@ jobs:
             dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json \
             --pptx artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.pptx \
             --svg artifacts/r2_ho_33/R2_HO_33_source_aligned_skeleton.svg \
-            --review-only \\
+            --review-only \
             --source-image artifacts/r2_ho_33/source/large_models_phm_figure1.jpeg
           python - <<'PY'
           import cairosvg
