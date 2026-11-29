@@ -33,6 +33,10 @@ class Batch04ManifestTests(unittest.TestCase):
             self.assertGreaterEqual(case["figure"]["number"], 1)
             self.assertTrue(case["figure"]["caption_anchor"])
             self.assertTrue(case["paper"]["pdf_url"].startswith("https://"))
+            for fallback in case.get("pdf_fallback_urls", []):
+                self.assertTrue(fallback.startswith("https://"))
+            for image_url in case.get("source_figure_image_urls", []):
+                self.assertTrue(image_url.startswith("https://"))
             self.assertTrue(case["paper"]["publisher_url"].startswith("https://"))
 
     def test_each_case_has_semantic_and_topology_checks(self):
