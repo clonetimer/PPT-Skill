@@ -1,0 +1,92 @@
+{
+  "schema_version": "batch04-source-receipt.v1",
+  "batch_id": "B04",
+  "verified_at": "2026-11-29",
+  "workflow_run_url": "https://github.com/clonetimer/PPT-Skill/actions/runs/46252323710",
+  "workflow_run_head_sha": "7c0d5153382d71aa4d772971408a670bcdfb8092",
+  "source_count": 4,
+  "all_source_pdfs_downloaded": true,
+  "all_source_figure_crops_visually_inspected": true,
+  "manual_crop_cases": [
+    "B04-34"
+  ],
+  "cases": [
+    {
+      "case_id": "B04-33",
+      "doi": "10.1038/s41598-024-62813-6",
+      "figure_number": 2,
+      "pdf_url": "https://www.nature.com/articles/s41598-024-62813-6.pdf",
+      "source_pdf_sha256": "c50fd91ace04836ea2e91b394f4e715a1b1461cb4e9e117bd0bd0d3f387e6231",
+      "page_index_zero_based": 3,
+      "source_figure_sha256": "a569344dac61d9113f452ea5184ebe13ed9f5e66eee1381a4f91494dd0a990a4",
+      "source_image_dimensions": [
+        1772,
+        973
+      ],
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-024-62813-6/MediaObjects/41598_2024_62813_Fig2_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "source_figure_bbox_pdf_points": null,
+      "license": "CC BY 4.0",
+      "license_status": "CC BY 4.0 verified against publisher notice"
+    },
+    {
+      "case_id": "B04-34",
+      "doi": "10.1155/2022/4734179",
+      "figure_number": 2,
+      "pdf_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/PMC9581621.1.pdf",
+      "source_pdf_sha256": "87b0c4f2ede0a8df86e4d1576274fb8b13938164e2e6b462e0e38a73cd81ea71",
+      "page_index_zero_based": 4,
+      "source_figure_sha256": "d0ba38a97ab1e866ce47e2ddc830ee5fc33bcbb1411b2007801f64d6f6f39700",
+      "source_image_dimensions": [
+        2168,
+        1492
+      ],
+      "source_figure_image_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9581621.1/CIN2022-4734179.002.jpg",
+      "crop_method": "source_pdf_vector_page_crop",
+      "source_figure_bbox_pdf_points": [
+        38,
+        75,
+        580,
+        448
+      ],
+      "license": "Creative Commons Attribution (version not stated in the publisher PDF)",
+      "license_status": "CC BY confirmed by PMC OA metadata; version not stated"
+    },
+    {
+      "case_id": "B04-35",
+      "doi": "10.1007/s44336-024-00009-2",
+      "figure_number": 1,
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s44336-024-00009-2.pdf",
+      "source_pdf_sha256": "c39a7abf36a6df397138177cde5fe7015f120a9670438e91e357c6e1031555ce",
+      "page_index_zero_based": 1,
+      "source_figure_sha256": "918b32f4456c10027f9e492218221b1751aeb640fcfae4ce62721be92a51a848",
+      "source_image_dimensions": [
+        1946,
+        1141
+      ],
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "source_figure_bbox_pdf_points": null,
+      "license": "CC BY 4.0",
+      "license_status": "CC BY 4.0 verified against publisher notice"
+    },
+    {
+      "case_id": "B04-36",
+      "doi": "10.1038/s41598-023-33018-0",
+      "figure_number": 1,
+      "pdf_url": "https://www.nature.com/articles/s41598-023-33018-0.pdf",
+      "source_pdf_sha256": "0303d072aec5fc6e48b4c487b8ceba7d20c0008512523c3177df627201c5ab69",
+      "page_index_zero_based": 1,
+      "source_figure_sha256": "d9831c20a7854fed242105806da5094e6ce4a78b86e11d594a134e3d2188cb45",
+      "source_image_dimensions": [
+        2010,
+        824
+      ],
+      "source_figure_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
+      "crop_method": "publisher_original_figure_image",
+      "source_figure_bbox_pdf_points": null,
+      "license": "CC BY 4.0",
+      "license_status": "CC BY 4.0 verified against publisher notice"
+    }
+  ]
+}
