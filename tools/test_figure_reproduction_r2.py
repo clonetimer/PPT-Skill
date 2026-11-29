@@ -45,8 +45,8 @@ class FigureReproductionR2Tests(unittest.TestCase):
         )
         self.contract = {
             "schema_version": "r2-figure-reproduction-1.0",
-            "id": "synthetic_ss2d",
-            "claim": "Four complementary 1D scans are processed independently and merged into a 2D feature map.",
+            "id": "synthetic_pairformer",
+            "claim": "The Pairformer processes pair and single representations through triangle operators and residual updates.",
             "reference": {
                 "path": "reference.pdf",
                 "sha256": hashlib.sha256(self.source.read_bytes()).hexdigest(),
@@ -71,7 +71,7 @@ class FigureReproductionR2Tests(unittest.TestCase):
             "visual_units": [
                 {"id": "root", "parent_id": None, "kind": "whole_figure",
                  "source_bbox": [0, 0, 1, 1], "reading_order": 0,
-                 "semantic_role": "complete SS2D method", "route": "native_vector",
+                 "semantic_role": "complete Pairformer method", "route": "native_vector",
                  "editability": "native", "risk": "high", "critical": True},
                 {"id": "input", "parent_id": "root", "kind": "patch_grid",
                  "source_bbox": [0.02, 0.2, 0.12, 0.72], "reading_order": 1,
@@ -125,10 +125,10 @@ class FigureReproductionR2Tests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_baseline_planner_rejects_vmamba_specific_visual_object(self):
+    def test_baseline_planner_rejects_af3_specific_triangle_operator(self):
         """Record the pre-R2 limitation: current 12-glyph planner has no SS2D grammar."""
         source = self.root / "brief.txt"
-        source.write_text("Four directional scans feed independent S6 blocks.", encoding="utf-8")
+        source.write_text("Pairformer triangle updates feed residual additions and pair-biased single attention.", encoding="utf-8")
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         brief = {
             "schema_version": "1.0", "id": "vmamba", "title": "SS2D",
@@ -137,7 +137,7 @@ class FigureReproductionR2Tests(unittest.TestCase):
             "canvas": {"width_in": 12, "height_in": 4},
             "evidence": [{"id": "src", "path": "brief.txt", "sha256": digest,
                           "locator": "line 1", "kind": "user_brief"}],
-            "nodes": [{"id": "scan", "kind": "cross_scan", "label": "Cross-scan",
+            "nodes": [{"id": "scan", "kind": "triangle_update", "label": "Triangle update",
                        "params": {}, "box": [1, 1, 3, 2], "evidence": ["src"]}],
             "edges": [], "critical_edges": ["scan_in", "scan_out"], "unknowns": [],
         }
