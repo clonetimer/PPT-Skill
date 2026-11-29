@@ -92,6 +92,16 @@ The composition skeleton is only the macro-layout gate. Once that composition is
 - Use `python tools/compare_figure_render_v2.py --record record.json --source source.png --render rendered.png --output visual-diagnostics.json` for region-aligned MAE/SSIM/edge-F1 diagnostics. These metrics are explicitly non-gating and cannot compensate for missing scientific elements or incorrect topology.
 - A release-ready record requires complete leaf mapping, no duplicate target element IDs, 100% recall of source-declared critical topology edges, reviewed render regions, all technical gates passed, independent review and explicit user approval.
 
+## B04 skeleton visual QA — projection typography and group labels
+
+- Skeleton approval previews must be checked at their actual slide aspect ratio and presentation size, not only as JSON or SVG source.
+- Use a practical typography floor of 8.5 pt for labelled scientific marks in the skeleton; module headings should generally be 10–11 pt. A label may be smaller only when it is a secondary source annotation that cannot be enlarged without changing source semantics, and it must be recorded for review.
+- Do not put a text label in the centre of a large background/container shape when internal marks occupy that space. Keep the container label empty and place a separate, aligned heading in a reserved title band.
+- Avoid duplicate headings: choose either the panel title band or an internal heading, unless the source explicitly repeats both.
+- Every major module must show its scientific function through source-specific operators, typed objects, or input/output roles; avoid empty boxes with generic prose.
+- A quantitative plot remains a data figure. Preserve source axes, traces, observations, legends and uncertainty bands as a source crop or a faithful data reconstruction; do not convert it into a mechanism diagram.
+- Review each source figure before naming its operators. Do not infer FPN, attention, or other architecture terms from the paper title alone; use the actual figure's labels and topology.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
