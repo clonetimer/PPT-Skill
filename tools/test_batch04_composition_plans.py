@@ -37,6 +37,12 @@ class Batch04CompositionPlanTests(unittest.TestCase):
             self.assertFalse(result["drawing_allowed"])
             self.assertGreater(result["semantic_marks"], 5)
             self.assertGreater(result["connectors"], 3)
+            undersized = [
+                mark["id"] for mark in plan["composition"]["skeleton_marks"]
+                if mark.get("label") and mark["kind"] != "source_crop"
+                and mark.get("font_size", 0) < 8.5
+            ]
+            self.assertEqual(undersized, [], f"{case_id} has labels below the 8.5 pt skeleton floor")
 
     def test_source_pdf_and_crop_hashes_match_frozen_manifest(self):
         for case_id, path in PLAN_FILES.items():
