@@ -217,15 +217,6 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
             add_line(slide,X,Y+H-.060,X+W,Y+H-.060,"#33474B",0.95)
             add_text(slide,panel["purpose"],X+.04,Y+H-.058,W-.08,.052,12,True,font="Times New Roman")
 
-    # Routes behind objects.
-    for connector in comp["connectors"]:
-        pts=[(x*width,y*height) for x,y in connector["points_norm"]]
-        dashed=connector.get("dashed",False)
-        for a,b in zip(pts[:-1],pts[1:]):
-            add_line(slide,a[0],a[1],b[0],b[1],connector.get("color","#66747A"),connector.get("width",0.8),dashed)
-        if connector["arrow_end"]:
-            add_arrow(slide,pts,connector.get("color","#66747A"),connector.get("width",0.8))
-
     # Source-specific marks, each composed of native editable shapes/text.
     for mark in comp["skeleton_marks"]:
         x,y,w,h=mark["bbox_norm"]
@@ -234,6 +225,17 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
             mark.get("font_size",7.5),mark.get("fill","#FFFFFF"),
             mark.get("stroke","#52646A"),mark.get("dashed",False),source_image
         )
+
+
+    # Connectors are drawn after nodes so routes remain visible across translucent/filled group containers.
+    for connector in comp["connectors"]:
+        pts=[(x*width,y*height) for x,y in connector["points_norm"]]
+        dashed=connector.get("dashed",False)
+        for a,b in zip(pts[:-1],pts[1:]):
+            add_line(slide,a[0],a[1],b[0],b[1],connector.get("color","#66747A"),connector.get("width",0.8),dashed)
+        if connector["arrow_end"]:
+            add_arrow(slide,pts,connector.get("color","#66747A"),connector.get("width",0.8))
+
 
     # Same geometry in SVG preview, scaled to the full canvas.
     svg_w,svg_h=1600,round(1600/plan["canvas"]["aspect_ratio"])
@@ -253,12 +255,6 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
         elif panel["title_position"]=="bottom":
             svg.append(f'<path d="M {sx(x):.2f} {sy(y+h-.060):.2f} H {sx(x+w):.2f}" stroke="#33474B" stroke-width="1"/>')
             svg.append(f'<text x="{sx(x+w/2):.2f}" y="{sy(y+h-.018):.2f}" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" font-weight="bold" fill="#26343A">{html.escape(panel["purpose"])}</text>')
-    for connector in comp["connectors"]:
-        pts=" ".join(f"{sx(x):.2f},{sy(y):.2f}" for x,y in connector["points_norm"])
-        marker=' marker-end="url(#arrow)"' if connector["arrow_end"] else ""
-        dash=' stroke-dasharray="5 4"' if connector.get("dashed") else ""
-        svg.append(f'<polyline points="{pts}" fill="none" stroke="{connector.get("color","#66747A")}" stroke-width="{connector.get("width",0.8)*1.4:.2f}" stroke-linecap="round" stroke-linejoin="round"{marker}{dash}/>')
-    svg.insert(1,'<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#66747A" stroke-width="1.1"/></marker></defs>')
     for mark in comp["skeleton_marks"]:
         x,y,w,h=mark["bbox_norm"];X,Y,W,H=sx(x),sy(y),sx(w),sy(h)
         kind=mark["kind"];fill=mark.get("fill","#FFFFFF");stroke=mark.get("stroke","#52646A")
@@ -348,6 +344,12 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
         elif kind=="stack":
             for i,c in enumerate(["#E9E4C0","#E9CBEA","#D6E9D3"]):
                 svg.append(f'<rect x="{X+i*W*.27:.2f}" y="{Y+H*.06:.2f}" width="{W*.22:.2f}" height="{H*.88:.2f}" fill="{c}" stroke="{stroke}" stroke-width=".8"/>')
+    for connector in comp["connectors"]:
+        pts=" ".join(f"{sx(x):.2f},{sy(y):.2f}" for x,y in connector["points_norm"])
+        marker=' marker-end="url(#arrow)"' if connector["arrow_end"] else ""
+        dash=' stroke-dasharray="5 4"' if connector.get("dashed") else ""
+        svg.append(f'<polyline points="{pts}" fill="none" stroke="{connector.get("color","#66747A")}" stroke-width="{connector.get("width",0.8)*1.4:.2f}" stroke-linecap="round" stroke-linejoin="round"{marker}{dash}/>')
+    svg.insert(1,'<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#66747A" stroke-width="1.1"/></marker></defs>')
     svg.append("</svg>")
     pptx_path.parent.mkdir(parents=True,exist_ok=True)
     svg_path.parent.mkdir(parents=True,exist_ok=True)
