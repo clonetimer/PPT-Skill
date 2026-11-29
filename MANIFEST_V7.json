@@ -103,7 +103,9 @@
       "tools/compare_figure_render_v2.py",
       "tools/test_figure_reconstruction_v2.py",
       "tools/fetch_batch04_sources.py",
-      "tools/test_batch04_source_manifest.py"
+      "tools/test_batch04_source_manifest.py",
+      "tools/test_batch04_composition_plans.py",
+      "tools/render_batch04_skeletons.py"
     ],
     "docs": [
       "docs/CHANGELOG.md",
@@ -202,11 +204,16 @@
       "dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json",
       "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json",
       "dist/skill_tests/batch04/B04_source_manifest.json",
-      "dist/skill_tests/batch04/B04_source_intake_receipt.json"
+      "dist/skill_tests/batch04/B04_source_intake_receipt.json",
+      "dist/skill_tests/batch04/plans/B04_33_MBRANET_FIG2_composition_plan_v2_2.json",
+      "dist/skill_tests/batch04/plans/B04_34_EDGE_AWARE_GNN_FIG2_composition_plan_v2_2.json",
+      "dist/skill_tests/batch04/plans/B04_35_LLM_MULTI_AGENT_SURVEY_FIG1_composition_plan_v2_2.json",
+      "dist/skill_tests/batch04/plans/B04_36_HYBRID_BAYESIAN_PINN_FIG1_composition_plan_v2_2.json"
     ],
     "workflows": [
       ".github/workflows/r2-heldout-ho33.yml",
-      ".github/workflows/batch04-source-intake.yml"
+      ".github/workflows/batch04-source-intake.yml",
+      ".github/workflows/batch04-composition-skeletons.yml"
     ]
   },
   "source_policy": "Do not redistribute the publisher's original graphical abstract; keep only source links and editable derivative redraws."
