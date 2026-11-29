@@ -5285,7 +5285,8 @@
       "sw": 0.45,
       "id": "el_0341",
       "semantic_role": "schematic_grid",
-      "evidence_ref": "source_1"
+      "evidence_ref": "source_1",
+      "semantic_id": "c_48_samples"
     },
     {
       "type": "text",
