@@ -188,7 +188,7 @@
         "source_bbox_norm": [
           0.03,
           0.22,
-          0.44,
+          0.47,
           0.28
         ],
         "critical": false
@@ -313,7 +313,7 @@
           0.03,
           0.82,
           0.94,
-          0.16
+          0.17
         ],
         "critical": false
       },
@@ -1019,12 +1019,13 @@
         "children": [],
         "kind": "object",
         "source_bbox_norm": [
-          0.474,
+          0.46,
           0.361,
-          0.022,
+          0.02,
           0.03
         ],
-        "critical": true
+        "critical": true,
+        "semantic_id": "b_output_atoms"
       },
       {
         "id": "edge_b01",
@@ -1821,7 +1822,8 @@
           0.06,
           0.04
         ],
-        "critical": true
+        "critical": true,
+        "semantic_id": "c_48_samples"
       },
       {
         "id": "c_training",
@@ -2173,9 +2175,9 @@
         "kind": "caption_note",
         "source_bbox_norm": [
           0.035,
-          0.956,
+          0.95,
           0.93,
-          0.025
+          0.02
         ],
         "critical": false
       }
@@ -5830,10 +5832,10 @@
         0.035
       ],
       "target_bbox_norm": [
-        0.055,
-        0.075,
-        0.062,
-        0.035
+        0.05500000000000001,
+        0.0755082284607938,
+        0.061999999999999986,
+        0.03484995159728946
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5853,9 +5855,9 @@
       ],
       "target_bbox_norm": [
         0.868,
-        0.075,
-        0.062,
-        0.035
+        0.0755082284607938,
+        0.06199999999999992,
+        0.03484995159728946
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5874,10 +5876,10 @@
         0.015
       ],
       "target_bbox_norm": [
-        0.055,
-        0.153,
-        0.062,
-        0.015
+        0.05500000000000001,
+        0.15295256534365925,
+        0.061999999999999986,
+        0.014520813165537261
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5896,10 +5898,10 @@
         0.015
       ],
       "target_bbox_norm": [
-        0.928,
-        0.143,
-        0.042,
-        0.015
+        0.9279999999999999,
+        0.14327202323330107,
+        0.041999999999999996,
+        0.014520813165537261
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5918,10 +5920,10 @@
         0.026
       ],
       "target_bbox_norm": [
-        0.058,
-        0.249,
+        0.057999999999999996,
+        0.2487899322362052,
         0.062,
-        0.026
+        0.026137463697967087
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5940,10 +5942,10 @@
         0.026
       ],
       "target_bbox_norm": [
-        0.058,
-        0.282,
+        0.057999999999999996,
+        0.28170377541142305,
         0.062,
-        0.026
+        0.026137463697967087
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
@@ -5962,13 +5964,105 @@
         0.013
       ],
       "target_bbox_norm": [
-        0.058,
-        0.315,
+        0.057999999999999996,
+        0.31461761858664083,
         0.062,
-        0.013
+        0.012584704743465625
       ],
       "review_status": "pending",
       "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "panel_a",
+      "figure_spec_element_ids": [
+        "el_0002",
+        "el_0020",
+        "el_0042"
+      ],
+      "implementation": "native_text",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.03,
+        0.02,
+        0.94,
+        0.18
+      ],
+      "target_bbox_norm": [
+        0.054000000000000006,
+        0.04356243949661181,
+        0.7990000000000002,
+        0.10454985479186835
+      ],
+      "review_status": "pending",
+      "notes": "Panel-level mapping for axes, panel letters, annotations and visual marks not represented as separate semantic nodes."
+    },
+    {
+      "source_unit_id": "panel_b",
+      "figure_spec_element_ids": [
+        "el_0064",
+        "el_0068",
+        "el_0075",
+        "el_0105",
+        "el_0107",
+        "el_0109",
+        "el_0111",
+        "el_0113",
+        "el_0115",
+        "el_0117",
+        "el_0119",
+        "el_0121",
+        "el_0123",
+        "el_0125",
+        "el_0127",
+        "el_0129",
+        "el_0131",
+        "el_0133",
+        "el_0135",
+        "el_0137",
+        "el_0140",
+        "el_0141",
+        "el_0142",
+        "el_0143",
+        "el_0144"
+      ],
+      "implementation": "native_text",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.03,
+        0.22,
+        0.47,
+        0.28
+      ],
+      "target_bbox_norm": [
+        0.05500000000000001,
+        0.2265246853823814,
+        0.852,
+        0.24298160696999038
+      ],
+      "review_status": "pending",
+      "notes": "Panel-level mapping for axes, panel letters, annotations and visual marks not represented as separate semantic nodes."
+    },
+    {
+      "source_unit_id": "panel_c",
+      "figure_spec_element_ids": [
+        "el_0341"
+      ],
+      "implementation": "native_composite",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.03,
+        0.51,
+        0.94,
+        0.29
+      ],
+      "target_bbox_norm": [
+        0.51,
+        0.5459825750242013,
+        0.05800000000000001,
+        0.04065827686350435
+      ],
+      "review_status": "pending",
+      "notes": "Panel-level mapping for axes, panel letters, annotations and visual marks not represented as separate semantic nodes."
     }
   ],
   "render_comparison": {
@@ -6006,13 +6100,13 @@
         "source_bbox_norm": [
           0.03,
           0.22,
-          0.44,
+          0.47,
           0.28
         ],
         "render_bbox_norm": [
           0.03,
           0.22,
-          0.44,
+          0.47,
           0.28
         ],
         "comparison_status": "pending"
@@ -6058,13 +6152,13 @@
           0.03,
           0.82,
           0.94,
-          0.16
+          0.17
         ],
         "render_bbox_norm": [
           0.03,
           0.82,
           0.94,
-          0.16
+          0.17
         ],
         "comparison_status": "pending"
       }
@@ -6078,5 +6172,6 @@
     "final_size_render": "pending",
     "independent_domain_review": "not_requested",
     "human_approval": "not_requested"
-  }
+  },
+  "status": "pressure_test"
 }
