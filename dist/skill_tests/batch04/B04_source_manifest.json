@@ -196,7 +196,14 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Overview of the general multi-agent system",
-        "role": "unified five-module LLM multi-agent workflow"
+        "role": "unified five-module LLM multi-agent workflow",
+        "manual_page_index_zero_based": 1,
+        "manual_figure_bbox_pdf_points": [
+          40,
+          380,
+          537,
+          642
+        ]
       },
       "visual_grammar": [
         "agent profile and subtask allocation",
