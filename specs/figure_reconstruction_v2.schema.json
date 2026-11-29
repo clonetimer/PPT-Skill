@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clonetimer/PPT-Skill/specs/figure_reconstruction_v2.schema.json",
+  "title": "R2 recursive visual-unit, topology and source-to-PPTX reconstruction record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "figure_id",
+    "source",
+    "style_anchors",
+    "visual_unit_tree",
+    "topology_graph",
+    "element_mappings",
+    "assets",
+    "render_comparison",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "figure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_pdf_sha256",
+        "source_crop_sha256",
+        "page_index",
+        "crop_bbox_px",
+        "source_image_dimensions",
+        "license"
+      ],
+      "properties": {
+        "source_pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_crop_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crop_bbox_px": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "source_image_dimensions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "paper_doi": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "source_locator": {
+          "type": "string"
+        }
+      }
+    },
+    "style_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "dimension",
+          "observation",
+          "render_expectation",
+          "priority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "source_bbox_norm": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "observation": {
+            "type": "string"
+          },
+          "render_expectation": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "visual_unit_tree": {
+      "type": "object",
+      "required": [
+        "root_id",
+        "units"
+      ],
+      "properties": {
+        "root_id": {
+          "type": "string"
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "parent_id",
+              "kind",
+              "source_bbox_norm",
+              "semantic_type",
+              "visual_grammar",
+              "critical",
+              "child_ids"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "parent_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "figure",
+                  "panel",
+                  "compound",
+                  "atomic",
+                  "connector",
+                  "caption",
+                  "annotation"
+                ]
+              },
+              "panel_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_bbox_norm": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "semantic_type": {
+                "type": "string"
+              },
+              "visual_grammar": {
+                "type": "string"
+              },
+              "critical": {
+                "type": "boolean"
+              },
+              "child_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source_text": {
+                "type": "string"
+              },
+              "source_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "topology_graph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "source_edges",
+        "reconstructed_edges",
+        "critical_edge_ids"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "visual_unit_id",
+              "semantic_type",
+              "ports"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "visual_unit_id": {
+                "type": "string"
+              },
+              "semantic_type": {
+                "type": "string"
+              },
+              "ports": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "direction",
+                    "relative_xy"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "direction": {
+                      "enum": [
+                        "in",
+                        "out",
+                        "bidirectional"
+                      ]
+                    },
+                    "relative_xy": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "source_edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "reconstructed_edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "critical_edge_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "element_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_unit_id",
+          "source_bbox_norm",
+          "semantic_type",
+          "visual_grammar",
+          "figure_spec_element_ids",
+          "implementation",
+          "editability",
+          "review_status"
+        ],
+        "properties": {
+          "source_unit_id": {
+            "type": "string"
+          },
+          "source_bbox_norm": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "semantic_type": {
+            "type": "string"
+          },
+          "visual_grammar": {
+            "type": "string"
+          },
+          "connector_ports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "direction"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "direction": {
+                  "enum": [
+                    "in",
+                    "out",
+                    "bidirectional"
+                  ]
+                },
+                "target_element_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "figure_spec_element_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "implementation": {
+            "enum": [
+              "native_shape",
+              "native_text",
+              "native_connector",
+              "svg_vector",
+              "source_image",
+              "raster_asset"
+            ]
+          },
+          "editability": {
+            "enum": [
+              "fully_editable",
+              "partially_editable",
+              "vector_editable",
+              "raster_asset"
+            ]
+          },
+          "source_asset_id": {
+            "type": "string"
+          },
+          "target_bbox_norm": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "review_status": {
+            "enum": [
+              "pending",
+              "passed",
+              "rejected"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_sha256",
+          "kind",
+          "editability",
+          "attribution"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_bbox_norm": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "editability": {
+            "enum": [
+              "vector_editable",
+              "raster_asset"
+            ]
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "change_notice": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "render_comparison": {
+      "type": "object",
+      "required": [
+        "source_image_path",
+        "render_image_path",
+        "regions",
+        "metrics_policy",
+        "overall_status"
+      ],
+      "properties": {
+        "source_image_path": {
+          "type": "string"
+        },
+        "render_image_path": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "source_bbox_norm",
+              "target_bbox_norm",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "source_bbox_norm": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "target_bbox_norm": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "properties": {
+                  "mae": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "ssim": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "edge_f1": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "status": {
+                "enum": [
+                  "pending",
+                  "diagnostic_only",
+                  "reviewed"
+                ]
+              }
+            }
+          }
+        },
+        "metrics_policy": {
+          "const": "diagnostic_only"
+        },
+        "overall_status": {
+          "enum": [
+            "pending",
+            "diagnostic_only",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "scientific_semantics",
+        "topology",
+        "source_visual_fidelity",
+        "editability",
+        "final_size_render",
+        "independent_review",
+        "user_approval"
+      ],
+      "properties": {
+        "scientific_semantics": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "topology": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "source_visual_fidelity": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "editability": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "final_size_render": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "independent_review": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "user_approval": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_node_id",
+        "target_node_id",
+        "relation",
+        "direction",
+        "critical"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source_node_id": {
+          "type": "string"
+        },
+        "target_node_id": {
+          "type": "string"
+        },
+        "source_port_id": {
+          "type": "string"
+        },
+        "target_port_id": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "forward",
+            "reverse",
+            "bidirectional"
+          ]
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "source_evidence": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
