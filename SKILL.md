@@ -27,7 +27,7 @@ Produce technically accurate, readable academic-defense presentations. Select vi
 
 1. Identify the audience, scientific claim, source files, delivery medium and final size. For a journal figure, record its current author-guide URL and production limits before layout.
 2. Retrieve and inspect the actual source artwork before planning. Record the source PDF hash, exact page/crop locator, crop hash, licence and source availability. A hash of a citation ledger is not a hash of the original artwork; never present one as the other.
-3. **Freeze whole-figure composition before recursive object decomposition.** Create a composition plan that records the figure archetype, source-verified panel bounds, each panel's purpose and claim, reading order, visual hierarchy, density target, alignment groups, negative-space regions and connector corridors. Inspect the low-detail composition skeleton as one page at intended final size. Do not proceed to atom-level drawing until the composition review is approved. Run `python tools/validate_composition_plan_v2.py plan.json --require-approved`; a draft, rejected plan, missing source crop hash or unverified panel bounds blocks drawing. Render the approved macro layout with `python tools/render_composition_skeleton_v2.py plan.json --pptx composition.pptx --svg composition.svg` and review that whole-page skeleton before detailed drawing. `--allow-rejected` is diagnostic-only and must never be used to authorize production drawing.
+3. **Freeze whole-figure composition before recursive object decomposition.** Create a composition plan that records the figure archetype, source-verified panel bounds, each panel's purpose and claim, reading order, visual hierarchy, density target, alignment groups, negative-space regions and connector corridors. Inspect the low-detail composition skeleton as one page at intended final size. Do not proceed to atom-level drawing until the composition review is approved. For v2.0 plans, run `python tools/validate_composition_plan_v2.py plan.json --require-approved`. For v2.1 semantic plans, run `python tools/validate_composition_plan_v2_1.py plan.json --require-approved`. A draft, rejected plan, missing source crop hash or unverified panel bounds blocks production drawing. Render v2.1 draft geometry for review only with `python tools/render_composition_skeleton_v2_1.py plan.json --pptx composition.pptx --svg composition.svg --review-only`; this does not authorize detailed drawing.
 4. Write the DeckSpec/SlideSpecs for a talk and a FigureContract for each figure. Mark source-visible, paper-grounded, domain-adapted or data-driven evidence and list unresolved claims. Keep the global composition plan independent of the scientific topology.
 5. Build ScientificIR and the recursive visual-unit tree from the source: panels → compound visual units → atomic objects. Maintain a separate topology graph for nodes, operators, connectors, directions, ports, branches and feedback. Derive the critical-edge checklist independently from the drawing implementation.
    For a node-link method figure, require a nonempty source-derived critical-route list before rendering. Check grouped states and every repeated member or head separately; the presence of a color somewhere in the figure does not prove every attention bundle contains that head.
@@ -51,6 +51,20 @@ A valid ScientificIR, complete element mapping, native editability or high pixel
 - Keep negative cases. Do not repair a rejected sample cosmetically and relabel it as a successful holdout.
 - The validator checks plan integrity and review prerequisites, not academic quality. A human whole-figure review remains mandatory.
 - The AlphaFold 3 Figure 2 attempt is preserved as a rejected negative example in `dist/skill_tests/heldout_failures/`; it is not an approved reference or a passed benchmark.
+
+## R2.1 semantic composition skeleton
+
+R2.1 extends the composition-first gate from panel rectangles and prose claims to an editable semantic wireframe.
+
+- Use `specs/composition_plan_v2_1.schema.json` for plans with semantic skeleton marks and typed connector routes.
+- Every composition region must contain at least one semantic mark. Each mark has a source panel, normalized bounding box, primitive type and semantic role.
+- Every connector has a source panel, target panel, route points, data/control/feedback type and arrow-end declaration. Validate that routes stay within the canvas and terminate inside the declared panels.
+- Render draft plans only with `python tools/render_composition_skeleton_v2_1.py plan.json --pptx composition.pptx --svg composition.svg --review-only`. This creates a review skeleton; it does not authorize detailed drawing.
+- The SVG and editable PPTX must use the same normalized canvas geometry. Regression tests must verify full-canvas SVG bounds, connector count and editable native objects.
+- Use neutral outlines for the skeleton. Distinct scientific marks and connectors carry the macro structure; do not replace the source with a generic grid of text cards.
+- Keep the plan in draft until the user or designated reviewer approves the entire composition. Only then may recursive decomposition and final drawing proceed.
+
+The first R2 HO-33 attempt exposed an SVG scaling defect and a prose-only skeleton that omitted hub-and-spoke relations. The R2.1 failure record and corrected review workflow are retained under `docs/R2_1_HO33_RENDERER_FAILURE.md` and `docs/R2_1_HO33_COMPOSITION_REVIEW.md`.
 
 ## Scope
 
