@@ -257,8 +257,11 @@ def main() -> int:
             "pdf_url": case["paper"]["pdf_url"],
             "fetch_status": "pending",
         }
+        pmc_metadata = fetch_pmc_metadata(case["paper"].get("pmc_metadata_url"))
+        if pmc_metadata:
+            record["pmc_metadata"] = pmc_metadata
         try:
-            pdf_urls = [case["paper"]["pdf_url"]] + case.get("pdf_fallback_urls", [])
+            pdf_urls = [case["paper"]["pdf_url"]] + case.get("paper", {}).get("pdf_fallback_urls", [])
             pdf_bytes, pdf_source_url, pdf_errors = fetch_pdf(pdf_urls)
             pdf_path = case_dir / f"{case_id}_source.pdf"
             pdf_path.write_bytes(pdf_bytes)
@@ -267,9 +270,6 @@ def main() -> int:
             record["source_pdf_size_bytes"] = len(pdf_bytes)
             record["source_pdf_download_url"] = pdf_source_url
             record["pdf_fallback_errors"] = pdf_errors
-            pmc_metadata = fetch_pmc_metadata(case["paper"].get("pmc_metadata_url"))
-            if pmc_metadata:
-                record["pmc_metadata"] = pmc_metadata
 
             doc = fitz.open(stream=pdf_bytes, filetype="pdf")
             page_index, caption_rect = locate_caption(doc, case["figure"]["caption_anchor"])
@@ -310,8 +310,19 @@ def main() -> int:
             record["fetch_status"] = "source_pdf_and_crop_candidate_created"
             record["manual_review_required"] = True
         except Exception as exc:
-            record["fetch_status"] = "failed"
             record["error"] = f"{type(exc).__name__}: {exc}"
+            direct_image = fetch_pmc_figure(
+                case["paper"].get("pmc_xml_url"), case["figure"]["number"], case_dir, case_id
+            )
+            if not isinstance(direct_image, dict):
+                direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
+            if isinstance(direct_image, dict):
+                record.update(direct_image)
+                record["fetch_status"] = "source_figure_image_available_pdf_missing"
+                record["manual_review_required"] = True
+            else:
+                record["fetch_status"] = "failed"
+                record["source_figure_image_url_errors"] = direct_image[1] if isinstance(direct_image, tuple) else []
             failures.append(case_id)
         results.append(record)
 
