@@ -17,6 +17,7 @@ from figure_reproduction_r2 import validate_rendered_mapping
 from figure_reproduction_r2 import (
     ReproductionError,
     analyze_reference_pdf,
+    find_figure_bbox_from_anchors,
     validate_reproduction_contract,
     compare_reference_render,
 )
@@ -143,6 +144,16 @@ class FigureReproductionR2Tests(unittest.TestCase):
         }
         with self.assertRaisesRegex(PlanError, "Unsupported|unsupported"):
             plan_figure(brief, self.root)
+
+    def test_crop_can_be_located_from_source_text_anchors(self):
+        crop = find_figure_bbox_from_anchors(
+            self.source, 0, ["Input Patches", "Cross-scan"], padding_pt=8
+        )
+        self.assertEqual(crop["status"], "candidate_needs_visual_review")
+        x0, y0, x1, y1 = crop["crop_rect_pt"]
+        self.assertLess(x0, x1)
+        self.assertLess(y0, y1)
+        self.assertEqual(set(crop["anchor_matches"]), {"Input Patches", "Cross-scan"})
 
     def test_reference_analysis_extracts_text_vectors_and_crop(self):
         self.assertEqual(self.analysis["page_index"], 0)
