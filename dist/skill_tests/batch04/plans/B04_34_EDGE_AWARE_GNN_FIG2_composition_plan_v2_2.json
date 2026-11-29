@@ -623,7 +623,7 @@
         ],
         "label": "has_genre",
         "semantic_role": "predicate_edge",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "release_year",
@@ -637,7 +637,7 @@
         ],
         "label": "release_year",
         "semantic_role": "predicate_edge",
-        "font_size": 8
+        "font_size": 8.5
       },
       {
         "id": "h0_node1",
@@ -1176,7 +1176,7 @@
       }
     ]
   },
-  "composition_sha256": "1c70b5d6c692c5c27358eb3b50f1d9a61fc7fd1804f58b1e4cb93f1a65078158",
+  "composition_sha256": "da56d6df5a2b517c6463fe2ece6855ca518c7359aa77e9354ed596047c08e7a3",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
