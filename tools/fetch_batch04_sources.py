@@ -13,6 +13,7 @@ import json
 import re
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import fitz
@@ -73,6 +74,76 @@ def fetch_source_figure(urls: list[str], out_dir: Path, case_id: str):
             }
         except Exception as exc:
             errors.append(f"{url}: {type(exc).__name__}: {exc}")
+    return None, errors
+
+
+def _local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def fetch_pmc_metadata(url: str | None):
+    if not url:
+        return None
+    try:
+        data, _ = fetch_bytes(url)
+        parsed = json.loads(data.decode("utf-8"))
+        license_values = []
+        def walk(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if key.lower() in {"license_code", "license", "license_url"} and isinstance(child, (str, int, float)):
+                        license_values.append((key, str(child)))
+                    walk(child)
+            elif isinstance(value, list):
+                for child in value:
+                    walk(child)
+        walk(parsed)
+        return {"metadata_url": url, "metadata_sha256": sha256(data), "license_metadata": license_values}
+    except Exception as exc:
+        return {"metadata_url": url, "metadata_error": f"{type(exc).__name__}: {exc}"}
+
+
+def fetch_pmc_figure(xml_url: str | None, figure_number: int, out_dir: Path, case_id: str):
+    if not xml_url:
+        return None
+    errors = []
+    try:
+        xml_bytes, _ = fetch_bytes(xml_url)
+        root = ET.fromstring(xml_bytes)
+        wanted = {f"fig{figure_number}", f"f{figure_number}", f"fig-{figure_number}"}
+        for fig in root.iter():
+            if _local_name(fig.tag) != "fig":
+                continue
+            fig_id = fig.attrib.get("id", "").lower()
+            if fig_id not in wanted:
+                continue
+            graphics = [node for node in fig.iter() if _local_name(node.tag) in {"graphic", "inline-graphic"}]
+            for idx, graphic in enumerate(graphics, start=1):
+                href = graphic.attrib.get("{http://www.w3.org/1999/xlink}href") or graphic.attrib.get("href")
+                if not href:
+                    continue
+                image_url = xml_url.rsplit("/", 1)[0] + "/" + href
+                data, _ = fetch_bytes(image_url)
+                image = Image.open(io.BytesIO(data))
+                image.verify()
+                image = Image.open(io.BytesIO(data))
+                ext = (image.format or "PNG").lower()
+                suffix = "" if len(graphics) == 1 else f"_part{idx}"
+                path = out_dir / f"{case_id}_pmc_figure{suffix}.{ext}"
+                path.write_bytes(data)
+                return {
+                    "path": str(path),
+                    "sha256": sha256(data),
+                    "extraction_method": "pmc_oa_cloud_xml_figure_asset",
+                    "source_image_url": image_url,
+                    "source_image_dimensions": list(image.size),
+                    "pmc_xml_sha256": sha256(xml_bytes),
+                    "pmc_figure_id": fig_id,
+                    "crop_status": "candidate_unreviewed",
+                }
+        errors.append(f"figure id fig{figure_number} not found in PMC XML")
+    except Exception as exc:
+        errors.append(f"{type(exc).__name__}: {exc}")
     return None, errors
 
 
@@ -196,6 +267,9 @@ def main() -> int:
             record["source_pdf_size_bytes"] = len(pdf_bytes)
             record["source_pdf_download_url"] = pdf_source_url
             record["pdf_fallback_errors"] = pdf_errors
+            pmc_metadata = fetch_pmc_metadata(case["paper"].get("pmc_metadata_url"))
+            if pmc_metadata:
+                record["pmc_metadata"] = pmc_metadata
 
             doc = fitz.open(stream=pdf_bytes, filetype="pdf")
             page_index, caption_rect = locate_caption(doc, case["figure"]["caption_anchor"])
@@ -215,7 +289,11 @@ def main() -> int:
             record["caption_bbox_pdf_points"] = [
                 caption_rect.x0, caption_rect.y0, caption_rect.x1, caption_rect.y1
             ]
-            direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
+            direct_image = fetch_pmc_figure(
+                case["paper"].get("pmc_xml_url"), case["figure"]["number"], case_dir, case_id
+            )
+            if not isinstance(direct_image, dict):
+                direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
             if isinstance(direct_image, dict):
                 record.update(direct_image)
                 record["page_crop_candidate"] = extract_candidate(
