@@ -846,6 +846,19 @@
         "bold": true
       },
       {
+        "id": "hub_tasks_box",
+        "panel_id": "panel_lm_hub",
+        "kind": "rect",
+        "bbox_norm": [
+          0.34,
+          0.79,
+          0.32,
+          0.15
+        ],
+        "label": "",
+        "semantic_role": "phm_task_output_box"
+      },
+      {
         "id": "hub_tasks",
         "panel_id": "panel_lm_hub",
         "kind": "text",
@@ -1114,19 +1127,6 @@
         "label": "Concatenate",
         "semantic_role": "concatenation_label",
         "font_size": 6.8
-      },
-      {
-        "id": "hub_tasks_box",
-        "panel_id": "panel_lm_hub",
-        "kind": "rect",
-        "bbox_norm": [
-          0.34,
-          0.79,
-          0.32,
-          0.15
-        ],
-        "label": "",
-        "semantic_role": "phm_task_output_box"
       }
     ],
     "connectors": [
@@ -1768,5 +1768,5 @@
       "Awaiting user review of the source-aligned semantic skeleton before detailed recursive decomposition."
     ]
   },
-  "composition_sha256": "1eb8291278ecfa7e7fcc11abb0c8b7f27afb253d1810c4f14d770978d89d0bec"
+  "composition_sha256": "e685fef3a0737da1bbdd994d8ee176853c2567ee1feb0d9c4254d4ecfbbddc7e"
 }
