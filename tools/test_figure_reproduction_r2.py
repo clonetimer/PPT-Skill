@@ -12,6 +12,8 @@ import unittest
 import fitz
 
 from scientific_figure_plan import PlanError, plan_figure
+from render_figure_spec import render
+from figure_reproduction_r2 import validate_rendered_mapping
 from figure_reproduction_r2 import (
     ReproductionError,
     analyze_reference_pdf,
@@ -245,6 +247,32 @@ class FigureReproductionR2Tests(unittest.TestCase):
         self.assertIn(report["decision"], {"candidate_for_visual_review", "needs_revision"})
         self.assertNotEqual(report["visual_review"]["status"], "approved")
 
+
+
+    def test_renderer_preserves_stable_element_ids_and_mapping(self):
+        spec = {
+            "canvas": {"width_in": 4, "height_in": 2},
+            "style": {"font": "Times New Roman"},
+            "elements": [
+                {"id": "panel", "type": "rect", "x": 0.2, "y": 0.2, "w": 3.5, "h": 1.5,
+                 "fill": "#FFFFFF", "stroke": "#222222"},
+                {"id": "title", "type": "text", "x": 0.4, "y": 0.3, "w": 1.2, "h": 0.3,
+                 "text": "Input Patches", "size": 12},
+                {"id": "flow", "type": "line", "x1": 1.6, "y1": 1.0, "x2": 2.4, "y2": 1.0,
+                 "color": "#222222", "sw": 1.0, "arrow": True},
+            ],
+        }
+        svg = self.root / "stable_ids.svg"
+        pptx = self.root / "stable_ids.pptx"
+        render(spec, svg, pptx)
+        mapping = {
+            "visual_units": {"root": {"element_ids": ["panel"]}},
+            "source_marks": {"title": {"element_ids": ["title"]}},
+            "relations": {"flow": {"element_ids": ["flow"]}},
+        }
+        report = validate_rendered_mapping(pptx, mapping)
+        self.assertTrue(report["passed"])
+        self.assertGreaterEqual(report["actual_named_shape_count"], 4)
 
 if __name__ == "__main__":
     unittest.main()
