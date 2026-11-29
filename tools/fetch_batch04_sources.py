@@ -103,8 +103,22 @@ def locate_caption(doc: fitz.Document, anchor: str):
     return None, None
 
 
-def extract_candidate(doc: fitz.Document, page_index: int, caption_rect: fitz.Rect, out_dir: Path, case_id: str):
+def extract_candidate(doc: fitz.Document, page_index: int, caption_rect: fitz.Rect, out_dir: Path, case_id: str, manual_bbox=None):
     page = doc[page_index]
+    if manual_bbox:
+        clip = fitz.Rect(*manual_bbox)
+        pix = page.get_pixmap(matrix=fitz.Matrix(4, 4), clip=clip, alpha=False)
+        image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        path = out_dir / f"{case_id}_manual_figure_crop_candidate.png"
+        image.save(path, format="PNG")
+        return {
+            "path": str(path),
+            "sha256": sha256(path.read_bytes()),
+            "extraction_method": "manual_source_page_crop_bbox",
+            "image_xref": None,
+            "figure_bbox_pdf_points": list(manual_bbox),
+            "crop_status": "candidate_unreviewed_manual_bbox",
+        }
     candidates = []
     for image_info in page.get_images(full=True):
         xref = image_info[0]
@@ -187,6 +201,15 @@ def main() -> int:
             page_index, caption_rect = locate_caption(doc, case["figure"]["caption_anchor"])
             if page_index is None:
                 raise ValueError(f"caption anchor not found: {case['figure']['caption_anchor']}")
+            manual_page = case["figure"].get("manual_page_index_zero_based")
+            if manual_page is not None:
+                page_index = manual_page
+                # Keep the caption anchor page as evidence, but apply the manually
+                # reviewed figure-page index for exact source crop extraction.
+                page = doc[page_index]
+                caption_rects = page.search_for(case["figure"]["caption_anchor"])
+                if caption_rects:
+                    caption_rect = min(caption_rects, key=lambda r: (r.y0, r.x0))
             record["page_index_zero_based"] = page_index
             record["page_number_one_based"] = page_index + 1
             record["caption_bbox_pdf_points"] = [
@@ -195,9 +218,15 @@ def main() -> int:
             direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
             if direct_image:
                 record.update(direct_image)
-                record["page_crop_candidate"] = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
+                record["page_crop_candidate"] = extract_candidate(
+                    doc, page_index, caption_rect, case_dir, case_id,
+                    manual_bbox=case["figure"].get("manual_figure_bbox_pdf_points"),
+                )
             else:
-                crop = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
+                crop = extract_candidate(
+                    doc, page_index, caption_rect, case_dir, case_id,
+                    manual_bbox=case["figure"].get("manual_figure_bbox_pdf_points"),
+                )
                 record.update(crop)
                 record["source_figure_image_url_errors"] = direct_image[1]
             record["fetch_status"] = "source_pdf_and_crop_candidate_created"
