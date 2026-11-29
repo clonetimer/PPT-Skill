@@ -31,6 +31,17 @@ The four cases deliberately exercise four different scientific visual grammars. 
 - Keep principle-based, deep-learning and variational-Bayesian model nodes distinct.
 - Preserve recurrent state flow, physics constraints and uncertainty components. The original quantitative forecast plot remains a data figure, not a mechanism diagram.
 
+## First render visual-QA findings
+
+The first rendered skeleton pass exposed three recurring presentation issues before user review:
+
+- B04-33: container labels were overlaid by internal branches, lower detail panels duplicated their headings, and weighted branch outputs needed explicit convergence into the weighted sum. The main feature-fusion operator semantics also needed clearer upsampling and sum routes.
+- B04-34: the overall five-region composition was coherent, but the multi-hop panels and graph encoder were too empty to communicate graph-state updates and hidden-state structure. Small relation labels needed a presentation-size floor.
+- B04-35: the asymmetric five-module layout was preserved, but several knowledge/memory labels and trajectory annotations were too small; modality-to-embedding flow needed explicit connectors.
+- B04-36: the hybrid graph container titles overlapped internal nodes, the battery-to-model arrow crossed deployment text, and the forecast plot was displayed at the wrong aspect ratio. The plot must retain its data-figure identity and source proportions.
+
+These are first-pass engineering findings, not user rejections. The plans were revised to separate container headings, enlarge labels, enrich graph-state/trajectory semantics, remove crossing routes, and preserve the forecast plot's aspect ratio. The next render is the second visual-QA pass.
+
 ## User review criteria
 
 1. Whole-figure organization and reading order.
