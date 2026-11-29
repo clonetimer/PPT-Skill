@@ -1,0 +1,770 @@
+{
+  "schema_version": "2.2.0",
+  "figure_id": "B04_36_HYBRID_BAYESIAN_PINN_FIG1",
+  "source": {
+    "locator": "Scientific Reports 13, 13856 (2023), Figure 1 — Hybrid Bayesian physics-informed neural network framework and Li-ion battery prognosis",
+    "source_pdf_sha256": "0303d072aec5fc6e48b4c487b8ceba7d20c0008512523c3177df627201c5ab69",
+    "source_crop_sha256": "d9831c20a7854fed242105806da5094e6ce4a78b86e11d594a134e3d2188cb45",
+    "source_verified": true,
+    "source_image_width": 2010,
+    "source_image_height": 824,
+    "source_pdf_page_index_zero_based": 1,
+    "source_crop_selector": "primary",
+    "source_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-023-33018-0/MediaObjects/41598_2023_33018_Fig1_HTML.png",
+    "paper_doi": "10.1038/s41598-023-33018-0",
+    "license": "CC BY 4.0"
+  },
+  "canvas": {
+    "aspect_ratio": 2.4393203883495147
+  },
+  "composition": {
+    "archetype": "two_panel_hybrid_framework_and_battery_prognosis_with_data_plot",
+    "reading_order": [
+      "framework",
+      "application",
+      "forecast"
+    ],
+    "panels": [
+      {
+        "id": "framework",
+        "bbox_norm": [
+          0.01,
+          0.02,
+          0.31,
+          0.96
+        ],
+        "purpose": "Panel (a): hybrid Bayesian physics-informed framework",
+        "primary_claim": "Panel (a): hybrid Bayesian physics-informed framework",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "left_framework",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "application",
+        "bbox_norm": [
+          0.34,
+          0.02,
+          0.65,
+          0.53
+        ],
+        "purpose": "Panel (b): Li-ion battery prognosis application",
+        "primary_claim": "Panel (b): Li-ion battery prognosis application",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "right_application",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "forecast",
+        "bbox_norm": [
+          0.34,
+          0.58,
+          0.65,
+          0.4
+        ],
+        "purpose": "Quantitative forecast and uncertainty plot",
+        "primary_claim": "Quantitative forecast and uncertainty plot",
+        "priority": 2,
+        "density_target": "medium",
+        "alignment_group": "right_plot",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      }
+    ],
+    "visual_hierarchy": {
+      "primary": [
+        "framework",
+        "application"
+      ],
+      "secondary": [
+        "forecast"
+      ],
+      "tertiary": []
+    },
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Preserve the two-panel narrative: panel (a) is the general hybrid Bayesian physics-informed framework; panel (b) is the Li-ion battery prognosis/health-management application.",
+      "Panel (a) has four heterogeneous data sources feeding a hybrid graph model, then target applications.",
+      "Principle-based models, deep neural networks and variational Bayesian nodes remain distinct node types.",
+      "Panel (b) includes battery context, deployment examples, actionable outcomes, a typed hybrid model graph and a separate quantitative forecast/uncertainty plot.",
+      "The plot is a data figure; preserve original curves, axes, observations and uncertainty bands as a source asset rather than inventing a mechanism diagram."
+    ],
+    "connector_corridors": [
+      "Design, testbed, historical and usage data converge into the hybrid graph model; outputs support diagnosis/prognosis, robust control and design under uncertainty.",
+      "Battery application context is associated with a hybrid physics-informed model with distinct node types and recurrent state flow.",
+      "The model and uncertainty estimates are represented in the quantitative forecast plot."
+    ],
+    "skeleton_marks": [
+      {
+        "id": "framework_heading",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.02,
+          0.035,
+          0.29,
+          0.075
+        ],
+        "label": "Proposed hybrid Bayesian physics-informed neural network framework",
+        "semantic_role": "panel_heading",
+        "font_size": 9.2,
+        "bold": true
+      },
+      {
+        "id": "design_icon",
+        "panel_id": "framework",
+        "kind": "document",
+        "bbox_norm": [
+          0.035,
+          0.16,
+          0.05,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "design_input"
+      },
+      {
+        "id": "design_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.025,
+          0.24,
+          0.075,
+          0.055
+        ],
+        "label": "Design",
+        "semantic_role": "input_label",
+        "font_size": 8.5
+      },
+      {
+        "id": "testbed_icon",
+        "panel_id": "framework",
+        "kind": "image_icon",
+        "bbox_norm": [
+          0.105,
+          0.16,
+          0.05,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "testbed_input"
+      },
+      {
+        "id": "testbed_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.095,
+          0.24,
+          0.075,
+          0.055
+        ],
+        "label": "Testbed\ndata",
+        "semantic_role": "input_label",
+        "font_size": 8.5
+      },
+      {
+        "id": "history_icon",
+        "panel_id": "framework",
+        "kind": "database",
+        "bbox_norm": [
+          0.18,
+          0.16,
+          0.05,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "historical_input"
+      },
+      {
+        "id": "history_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.17,
+          0.24,
+          0.075,
+          0.055
+        ],
+        "label": "Historical\ndata",
+        "semantic_role": "input_label",
+        "font_size": 8.5
+      },
+      {
+        "id": "usage_icon",
+        "panel_id": "framework",
+        "kind": "brain",
+        "bbox_norm": [
+          0.255,
+          0.16,
+          0.045,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "usage_input"
+      },
+      {
+        "id": "usage_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.245,
+          0.24,
+          0.065,
+          0.055
+        ],
+        "label": "Usage\ndata",
+        "semantic_role": "input_label",
+        "font_size": 8.5
+      },
+      {
+        "id": "hybrid_graph",
+        "panel_id": "framework",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.035,
+          0.37,
+          0.27,
+          0.34
+        ],
+        "label": "Hybrid graph model",
+        "semantic_role": "hybrid_graph_model",
+        "font_size": 10,
+        "bold": true,
+        "fill": "#F7FBFF"
+      },
+      {
+        "id": "principle",
+        "panel_id": "framework",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.05,
+          0.48,
+          0.07,
+          0.11
+        ],
+        "label": "Principle-\nbased",
+        "semantic_role": "principle_based_models",
+        "font_size": 7.6,
+        "fill": "#DCEBFA"
+      },
+      {
+        "id": "deep",
+        "panel_id": "framework",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.135,
+          0.48,
+          0.07,
+          0.11
+        ],
+        "label": "Deep neural\nnetworks",
+        "semantic_role": "deep_learning_models",
+        "font_size": 7.6,
+        "fill": "#DCEFD9"
+      },
+      {
+        "id": "bayes",
+        "panel_id": "framework",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.22,
+          0.48,
+          0.07,
+          0.11
+        ],
+        "label": "Variational\nBayesian",
+        "semantic_role": "variational_bayesian_nodes",
+        "font_size": 7.6,
+        "fill": "#FFF0C9"
+      },
+      {
+        "id": "graph_note",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.055,
+          0.62,
+          0.23,
+          0.045
+        ],
+        "label": "Hybrid model components",
+        "semantic_role": "model_fusion",
+        "font_size": 8,
+        "bold": true
+      },
+      {
+        "id": "target_apps",
+        "panel_id": "framework",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.035,
+          0.79,
+          0.27,
+          0.14
+        ],
+        "label": "Target applications\nDiagnosis & prognosis\nDesign under uncertainty\nRobust control",
+        "semantic_role": "target_applications",
+        "font_size": 7.8,
+        "fill": "#F4F4F4"
+      },
+      {
+        "id": "application_heading",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.35,
+          0.035,
+          0.63,
+          0.06
+        ],
+        "label": "Example of prognosis and health-management application",
+        "semantic_role": "panel_heading",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "battery",
+        "panel_id": "application",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.36,
+          0.12,
+          0.105,
+          0.18
+        ],
+        "label": "Li-ion battery",
+        "semantic_role": "battery_image",
+        "source_bbox_px": [
+          960,
+          100,
+          1210,
+          300
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "B04-36-Fig1"
+      },
+      {
+        "id": "deployment",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.475,
+          0.12,
+          0.17,
+          0.2
+        ],
+        "label": "Deployment examples\n• Electric cars / trucks\n• Unmanned aerial vehicles\n• Urban air mobility\n• Power storage",
+        "semantic_role": "deployment_examples",
+        "font_size": 7.4,
+        "align": "left"
+      },
+      {
+        "id": "outcomes",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.36,
+          0.34,
+          0.27,
+          0.15
+        ],
+        "label": "Actionable outcomes\n• State of charge\n• State of health\n• Probability of failure",
+        "semantic_role": "actionable_outcomes",
+        "font_size": 7.8,
+        "align": "left"
+      },
+      {
+        "id": "pinn_graph",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.65,
+          0.1,
+          0.205,
+          0.39
+        ],
+        "label": "Hybrid physics-informed neural network",
+        "semantic_role": "hybrid_pinn_architecture",
+        "font_size": 8.2,
+        "bold": true,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "principle1",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.675,
+          0.19,
+          0.055,
+          0.05
+        ],
+        "label": "P",
+        "semantic_role": "principle_node",
+        "font_size": 8,
+        "bold": true,
+        "fill": "#DCEBFA"
+      },
+      {
+        "id": "principle2",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.675,
+          0.26,
+          0.055,
+          0.05
+        ],
+        "label": "P",
+        "semantic_role": "principle_node",
+        "font_size": 8,
+        "bold": true,
+        "fill": "#DCEBFA"
+      },
+      {
+        "id": "bayes_node",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.675,
+          0.33,
+          0.055,
+          0.05
+        ],
+        "label": "VB",
+        "semantic_role": "variational_bayesian_node",
+        "font_size": 7.5,
+        "bold": true,
+        "fill": "#FFF0C9"
+      },
+      {
+        "id": "data_node",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.765,
+          0.26,
+          0.055,
+          0.05
+        ],
+        "label": "D",
+        "semantic_role": "data_driven_node",
+        "font_size": 8,
+        "bold": true,
+        "fill": "#DCEFD9"
+      },
+      {
+        "id": "tensor_op",
+        "panel_id": "application",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8,
+          0.17,
+          0.03,
+          0.04
+        ],
+        "label": "⊗",
+        "semantic_role": "tensor_operation",
+        "font_size": 8
+      },
+      {
+        "id": "rnn1",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.415,
+          0.05,
+          0.045
+        ],
+        "label": "RNN",
+        "semantic_role": "recurrent_node",
+        "font_size": 6.8,
+        "fill": "#F6D6D6"
+      },
+      {
+        "id": "rnn2",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.755,
+          0.415,
+          0.05,
+          0.045
+        ],
+        "label": "RNN",
+        "semantic_role": "recurrent_node",
+        "font_size": 6.8,
+        "fill": "#F6D6D6"
+      },
+      {
+        "id": "rnn3",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.82,
+          0.415,
+          0.05,
+          0.045
+        ],
+        "label": "RNN",
+        "semantic_role": "recurrent_node",
+        "font_size": 6.8,
+        "fill": "#F6D6D6"
+      },
+      {
+        "id": "legend",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.865,
+          0.12,
+          0.115,
+          0.34
+        ],
+        "label": "Blue: Principle-based\nGreen: Data-driven\nYellow: Variational Bayes\nRed: Recurrent NN\nBlack: Tensor operations",
+        "semantic_role": "node_type_legend",
+        "font_size": 6.8,
+        "align": "left"
+      },
+      {
+        "id": "plot",
+        "panel_id": "forecast",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.36,
+          0.63,
+          0.62,
+          0.3
+        ],
+        "label": "Original forecast plot with uncertainty bands",
+        "semantic_role": "forecast_uncertainty_plot",
+        "source_bbox_px": [
+          1110,
+          430,
+          2005,
+          815
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "B04-36-Fig1"
+      },
+      {
+        "id": "plot_note",
+        "panel_id": "forecast",
+        "kind": "text",
+        "bbox_norm": [
+          0.36,
+          0.925,
+          0.62,
+          0.035
+        ],
+        "label": "Battery aging parameter → usage parameter; reduced-order model vs hybrid model",
+        "semantic_role": "plot_axes_semantics",
+        "font_size": 7.4,
+        "bold": true
+      }
+    ],
+    "connectors": [
+      {
+        "id": "design_to_graph",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.06,
+            0.295
+          ],
+          [
+            0.06,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "testbed_to_graph",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.13,
+            0.295
+          ],
+          [
+            0.13,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "history_to_graph",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.205,
+            0.295
+          ],
+          [
+            0.205,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "usage_to_graph",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.275,
+            0.295
+          ],
+          [
+            0.275,
+            0.37
+          ]
+        ]
+      },
+      {
+        "id": "graph_to_targets",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.17,
+            0.71
+          ],
+          [
+            0.17,
+            0.79
+          ]
+        ]
+      },
+      {
+        "id": "battery_to_model",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.465,
+            0.22
+          ],
+          [
+            0.65,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "model_to_rnn",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.73,
+            0.38
+          ],
+          [
+            0.715,
+            0.415
+          ]
+        ]
+      },
+      {
+        "id": "rnn1_rnn2",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.74,
+            0.437
+          ],
+          [
+            0.755,
+            0.437
+          ]
+        ]
+      },
+      {
+        "id": "rnn2_rnn3",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.805,
+            0.437
+          ],
+          [
+            0.82,
+            0.437
+          ]
+        ]
+      },
+      {
+        "id": "rnn_to_plot",
+        "from_panel": "application",
+        "to_panel": "forecast",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.85,
+            0.49
+          ],
+          [
+            0.85,
+            0.63
+          ]
+        ]
+      }
+    ]
+  },
+  "composition_sha256": "a5c373a9b9cb475ebcfa173359703fd6c90f201aad9d6bc547789aeaf8da761c",
+  "source_style_anchors": [
+    "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
+    "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
+    "Panel (b) includes battery image, deployment examples, actionable outcomes and a typed hybrid neural-network graph.",
+    "The forecast plot retains measured observations, reduced-order-model baseline, hybrid-model curve and uncertainty bounds.",
+    "Use restrained blue, green, yellow and red node semantics; keep quantitative data distinct from mechanism diagrams."
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "Pending user whole-figure composition review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "Original PDF and publisher Figure 1 hashes frozen in B04_source_intake_receipt.json.",
+      "Original figure visually inspected at 2010 × 824 px; two-panel framework and quantitative uncertainty plot preserved."
+    ],
+    "reasons": [
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+    ]
+  }
+}
