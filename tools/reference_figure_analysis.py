@@ -178,3 +178,51 @@ def analyze_reference_pdf(pdf_path, page_index: int, crop_rect: Iterable[float],
         return result
     finally:
         doc.close()
+
+
+def find_figure_bbox_from_anchors(pdf_path, page_index: int, anchor_terms, padding_pt: float = 12.0):
+    """Locate a figure crop from visible PDF text anchors; return evidence, not semantics.
+
+    Every requested term must be found on the selected page. The union is padded
+    and clipped to the page. A reviewer must still inspect the resulting crop.
+    """
+    path = Path(pdf_path).resolve()
+    if not path.is_file():
+        raise ReferenceAnalysisError(f"source PDF does not exist: {path}")
+    if not isinstance(anchor_terms, (list, tuple)) or not anchor_terms:
+        raise ReferenceAnalysisError("anchor_terms must be a nonempty list")
+    if not isinstance(padding_pt, (int, float)) or not math.isfinite(padding_pt) or padding_pt < 0:
+        raise ReferenceAnalysisError("padding_pt must be a finite nonnegative number")
+    doc = fitz.open(path)
+    try:
+        if page_index < 0 or page_index >= len(doc):
+            raise ReferenceAnalysisError(f"page_index {page_index} outside PDF with {len(doc)} pages")
+        page = doc[page_index]
+        matches = {}
+        rects = []
+        for term in anchor_terms:
+            if not isinstance(term, str) or not term.strip():
+                raise ReferenceAnalysisError("each anchor term must be nonempty text")
+            found = page.search_for(term)
+            if not found:
+                raise ReferenceAnalysisError(f"figure crop anchor not found on page: {term}")
+            matches[term] = [_rect_values(r) for r in found]
+            rects.extend(found)
+        union = fitz.Rect(rects[0])
+        for rect in rects[1:]:
+            union |= rect
+        padded = fitz.Rect(union.x0 - padding_pt, union.y0 - padding_pt,
+                           union.x1 + padding_pt, union.y1 + padding_pt)
+        padded &= page.rect
+        if padded.is_empty:
+            raise ReferenceAnalysisError("anchor-derived crop is empty")
+        return {
+            "page_index": int(page_index),
+            "anchor_terms": list(anchor_terms),
+            "anchor_matches": matches,
+            "padding_pt": float(padding_pt),
+            "crop_rect_pt": _rect_values(padded),
+            "status": "candidate_needs_visual_review",
+        }
+    finally:
+        doc.close()
