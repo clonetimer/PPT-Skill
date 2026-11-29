@@ -1,0 +1,1037 @@
+{
+  "schema_version": "2.2.0",
+  "figure_id": "B04_35_LLM_MULTI_AGENT_SURVEY_FIG1",
+  "source": {
+    "locator": "Vicinagearth 1, Article 9 (2024), Figure 1 — LLM-based multi-agent system workflow",
+    "source_pdf_sha256": "c39a7abf36a6df397138177cde5fe7015f120a9670438e91e357c6e1031555ce",
+    "source_crop_sha256": "918b32f4456c10027f9e492218221b1751aeb640fcfae4ce62721be92a51a848",
+    "source_verified": true,
+    "source_image_width": 1946,
+    "source_image_height": 1141,
+    "source_pdf_page_index_zero_based": 1,
+    "source_crop_selector": "primary",
+    "source_image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs44336-024-00009-2/MediaObjects/44336_2024_9_Fig1_HTML.png",
+    "paper_doi": "10.1007/s44336-024-00009-2",
+    "license": "CC BY 4.0"
+  },
+  "canvas": {
+    "aspect_ratio": 1.705521472392638
+  },
+  "composition": {
+    "archetype": "asymmetric_five_module_agent_workflow",
+    "reading_order": [
+      "mutual",
+      "perception",
+      "profile",
+      "self_action",
+      "reasoning",
+      "evolution"
+    ],
+    "panels": [
+      {
+        "id": "mutual",
+        "bbox_norm": [
+          0.01,
+          0.02,
+          0.27,
+          0.96
+        ],
+        "purpose": "Mutual interaction and group planning",
+        "primary_claim": "Mutual interaction and group planning",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "left_column",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "perception",
+        "bbox_norm": [
+          0.3,
+          0.02,
+          0.33,
+          0.21
+        ],
+        "purpose": "Perception: text, image and audio inputs",
+        "primary_claim": "Perception: text, image and audio inputs",
+        "priority": 2,
+        "density_target": "medium",
+        "alignment_group": "top_center",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "profile",
+        "bbox_norm": [
+          0.65,
+          0.02,
+          0.34,
+          0.21
+        ],
+        "purpose": "LLM-based agent profile",
+        "primary_claim": "LLM-based agent profile",
+        "priority": 3,
+        "density_target": "low",
+        "alignment_group": "top_right",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "self_action",
+        "bbox_norm": [
+          0.3,
+          0.25,
+          0.35,
+          0.43
+        ],
+        "purpose": "Self-action: knowledge and memory",
+        "primary_claim": "Self-action: knowledge and memory",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "middle_left",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "reasoning",
+        "bbox_norm": [
+          0.67,
+          0.25,
+          0.32,
+          0.43
+        ],
+        "purpose": "Reasoning and planning trajectories",
+        "primary_claim": "Reasoning and planning trajectories",
+        "priority": 1,
+        "density_target": "high",
+        "alignment_group": "middle_right",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      },
+      {
+        "id": "evolution",
+        "bbox_norm": [
+          0.3,
+          0.71,
+          0.69,
+          0.27
+        ],
+        "purpose": "Evolution and self-improvement",
+        "primary_claim": "Evolution and self-improvement",
+        "priority": 2,
+        "density_target": "high",
+        "alignment_group": "bottom_band",
+        "source_bbox_status": "estimated_unverified",
+        "frame_style": "none",
+        "title_position": "none"
+      }
+    ],
+    "visual_hierarchy": {
+      "primary": [
+        "self_action",
+        "reasoning"
+      ],
+      "secondary": [
+        "mutual",
+        "perception",
+        "evolution"
+      ],
+      "tertiary": [
+        "profile"
+      ]
+    },
+    "negative_space_regions": [],
+    "alignment_rules": [
+      "Preserve the asymmetric source organization: Mutual Interaction left; Perception and Agent Profile top; Self-Action and Reasoning & Planning middle; Evolution across the bottom.",
+      "Do not normalize the modules into equal cards; the group-planning column and evolution band have distinct roles and dimensions.",
+      "Perception keeps text, image and audio inputs separate before vector/embedding and token conversion.",
+      "Self-Action distinguishes external database, internal knowledge, related context, short-term memory, long-term memory and history experience.",
+      "Reasoning & Planning preserves paired trajectories with distinct reward values and success/failure outcomes.",
+      "Evolution links memory and filtered trajectories through reflection to storage and suitable agent/tool selection."
+    ],
+    "connector_corridors": [
+      "Perception input and agent profile feed the active agent process.",
+      "Group planning supplies task context/control to self-action and reasoning.",
+      "Knowledge and memory grounding feed reasoning and planning.",
+      "Successful/failed trajectories feed evolution; evolved memory and agent/tool selection return to later reasoning."
+    ],
+    "skeleton_marks": [
+      {
+        "id": "mutual_heading",
+        "panel_id": "mutual",
+        "kind": "text",
+        "bbox_norm": [
+          0.02,
+          0.025,
+          0.24,
+          0.055
+        ],
+        "label": "Mutual Interaction",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "group_scene",
+        "panel_id": "mutual",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.02,
+          0.09,
+          0.245,
+          0.23
+        ],
+        "label": "Collaborative task scene",
+        "semantic_role": "group_planning_illustration",
+        "source_bbox_px": [
+          15,
+          30,
+          470,
+          370
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "B04-35-Fig1"
+      },
+      {
+        "id": "group_question",
+        "panel_id": "mutual",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.35,
+          0.235,
+          0.075
+        ],
+        "label": "Question\nTask / environment",
+        "semantic_role": "group_planning_question",
+        "font_size": 8.5,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "group_thought",
+        "panel_id": "mutual",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.435,
+          0.235,
+          0.1
+        ],
+        "label": "Thought\nDecompose goal and choose next action",
+        "semantic_role": "group_planning_thought",
+        "font_size": 7.8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "group_action",
+        "panel_id": "mutual",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.545,
+          0.235,
+          0.085
+        ],
+        "label": "Action\nRetrieve / interact / execute",
+        "semantic_role": "group_planning_action",
+        "font_size": 7.8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "group_observation",
+        "panel_id": "mutual",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.64,
+          0.235,
+          0.085
+        ],
+        "label": "Observation\nCheck response and environment",
+        "semantic_role": "group_planning_observation",
+        "font_size": 7.8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "group_reflection",
+        "panel_id": "mutual",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.025,
+          0.735,
+          0.235,
+          0.1
+        ],
+        "label": "Reflection\nRevise answer from evidence",
+        "semantic_role": "group_planning_reflection",
+        "font_size": 7.8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "perception_heading",
+        "panel_id": "perception",
+        "kind": "text",
+        "bbox_norm": [
+          0.31,
+          0.025,
+          0.3,
+          0.04
+        ],
+        "label": "Perception",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "perception_text",
+        "panel_id": "perception",
+        "kind": "document",
+        "bbox_norm": [
+          0.325,
+          0.085,
+          0.055,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "text_modality"
+      },
+      {
+        "id": "perception_text_label",
+        "panel_id": "perception",
+        "kind": "text",
+        "bbox_norm": [
+          0.32,
+          0.16,
+          0.065,
+          0.03
+        ],
+        "label": "Text",
+        "semantic_role": "modality_label",
+        "font_size": 8
+      },
+      {
+        "id": "perception_image",
+        "panel_id": "perception",
+        "kind": "image_icon",
+        "bbox_norm": [
+          0.405,
+          0.085,
+          0.055,
+          0.07
+        ],
+        "label": "",
+        "semantic_role": "image_modality"
+      },
+      {
+        "id": "perception_image_label",
+        "panel_id": "perception",
+        "kind": "text",
+        "bbox_norm": [
+          0.4,
+          0.16,
+          0.07,
+          0.03
+        ],
+        "label": "Image",
+        "semantic_role": "modality_label",
+        "font_size": 8
+      },
+      {
+        "id": "perception_audio",
+        "panel_id": "perception",
+        "kind": "waveform",
+        "bbox_norm": [
+          0.49,
+          0.09,
+          0.06,
+          0.06
+        ],
+        "label": "",
+        "semantic_role": "audio_modality"
+      },
+      {
+        "id": "perception_audio_label",
+        "panel_id": "perception",
+        "kind": "text",
+        "bbox_norm": [
+          0.49,
+          0.16,
+          0.07,
+          0.03
+        ],
+        "label": "Audio",
+        "semantic_role": "modality_label",
+        "font_size": 8
+      },
+      {
+        "id": "perception_vector",
+        "panel_id": "perception",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.555,
+          0.085,
+          0.065,
+          0.07
+        ],
+        "label": "Vector /\nEmbedding",
+        "semantic_role": "perception_embedding",
+        "font_size": 7.2,
+        "fill": "#E4EAF8"
+      },
+      {
+        "id": "perception_tokens",
+        "panel_id": "perception",
+        "kind": "stack",
+        "bbox_norm": [
+          0.56,
+          0.16,
+          0.055,
+          0.035
+        ],
+        "label": "",
+        "semantic_role": "token_sequence"
+      },
+      {
+        "id": "profile_heading",
+        "panel_id": "profile",
+        "kind": "text",
+        "bbox_norm": [
+          0.66,
+          0.025,
+          0.31,
+          0.04
+        ],
+        "label": "LLM-based Agent Profile",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "agent_avatar",
+        "panel_id": "profile",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.67,
+          0.08,
+          0.075,
+          0.12
+        ],
+        "label": "Agent avatar",
+        "semantic_role": "agent_avatar",
+        "source_bbox_px": [
+          1240,
+          45,
+          1400,
+          290
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "B04-35-Fig1"
+      },
+      {
+        "id": "agent_profile_box",
+        "panel_id": "profile",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.76,
+          0.075,
+          0.21,
+          0.13
+        ],
+        "label": "Profile\nName · Description\nIntention / role",
+        "semantic_role": "agent_profile_card",
+        "font_size": 8.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "self_bg",
+        "panel_id": "self_action",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.305,
+          0.285,
+          0.34,
+          0.38
+        ],
+        "label": "",
+        "semantic_role": "self_action_background",
+        "fill": "#DFEAF7",
+        "stroke": "#C4D5E9"
+      },
+      {
+        "id": "self_heading",
+        "panel_id": "self_action",
+        "kind": "text",
+        "bbox_norm": [
+          0.315,
+          0.255,
+          0.32,
+          0.035
+        ],
+        "label": "Self-Action",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "knowledge_heading",
+        "panel_id": "self_action",
+        "kind": "text",
+        "bbox_norm": [
+          0.32,
+          0.3,
+          0.12,
+          0.035
+        ],
+        "label": "Knowledge",
+        "semantic_role": "submodule_heading",
+        "font_size": 9.2,
+        "bold": true
+      },
+      {
+        "id": "external_db",
+        "panel_id": "self_action",
+        "kind": "database",
+        "bbox_norm": [
+          0.33,
+          0.36,
+          0.06,
+          0.09
+        ],
+        "label": "External DB",
+        "semantic_role": "external_knowledge",
+        "font_size": 6.8
+      },
+      {
+        "id": "internal_knowledge",
+        "panel_id": "self_action",
+        "kind": "brain",
+        "bbox_norm": [
+          0.44,
+          0.36,
+          0.06,
+          0.09
+        ],
+        "label": "Internal",
+        "semantic_role": "internal_knowledge",
+        "font_size": 6.8
+      },
+      {
+        "id": "related_context",
+        "panel_id": "self_action",
+        "kind": "document",
+        "bbox_norm": [
+          0.55,
+          0.36,
+          0.06,
+          0.09
+        ],
+        "label": "Related\ncontext",
+        "semantic_role": "retrieved_context",
+        "font_size": 6.8
+      },
+      {
+        "id": "retrieval_label",
+        "panel_id": "self_action",
+        "kind": "text",
+        "bbox_norm": [
+          0.42,
+          0.455,
+          0.15,
+          0.03
+        ],
+        "label": "Retrieval / grounding",
+        "semantic_role": "retrieval_process",
+        "font_size": 7.6,
+        "bold": true
+      },
+      {
+        "id": "memory_heading",
+        "panel_id": "self_action",
+        "kind": "text",
+        "bbox_norm": [
+          0.32,
+          0.49,
+          0.1,
+          0.035
+        ],
+        "label": "Memory",
+        "semantic_role": "submodule_heading",
+        "font_size": 9.2,
+        "bold": true
+      },
+      {
+        "id": "short_memory",
+        "panel_id": "self_action",
+        "kind": "document",
+        "bbox_norm": [
+          0.33,
+          0.55,
+          0.06,
+          0.08
+        ],
+        "label": "Short-term",
+        "semantic_role": "short_term_memory",
+        "font_size": 6.8
+      },
+      {
+        "id": "long_memory",
+        "panel_id": "self_action",
+        "kind": "stack",
+        "bbox_norm": [
+          0.44,
+          0.55,
+          0.06,
+          0.08
+        ],
+        "label": "Long-term",
+        "semantic_role": "long_term_memory",
+        "font_size": 6.8
+      },
+      {
+        "id": "history_memory",
+        "panel_id": "self_action",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.54,
+          0.55,
+          0.08,
+          0.08
+        ],
+        "label": "History\nexperience",
+        "semantic_role": "episodic_memory",
+        "font_size": 6.8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "reasoning_bg",
+        "panel_id": "reasoning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.675,
+          0.3,
+          0.31,
+          0.37
+        ],
+        "label": "",
+        "semantic_role": "reasoning_background",
+        "fill": "#FBE8E0",
+        "stroke": "#E8C7B8"
+      },
+      {
+        "id": "reasoning_heading",
+        "panel_id": "reasoning",
+        "kind": "text",
+        "bbox_norm": [
+          0.68,
+          0.255,
+          0.29,
+          0.035
+        ],
+        "label": "Reasoning & Planning",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "trajectory_success",
+        "panel_id": "reasoning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.69,
+          0.36,
+          0.13,
+          0.26
+        ],
+        "label": "Trajectory A\nAction\nObservation\nThought\nReward: 1.0\n✓ Successful",
+        "semantic_role": "successful_trajectory",
+        "font_size": 7.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "trajectory_failure",
+        "panel_id": "reasoning",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.84,
+          0.36,
+          0.13,
+          0.26
+        ],
+        "label": "Trajectory B\nAction\nObservation\nThought\nReward: 0.0\n× Rejected",
+        "semantic_role": "failed_trajectory",
+        "font_size": 7.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "evolution_bg",
+        "panel_id": "evolution",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.31,
+          0.755,
+          0.67,
+          0.205
+        ],
+        "label": "",
+        "semantic_role": "evolution_background",
+        "fill": "#F8E5E5",
+        "stroke": "#E8C9C9"
+      },
+      {
+        "id": "evolution_heading",
+        "panel_id": "evolution",
+        "kind": "text",
+        "bbox_norm": [
+          0.32,
+          0.715,
+          0.64,
+          0.035
+        ],
+        "label": "Evolution",
+        "semantic_role": "module_heading",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "memory_store",
+        "panel_id": "evolution",
+        "kind": "database",
+        "bbox_norm": [
+          0.34,
+          0.79,
+          0.07,
+          0.1
+        ],
+        "label": "Memory",
+        "semantic_role": "evolved_memory",
+        "font_size": 6.8
+      },
+      {
+        "id": "filtered_trajectories",
+        "panel_id": "evolution",
+        "kind": "stack",
+        "bbox_norm": [
+          0.45,
+          0.79,
+          0.07,
+          0.1
+        ],
+        "label": "Filtered\ntrajectories",
+        "semantic_role": "filtered_trajectories",
+        "font_size": 6.6
+      },
+      {
+        "id": "reflection_agent",
+        "panel_id": "evolution",
+        "kind": "robot",
+        "bbox_norm": [
+          0.57,
+          0.79,
+          0.07,
+          0.1
+        ],
+        "label": "Reflection",
+        "semantic_role": "reflection_agent",
+        "font_size": 6.6
+      },
+      {
+        "id": "storage",
+        "panel_id": "evolution",
+        "kind": "database",
+        "bbox_norm": [
+          0.68,
+          0.79,
+          0.07,
+          0.1
+        ],
+        "label": "Storage",
+        "semantic_role": "memory_storage",
+        "font_size": 6.6
+      },
+      {
+        "id": "agent_tool_selection",
+        "panel_id": "evolution",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.79,
+          0.78,
+          0.17,
+          0.12
+        ],
+        "label": "Suitable agents / tools\nPlan · Tool · Reflect\nOther Agent",
+        "semantic_role": "agent_tool_selection",
+        "font_size": 6.8,
+        "fill": "#FFFFFF"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "group_to_self",
+        "from_panel": "mutual",
+        "to_panel": "self_action",
+        "kind": "control",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.26,
+            0.58
+          ],
+          [
+            0.3,
+            0.58
+          ]
+        ]
+      },
+      {
+        "id": "perception_to_profile",
+        "from_panel": "perception",
+        "to_panel": "profile",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.63,
+            0.12
+          ],
+          [
+            0.66,
+            0.12
+          ]
+        ]
+      },
+      {
+        "id": "profile_to_reasoning",
+        "from_panel": "profile",
+        "to_panel": "reasoning",
+        "kind": "control",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.82,
+            0.22
+          ],
+          [
+            0.82,
+            0.3
+          ]
+        ]
+      },
+      {
+        "id": "self_to_reasoning",
+        "from_panel": "self_action",
+        "to_panel": "reasoning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.645,
+            0.47
+          ],
+          [
+            0.675,
+            0.47
+          ]
+        ]
+      },
+      {
+        "id": "reasoning_to_evolution",
+        "from_panel": "reasoning",
+        "to_panel": "evolution",
+        "kind": "feedback",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.82,
+            0.67
+          ],
+          [
+            0.82,
+            0.755
+          ]
+        ]
+      },
+      {
+        "id": "evolution_to_self",
+        "from_panel": "evolution",
+        "to_panel": "self_action",
+        "kind": "feedback",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.45,
+            0.755
+          ],
+          [
+            0.45,
+            0.67
+          ]
+        ]
+      },
+      {
+        "id": "external_to_internal",
+        "from_panel": "self_action",
+        "to_panel": "self_action",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.39,
+            0.405
+          ],
+          [
+            0.44,
+            0.405
+          ]
+        ]
+      },
+      {
+        "id": "internal_to_context",
+        "from_panel": "self_action",
+        "to_panel": "self_action",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.5,
+            0.405
+          ],
+          [
+            0.55,
+            0.405
+          ]
+        ]
+      },
+      {
+        "id": "short_to_long",
+        "from_panel": "self_action",
+        "to_panel": "self_action",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.39,
+            0.59
+          ],
+          [
+            0.44,
+            0.59
+          ]
+        ]
+      },
+      {
+        "id": "long_to_history",
+        "from_panel": "self_action",
+        "to_panel": "self_action",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.5,
+            0.59
+          ],
+          [
+            0.54,
+            0.59
+          ]
+        ]
+      },
+      {
+        "id": "memory_to_filter",
+        "from_panel": "evolution",
+        "to_panel": "evolution",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.41,
+            0.84
+          ],
+          [
+            0.45,
+            0.84
+          ]
+        ]
+      },
+      {
+        "id": "filter_to_reflection",
+        "from_panel": "evolution",
+        "to_panel": "evolution",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.52,
+            0.84
+          ],
+          [
+            0.57,
+            0.84
+          ]
+        ]
+      },
+      {
+        "id": "reflection_to_storage",
+        "from_panel": "evolution",
+        "to_panel": "evolution",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.64,
+            0.84
+          ],
+          [
+            0.68,
+            0.84
+          ]
+        ]
+      },
+      {
+        "id": "storage_to_agents",
+        "from_panel": "evolution",
+        "to_panel": "evolution",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.75,
+            0.84
+          ],
+          [
+            0.79,
+            0.84
+          ]
+        ]
+      }
+    ]
+  },
+  "composition_sha256": "fec7445f2636191f8a8aa3b07bad1ecf1518a4735c015d514492b2aa35c3d059",
+  "source_style_anchors": [
+    "Five pastel functional regions with unequal sizes; avoid a uniform card grid.",
+    "Mutual Interaction uses an original illustrated task scene and a detailed group-planning trace.",
+    "Perception uses text/image/audio pictograms and vector/embedding/token representation.",
+    "Self-Action contains Knowledge and Memory subregions with separate data stores and retrieval links.",
+    "Reasoning & Planning contains two large trajectory cards with reward 1.0 success and reward 0.0 failure.",
+    "Evolution is a wide lower feedback band with memory, filtered trajectories, reflection, storage and agent/tool choices.",
+    "Original illustrations are source-cropped raster assets; surrounding structure and text remain native/editable."
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "Pending user whole-figure composition review",
+    "review_date": "2026-11-29",
+    "evidence": [
+      "Original PDF and publisher Figure 1 hashes frozen in B04_source_intake_receipt.json.",
+      "Original figure visually inspected at 1946 × 1141 px."
+    ],
+    "reasons": [
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+    ]
+  }
+}
