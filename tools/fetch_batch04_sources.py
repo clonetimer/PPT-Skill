@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,17 +27,53 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch(url: str) -> bytes:
+def fetch_bytes(url: str) -> tuple[bytes, str]:
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "PPT-Skill-B04/1.0 (academic figure reproduction; source attribution retained)"},
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; PPT-Skill-B04/1.0; academic source attribution retained)",
+            "Accept": "application/pdf,image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        },
     )
     with urllib.request.urlopen(request, timeout=90) as response:
-        data = response.read()
-        content_type = response.headers.get("Content-Type", "")
-    if not data.startswith(b"%PDF-"):
-        raise ValueError(f"expected PDF bytes from {url}, got content-type={content_type!r}")
-    return data
+        return response.read(), response.headers.get("Content-Type", "")
+
+
+def fetch_pdf(urls: list[str]) -> tuple[bytes, str, list[str]]:
+    errors = []
+    for url in urls:
+        try:
+            data, content_type = fetch_bytes(url)
+            if data.startswith(b"%PDF-"):
+                return data, url, errors
+            errors.append(f"{url}: not PDF (content-type={content_type!r})")
+        except Exception as exc:
+            errors.append(f"{url}: {type(exc).__name__}: {exc}")
+    raise RuntimeError("all PDF URLs failed: " + " | ".join(errors))
+
+
+def fetch_source_figure(urls: list[str], out_dir: Path, case_id: str):
+    errors = []
+    for url in urls:
+        try:
+            data, content_type = fetch_bytes(url)
+            image = Image.open(io.BytesIO(data))
+            image.verify()
+            image = Image.open(io.BytesIO(data))
+            ext = (image.format or "PNG").lower()
+            path = out_dir / f"{case_id}_publisher_figure.{ext}"
+            path.write_bytes(data)
+            return {
+                "path": str(path),
+                "sha256": sha256(data),
+                "extraction_method": "publisher_or_pmc_original_figure_image_url",
+                "source_image_url": url,
+                "source_image_dimensions": list(image.size),
+                "crop_status": "candidate_unreviewed",
+            }
+        except Exception as exc:
+            errors.append(f"{url}: {type(exc).__name__}: {exc}")
+    return None, errors
 
 
 def norm(text: str) -> str:
@@ -137,12 +173,15 @@ def main() -> int:
             "fetch_status": "pending",
         }
         try:
-            pdf_bytes = fetch(case["paper"]["pdf_url"])
+            pdf_urls = [case["paper"]["pdf_url"]] + case.get("pdf_fallback_urls", [])
+            pdf_bytes, pdf_source_url, pdf_errors = fetch_pdf(pdf_urls)
             pdf_path = case_dir / f"{case_id}_source.pdf"
             pdf_path.write_bytes(pdf_bytes)
             record["source_pdf_path"] = str(pdf_path)
             record["source_pdf_sha256"] = sha256(pdf_bytes)
             record["source_pdf_size_bytes"] = len(pdf_bytes)
+            record["source_pdf_download_url"] = pdf_source_url
+            record["pdf_fallback_errors"] = pdf_errors
 
             doc = fitz.open(stream=pdf_bytes, filetype="pdf")
             page_index, caption_rect = locate_caption(doc, case["figure"]["caption_anchor"])
@@ -153,8 +192,14 @@ def main() -> int:
             record["caption_bbox_pdf_points"] = [
                 caption_rect.x0, caption_rect.y0, caption_rect.x1, caption_rect.y1
             ]
-            crop = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
-            record.update(crop)
+            direct_image = fetch_source_figure(case.get("source_figure_image_urls", []), case_dir, case_id)
+            if direct_image:
+                record.update(direct_image)
+                record["page_crop_candidate"] = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
+            else:
+                crop = extract_candidate(doc, page_index, caption_rect, case_dir, case_id)
+                record.update(crop)
+                record["source_figure_image_url_errors"] = direct_image[1]
             record["fetch_status"] = "source_pdf_and_crop_candidate_created"
             record["manual_review_required"] = True
         except Exception as exc:
