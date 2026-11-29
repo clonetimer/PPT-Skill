@@ -13,19 +13,19 @@ B04 starts the next four real-paper figure reproductions, with one figure in eac
 |---|---|---|---|
 | B04-33 | Neural networks | Li et al., MBRANet, Figure 2 (2024) | Residual coordinate attention, four-scale features, FPN fusion, multi-branch CSRA classifier |
 | B04-34 | Knowledge graphs | Zhang et al., Edge-Aware GNN for Multi-Hop Path Reasoning over Knowledge Base, Figure 2 (2022) | Query graph, typed entities/relations, graph encoder, multi-hop updates, answer scoring |
-| B04-35 | LLMs | Liu et al., LLM-powered Multiagent System, Figure 1 (2025) | Five specialized agents, RAG/tools, manager orchestration, two evaluation cohorts |
+| B04-35 | LLMs | Li et al., A Survey on LLM-Based Multi-Agent Systems, Figure 1 (2024) | Five-module workflow: profile, perception, self-action, mutual interaction and evolution |
 | B04-36 | Mathematical/physics fusion | Nascimento et al., Hybrid Bayesian Physics-Informed Neural Network for Li-ion Battery Prognosis, Figure 1 (2023) | Heterogeneous data, physics/data/Bayesian graph nodes, RNN state update, uncertainty-aware prognosis |
 
 ## 2. Why these four
 
 - **B04-33** is not a repeat of the earlier ResNet or dual-branch-attention examples. Its central challenge is the full chain from residual coordinate attention to four-scale feature extraction, top-down FPN fusion, four class-specific classifier branches and weighted decision fusion. It exercises nested topology and multi-scale data typing.
 - **B04-34** is a knowledge-base question-answering graph, not another generic GNN or GraphRAG application. The figure combines question-conditioned graph construction, typed entity and predicate representations, iterative message passing and answer scoring.
-- **B04-35** is a real LLM agent system with five distinct roles, manager-mediated sequencing, retrieval/search tools and an evaluation workflow. It tests multi-agent orchestration and the distinction between agent-to-agent communication, tool calls and evaluation dataflow.
+- **B04-35** is a unified LLM-based multi-agent framework with five distinct lifecycle modules. Its figure combines multimodal perception, knowledge/memory/retrieval, reasoning/planning trajectories, agent interaction and reflection-driven evolution. It tests a broader agent workflow and the distinction between inputs, internal state, collaboration and self-improvement.
 - **B04-36** combines mathematical models, learned components and Bayesian uncertainty in one engineering application. It tests the visual expression of physical equations, neural recurrence, heterogeneous data and uncertainty rather than another plain PINN block diagram.
 
 ## 3. Source and licence controls
 
-All four candidates have public source records. B04-33 and B04-36 are Scientific Reports open-access papers with CC BY 4.0 notices; B04-35 states CC-BY; B04-34 states a Creative Commons Attribution licence in the publisher PDF, but the PDF does not specify the version. The exact licence notice and any third-party figure credit must be checked again against the downloaded source before derivative artwork is released.
+All four candidates have public source records and CC BY 4.0 notices. B04-33 and B04-36 are Scientific Reports papers; B04-34 is a PMC OA article whose cloud metadata reports CC BY; B04-35 is a Springer Nature open-access paper with an explicit CC BY 4.0 notice. The exact per-figure credit line and any excluded third-party material must still be checked against the downloaded source before derivative artwork is released.
 
 Original PDF bytes, original figure crop bytes, exact page/crop locator, PDF SHA-256 and crop SHA-256 must be recorded independently. A URL, a caption, or a generated reconstruction is not a source hash. If a figure contains third-party material excluded from the article licence, that material must be replaced with a separately licensed equivalent or excluded from derivative reuse.
 
@@ -36,7 +36,7 @@ This batch excludes all known earlier sources and samples:
 - Cases 21–32, including the decision-tree fault-isolation example, DenseNet, Yu & Koltun, Mask R-CNN, ESPCN, FPN, V2V-PoseNet, train-bogie GraphRAG, LLM-TSFD, MultiCogniGraph and satellite hybrid fault diagnosis.
 - Additional NN-01–NN-04 samples, the Wide-ResNet component holdout, Mamba/Swin generalization trials, HO-33 and the rejected AlphaFold 3 Figure 2 negative sample.
 
-The exact title of case 21 was not recoverable from the archived summary; its documented visual structure (fault detection/isolation, Y/N branches, three decision trees and majority voting) is retained in the exclusion review. The four B04 papers and figure numbers are distinct from the known earlier sources.
+The exact title of case 21 was not recoverable from the archived summary; its documented visual structure (fault detection/isolation, Y/N branches, three decision trees and majority voting) is retained in the exclusion review. An initial JAMA Network Open multiagent-system candidate was dropped because the PMC cloud supplied the original Figure 1 image and CC BY metadata but did not provide an accessible PDF; the Springer Nature survey was selected instead to preserve the R2 source-PDF requirement. The four B04 papers and figure numbers are distinct from the known earlier sources.
 
 ## 5. Acceptance sequence
 
