@@ -78,7 +78,14 @@
       "figure": {
         "number": 2,
         "caption_anchor": "Framework of the proposed MBRANet model",
-        "role": "full network architecture"
+        "role": "full network architecture",
+        "manual_figure_bbox_pdf_points": [
+          113,
+          369,
+          499,
+          675
+        ],
+        "manual_page_index_zero_based": 3
       },
       "visual_grammar": [
         "residual feature extractor",
@@ -234,7 +241,14 @@
       "figure": {
         "number": 1,
         "caption_anchor": "Hybrid Bayesian physics-informed neural network framework and its application to prognosis of Li-ion batteries",
-        "role": "two-panel framework and engineering application"
+        "role": "two-panel framework and engineering application",
+        "manual_figure_bbox_pdf_points": [
+          64,
+          395,
+          540,
+          575
+        ],
+        "manual_page_index_zero_based": 1
       },
       "visual_grammar": [
         "heterogeneous design/testbed/history/usage inputs",
