@@ -2392,6 +2392,13 @@
         "semantic_id": "c_loss_confidence",
         "label": "Confidence\nloss",
         "panel": "c"
+      },
+      {
+        "id": "c_48_samples",
+        "visual_unit_id": "c_48_samples",
+        "semantic_id": "c_48_samples",
+        "label": "48 samples",
+        "panel": "c"
       }
     ],
     "edges": [
@@ -5808,6 +5815,160 @@
         0.02129719264278806
       ],
       "review_status": "pending"
+    },
+    {
+      "source_unit_id": "a_pair_input",
+      "figure_spec_element_ids": [
+        "el_0003"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.055,
+        0.075,
+        0.062,
+        0.035
+      ],
+      "target_bbox_norm": [
+        0.055,
+        0.075,
+        0.062,
+        0.035
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "a_pair_output",
+      "figure_spec_element_ids": [
+        "el_0019"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.868,
+        0.075,
+        0.062,
+        0.035
+      ],
+      "target_bbox_norm": [
+        0.868,
+        0.075,
+        0.062,
+        0.035
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "a_single_input",
+      "figure_spec_element_ids": [
+        "el_0043"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.055,
+        0.153,
+        0.062,
+        0.015
+      ],
+      "target_bbox_norm": [
+        0.055,
+        0.153,
+        0.062,
+        0.015
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "a_single_output",
+      "figure_spec_element_ids": [
+        "el_0048"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.928,
+        0.143,
+        0.042,
+        0.015
+      ],
+      "target_bbox_norm": [
+        0.928,
+        0.143,
+        0.042,
+        0.015
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "b_token_input",
+      "figure_spec_element_ids": [
+        "el_0065"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.058,
+        0.249,
+        0.062,
+        0.026
+      ],
+      "target_bbox_norm": [
+        0.058,
+        0.249,
+        0.062,
+        0.026
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "b_pair_input",
+      "figure_spec_element_ids": [
+        "el_0066"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.058,
+        0.282,
+        0.062,
+        0.026
+      ],
+      "target_bbox_norm": [
+        0.058,
+        0.282,
+        0.062,
+        0.026
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
+    },
+    {
+      "source_unit_id": "b_single_input",
+      "figure_spec_element_ids": [
+        "el_0067"
+      ],
+      "implementation": "native_shape",
+      "editability": "fully_editable",
+      "source_bbox_norm": [
+        0.058,
+        0.315,
+        0.062,
+        0.013
+      ],
+      "target_bbox_norm": [
+        0.058,
+        0.315,
+        0.062,
+        0.013
+      ],
+      "review_status": "pending",
+      "notes": "Mapped to the stable source-visible element identity."
     }
   ],
   "render_comparison": {
