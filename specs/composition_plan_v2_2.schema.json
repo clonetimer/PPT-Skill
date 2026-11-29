@@ -252,7 +252,8 @@
                   "image_icon",
                   "chat_bubble",
                   "stack",
-                  "text"
+                  "text",
+                  "source_crop"
                 ]
               },
               "bbox_norm": {
@@ -290,6 +291,23 @@
               },
               "dashed": {
                 "type": "boolean"
+              },
+              "source_bbox_px": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "implementation": {
+                "type": "string"
+              },
+              "editability": {
+                "type": "string"
+              },
+              "evidence_ref": {
+                "type": "string"
               }
             },
             "additionalProperties": true
