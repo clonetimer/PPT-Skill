@@ -1,0 +1,45 @@
+{
+  "schema_version": "batch04.source_comparison.v2",
+  "reviewed_commit": "e253200a5b188e8943bdf84b45ddff905e14cd34",
+  "source_workflow": 46261381543,
+  "conclusion": "Draft visual QA identified hard blockers; revision prepared for rerender, not final acceptance.",
+  "cases": [
+    {
+      "case_id": "B04-33",
+      "issues": [
+        "Missing source stem and sequential stage flow",
+        "Single upsampling arrow instead of three fused-map-to-higher-scale edges",
+        "Projection and identity shortcut overlap",
+        "Cropped heatmap and missing example diagnosis values"
+      ]
+    },
+    {
+      "case_id": "B04-34",
+      "issues": [
+        "Predicate encoded as box instead of source graph",
+        "Sparse three-node hop snapshots",
+        "LSTM collapsed to prose",
+        "Score vector collapsed"
+      ]
+    },
+    {
+      "case_id": "B04-35",
+      "issues": [
+        "Group planning fragmented into cards",
+        "Missing icon labels",
+        "Evolution branch collapsed into generic terminal box"
+      ]
+    },
+    {
+      "case_id": "B04-36",
+      "issues": [
+        "Hybrid graph nodes disconnected",
+        "PINN typed cell lacks internal paths and recurrent callout",
+        "Plot must preserve source aspect ratio"
+      ]
+    }
+  ],
+  "revision_plan_status": "draft",
+  "approval": "not_granted",
+  "production_drawing_allowed": false
+}

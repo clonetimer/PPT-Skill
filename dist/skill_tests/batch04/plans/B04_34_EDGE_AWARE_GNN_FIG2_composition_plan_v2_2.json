@@ -30,87 +30,92 @@
       {
         "id": "retrieval",
         "bbox_norm": [
-          0.02,
-          0.02,
-          0.46,
-          0.43
+          0.045,
+          0.012,
+          0.42,
+          0.425
         ],
         "purpose": "Question and knowledge-base retrieval",
         "primary_claim": "Question and knowledge-base retrieval",
         "priority": 1,
         "density_target": "high",
-        "alignment_group": "left_top",
+        "alignment_group": "left",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "query_graph",
         "bbox_norm": [
-          0.52,
-          0.02,
-          0.46,
-          0.25
+          0.47,
+          0.012,
+          0.47,
+          0.218
         ],
-        "purpose": "Query graph construction",
-        "primary_claim": "Query graph construction",
+        "purpose": "Graph construction",
+        "primary_claim": "Graph construction",
         "priority": 2,
-        "density_target": "medium",
-        "alignment_group": "right_top",
+        "density_target": "high",
+        "alignment_group": "right",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "encoder",
         "bbox_norm": [
-          0.52,
-          0.31,
-          0.46,
-          0.34
+          0.5,
+          0.266,
+          0.44,
+          0.49
         ],
         "purpose": "Graph encoder",
         "primary_claim": "Graph encoder",
         "priority": 1,
         "density_target": "high",
-        "alignment_group": "right_middle",
+        "alignment_group": "right",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "multi_hop",
         "bbox_norm": [
-          0.02,
-          0.5,
-          0.46,
-          0.48
+          0.045,
+          0.47,
+          0.42,
+          0.518
         ],
         "purpose": "Multi-hop graph update",
         "primary_claim": "Multi-hop graph update",
         "priority": 1,
         "density_target": "high",
-        "alignment_group": "left_bottom",
+        "alignment_group": "left",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "answer",
         "bbox_norm": [
-          0.52,
-          0.69,
-          0.46,
-          0.29
+          0.5,
+          0.785,
+          0.44,
+          0.203
         ],
         "purpose": "Answer prediction",
         "primary_claim": "Answer prediction",
         "priority": 2,
-        "density_target": "medium",
-        "alignment_group": "right_bottom",
+        "density_target": "high",
+        "alignment_group": "right",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       }
     ],
     "visual_hierarchy": {
@@ -127,831 +132,3080 @@
     },
     "negative_space_regions": [],
     "alignment_rules": [
-      "Preserve the five-region two-column composition: retrieved candidate subgraph at upper left, query graph at upper right, graph encoder at mid-right, multi-hop update at lower left, answer prediction at lower right.",
-      "Entity nodes are gray ellipses; query node is orange; answer entity is warm red; predicate labels belong on directed edges.",
-      "Keep the question-token/LSTM encoder distinct from entity and relation/edge embeddings.",
-      "Multi-hop graph update is a sequence of graph states (0-hop, L−1-hop, L-hop), not a generic list.",
-      "Answer prediction combines final candidate entity representations and query vector at an explicit score aggregation operator."
+      "Retain the source five-region asymmetric graph composition.",
+      "Use actual graph nodes, relation labels, query state, token embeddings and unrolled LSTM cells instead of text cards.",
+      "Show three progressively updated graph snapshots and a separate vector-scoring operator."
     ],
     "connector_corridors": [
-      "Question and retrieved knowledge subgraph lead to query graph construction.",
-      "Query graph and question tokens feed the graph encoder; typed entity and predicate representations remain distinct.",
-      "Encoded graph state is iteratively updated across hops; final graph/query representations feed answer prediction."
+      "Source named relations preserve directed entity/predicate meaning; peripheral unlabeled KB nodes are schematic.",
+      "The question encoder remains distinct from the graph encoder; both produce representations used by the answer-scoring region."
     ],
     "skeleton_marks": [
       {
-        "id": "question",
+        "id": "ret_outline",
         "panel_id": "retrieval",
         "kind": "round_rect",
         "bbox_norm": [
-          0.05,
-          0.1,
-          0.4,
-          0.075
+          0.047,
+          0.014,
+          0.416,
+          0.421
         ],
-        "label": "Question: The film written by Peter Viertel was in which languages?",
-        "semantic_role": "natural_language_question",
-        "font_size": 8.5,
-        "fill": "#FFF7E9"
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#92989B"
       },
       {
-        "id": "gc_label",
+        "id": "question_title",
         "panel_id": "retrieval",
         "kind": "text",
         "bbox_norm": [
-          0.07,
-          0.19,
-          0.1,
-          0.035
+          0.06,
+          0.026,
+          0.38,
+          0.037
         ],
-        "label": "Retrieved Gc",
-        "semantic_role": "retrieved_subgraph",
-        "font_size": 8.5,
+        "label": "Question",
+        "semantic_role": "annotation",
+        "font_size": 12,
         "bold": true
       },
       {
-        "id": "peter",
+        "id": "question",
+        "panel_id": "retrieval",
+        "kind": "rect",
+        "bbox_norm": [
+          0.09,
+          0.073,
+          0.33,
+          0.072
+        ],
+        "label": "The film written by Peter Viertel\nwas in which languages?",
+        "semantic_role": "scientific_operator",
+        "font_size": 10.5,
+        "fill": "#FFFFFF",
+        "stroke": "#EC8B31"
+      },
+      {
+        "id": "kb_outline",
         "panel_id": "retrieval",
         "kind": "ellipse",
         "bbox_norm": [
-          0.1,
-          0.27,
-          0.095,
-          0.065
+          0.06,
+          0.176,
+          0.39,
+          0.244
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#EC8B31",
+        "stroke_width": 1.1
+      },
+      {
+        "id": "gc_outline",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.105,
+          0.183,
+          0.305,
+          0.177
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#EC8B31",
+        "dashed": true,
+        "stroke_width": 1
+      },
+      {
+        "id": "gc",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.116,
+          0.19,
+          0.04,
+          0.024
+        ],
+        "label": "Gc",
+        "semantic_role": "annotation",
+        "font_size": 9.5
+      },
+      {
+        "id": "gc_peter",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.12368,
+          0.27885,
+          0.0584,
+          0.027
         ],
         "label": "Peter\nViertel",
-        "semantic_role": "entity_node",
-        "font_size": 8.5,
-        "fill": "#F6D27C"
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#E8B144",
+        "stroke": "#919799"
       },
       {
-        "id": "film",
+        "id": "gc_sab",
         "panel_id": "retrieval",
         "kind": "ellipse",
         "bbox_norm": [
-          0.235,
-          0.27,
-          0.12,
-          0.065
-        ],
-        "label": "Decision\nBefore Dawn",
-        "semantic_role": "entity_node",
-        "font_size": 8.5,
-        "fill": "#E6E6E6"
-      },
-      {
-        "id": "german",
-        "panel_id": "retrieval",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.37,
-          0.35,
-          0.075,
-          0.06
-        ],
-        "label": "German",
-        "semantic_role": "answer_entity",
-        "font_size": 8.5,
-        "fill": "#E65C55"
-      },
-      {
-        "id": "saboteur",
-        "panel_id": "retrieval",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.23,
-          0.205,
-          0.085,
-          0.055
+          0.22004,
+          0.2208,
+          0.06716,
+          0.02565
         ],
         "label": "Saboteur",
-        "semantic_role": "entity_node",
-        "font_size": 8.5,
-        "fill": "#E6E6E6"
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
       },
       {
-        "id": "thriller",
+        "id": "gc_film",
         "panel_id": "retrieval",
         "kind": "ellipse",
         "bbox_norm": [
-          0.37,
-          0.22,
-          0.075,
-          0.055
+          0.22588,
+          0.28425,
+          0.073,
+          0.027
         ],
-        "label": "Thriller",
-        "semantic_role": "entity_node",
-        "font_size": 8.5,
-        "fill": "#E6E6E6"
+        "label": "Decision\nBefore Dawn",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
       },
       {
-        "id": "written_by",
+        "id": "gc_thriller",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.32516,
+          0.2127,
+          0.06424,
+          0.0243
+        ],
+        "label": "Thriller",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gc_german",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.331,
+          0.2586,
+          0.06424,
+          0.02565
+        ],
+        "label": "German",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#D84D3F",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gc_year",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.331,
+          0.31125,
+          0.06424,
+          0.0243
+        ],
+        "label": "1951",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gc_written1",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.1558,
+          0.2478,
+          0.0876,
+          0.0162
+        ],
+        "label": "written_by",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gc_written2",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.16748,
+          0.3072,
+          0.08468,
+          0.0162
+        ],
+        "label": "written_by",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gc_genre",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.26092,
+          0.21068,
+          0.06716,
+          0.0135
+        ],
+        "label": "has_genre",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gc_language",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.29304,
+          0.24645,
+          0.073,
+          0.0135
+        ],
+        "label": "in_language",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gc_year_l",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.28428,
+          0.3288,
+          0.09344,
+          0.01485
+        ],
+        "label": "release_year",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "kb_0",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.078,
+          0.366,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_1",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.128,
+          0.383,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_2",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.178,
+          0.366,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_3",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.228,
+          0.383,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_4",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.278,
+          0.366,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_5",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.328,
+          0.383,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "kb_6",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.378,
+          0.366,
+          0.014,
+          0.014
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "retrieval_label",
         "panel_id": "retrieval",
         "kind": "text",
         "bbox_norm": [
           0.14,
-          0.24,
-          0.1,
+          0.397,
+          0.23,
           0.025
         ],
-        "label": "written_by",
-        "semantic_role": "predicate_edge",
-        "font_size": 8.5
+        "label": "Knowledge base retrieval",
+        "semantic_role": "annotation",
+        "font_size": 9.5
       },
       {
-        "id": "in_language",
-        "panel_id": "retrieval",
-        "kind": "text",
-        "bbox_norm": [
-          0.3,
-          0.335,
-          0.07,
-          0.02
-        ],
-        "label": "in_language",
-        "semantic_role": "predicate_edge",
-        "font_size": 8.5
-      },
-      {
-        "id": "retrieval_caption",
-        "panel_id": "retrieval",
-        "kind": "text",
-        "bbox_norm": [
-          0.08,
-          0.4,
-          0.35,
-          0.03
-        ],
-        "label": "Candidate entities and relations from knowledge base",
-        "semantic_role": "retrieval_context",
-        "font_size": 8.5
-      },
-      {
-        "id": "gq_question",
+        "id": "q_outline",
         "panel_id": "query_graph",
         "kind": "round_rect",
         "bbox_norm": [
-          0.55,
-          0.09,
-          0.38,
-          0.065
+          0.472,
+          0.014,
+          0.466,
+          0.214
         ],
-        "label": "Normalized question → query representation",
-        "semantic_role": "query_text",
-        "font_size": 8.5,
-        "fill": "#FFF7E9"
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#92989B"
       },
       {
-        "id": "qnode",
+        "id": "q_text",
         "panel_id": "query_graph",
-        "kind": "diamond",
+        "kind": "rect",
         "bbox_norm": [
-          0.56,
-          0.18,
-          0.065,
-          0.055
+          0.48,
+          0.024,
+          0.13,
+          0.077
         ],
-        "label": "q",
-        "semantic_role": "query_node",
-        "font_size": 8.5,
-        "fill": "#F5A623"
+        "label": "The film written by\nPeter Viertel was in\nwhich languages?",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#FFFFFF",
+        "stroke": "#EC8B31"
       },
       {
-        "id": "topic",
+        "id": "query_node",
+        "panel_id": "query_graph",
+        "kind": "rect",
+        "bbox_norm": [
+          0.486,
+          0.12,
+          0.065,
+          0.062
+        ],
+        "label": "Query\nNode",
+        "semantic_role": "scientific_operator",
+        "font_size": 10,
+        "fill": "#EC8B31",
+        "bold": true
+      },
+      {
+        "id": "gq_peter",
         "panel_id": "query_graph",
         "kind": "ellipse",
         "bbox_norm": [
-          0.67,
-          0.18,
-          0.1,
-          0.055
+          0.6034,
+          0.1245,
+          0.067,
+          0.03
         ],
         "label": "Peter\nViertel",
-        "semantic_role": "topic_entity",
-        "font_size": 8.5,
-        "fill": "#F6D27C"
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#E8B144",
+        "stroke": "#919799"
       },
       {
-        "id": "predicate",
+        "id": "gq_sab",
         "panel_id": "query_graph",
-        "kind": "round_rect",
+        "kind": "ellipse",
         "bbox_norm": [
-          0.82,
-          0.18,
-          0.12,
-          0.055
+          0.71395,
+          0.06,
+          0.07705,
+          0.0285
+        ],
+        "label": "Saboteur",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gq_film",
+        "panel_id": "query_graph",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.72065,
+          0.1305,
+          0.08375,
+          0.03
+        ],
+        "label": "Decision\nBefore Dawn",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gq_thriller",
+        "panel_id": "query_graph",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.83455,
+          0.051,
+          0.0737,
+          0.027
+        ],
+        "label": "Thriller",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gq_german",
+        "panel_id": "query_graph",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.84125,
+          0.102,
+          0.0737,
+          0.0285
+        ],
+        "label": "German",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#D84D3F",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gq_year",
+        "panel_id": "query_graph",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.84125,
+          0.1605,
+          0.0737,
+          0.027
+        ],
+        "label": "1951",
+        "semantic_role": "graph_node",
+        "font_size": 9,
+        "fill": "#BFC2C3",
+        "stroke": "#919799"
+      },
+      {
+        "id": "gq_written1",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.64025,
+          0.09,
+          0.1005,
+          0.018
         ],
         "label": "written_by",
-        "semantic_role": "query_relation",
-        "font_size": 8.5,
-        "fill": "#E7E7E7"
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gq_written2",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.65365,
+          0.156,
+          0.09715,
+          0.018
+        ],
+        "label": "written_by",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gq_genre",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.76085,
+          0.04875,
+          0.07705,
+          0.015
+        ],
+        "label": "has_genre",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gq_language",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.7977,
+          0.0885,
+          0.08375,
+          0.015
+        ],
+        "label": "in_language",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "gq_year_l",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.78765,
+          0.18,
+          0.1072,
+          0.0165
+        ],
+        "label": "release_year",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "topic_label",
+        "panel_id": "query_graph",
+        "kind": "text",
+        "bbox_norm": [
+          0.552,
+          0.183,
+          0.095,
+          0.026
+        ],
+        "label": "Topic Entity",
+        "semantic_role": "annotation",
+        "font_size": 8.8
       },
       {
         "id": "gq_label",
         "panel_id": "query_graph",
         "kind": "text",
         "bbox_norm": [
-          0.57,
-          0.24,
-          0.37,
-          0.025
+          0.61,
+          0.02,
+          0.06,
+          0.024
         ],
-        "label": "Query graph Gq: query node + topic entity + predicate",
-        "semantic_role": "query_graph_semantics",
-        "font_size": 8.5,
+        "label": "Gq",
+        "semantic_role": "annotation",
+        "font_size": 10,
         "bold": true
       },
       {
-        "id": "tokens",
-        "panel_id": "encoder",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.55,
-          0.39,
-          0.39,
-          0.055
-        ],
-        "label": "Question token sequence",
-        "semantic_role": "question_tokens",
-        "font_size": 8.5,
-        "fill": "#F3F3F3"
-      },
-      {
-        "id": "lstm",
-        "panel_id": "encoder",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.58,
-          0.47,
-          0.33,
-          0.075
-        ],
-        "label": "LSTM query encoder",
-        "semantic_role": "lstm_encoder",
-        "font_size": 8.5,
-        "fill": "#F7E5D7"
-      },
-      {
-        "id": "hidden",
-        "panel_id": "encoder",
+        "id": "gc_title",
+        "panel_id": "query_graph",
         "kind": "text",
         "bbox_norm": [
           0.56,
-          0.545,
-          0.38,
-          0.02
+          0.2,
+          0.25,
+          0.023
         ],
-        "label": "LSTM hidden states",
-        "semantic_role": "query_hidden_states",
-        "font_size": 8.5
-      },
-      {
-        "id": "entity_emb",
-        "panel_id": "encoder",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.55,
-          0.605,
-          0.17,
-          0.035
-        ],
-        "label": "Entity embeddings",
-        "semantic_role": "entity_embeddings",
-        "font_size": 8.5
-      },
-      {
-        "id": "edge_emb",
-        "panel_id": "encoder",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.75,
-          0.605,
-          0.18,
-          0.035
-        ],
-        "label": "Predicate / edge embeddings",
-        "semantic_role": "edge_embeddings",
-        "font_size": 8.5
-      },
-      {
-        "id": "hop0",
-        "panel_id": "multi_hop",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.05,
-          0.61,
-          0.115,
-          0.2
-        ],
-        "label": "",
-        "semantic_role": "hop_state",
-        "font_size": 8.5,
-        "fill": "#F3F3F3"
-      },
-      {
-        "id": "hop_mid",
-        "panel_id": "multi_hop",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.19,
-          0.68,
-          0.13,
-          0.2
-        ],
-        "label": "",
-        "semantic_role": "hop_state",
-        "font_size": 8.5,
-        "fill": "#F3F3F3"
-      },
-      {
-        "id": "hop_final",
-        "panel_id": "multi_hop",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.35,
-          0.76,
-          0.105,
-          0.17
-        ],
-        "label": "",
-        "semantic_role": "hop_state",
-        "font_size": 8.5,
-        "fill": "#F6E0C7"
-      },
-      {
-        "id": "hop_time",
-        "panel_id": "multi_hop",
-        "kind": "text",
-        "bbox_norm": [
-          0.06,
-          0.9,
-          0.36,
-          0.035
-        ],
-        "label": "Time / message-passing depth →",
-        "semantic_role": "hop_time_axis",
-        "font_size": 8.5,
+        "label": "Graph Construction",
+        "semantic_role": "annotation",
+        "font_size": 10,
         "bold": true
       },
       {
-        "id": "candidate",
-        "panel_id": "answer",
+        "id": "encoder_outer",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.502,
+          0.267,
+          0.436,
+          0.487
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#FFFFFF",
+        "stroke": "#92989B"
+      },
+      {
+        "id": "lstm_group",
+        "panel_id": "encoder",
         "kind": "round_rect",
         "bbox_norm": [
-          0.55,
-          0.77,
+          0.523,
+          0.287,
           0.39,
-          0.055
+          0.234
         ],
-        "label": "Final candidate entity representations",
-        "semantic_role": "candidate_vectors",
-        "font_size": 8.5
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#90999E",
+        "dashed": true
       },
       {
-        "id": "query_vector",
-        "panel_id": "answer",
-        "kind": "round_rect",
+        "id": "lstm_title",
+        "panel_id": "encoder",
+        "kind": "text",
         "bbox_norm": [
-          0.55,
-          0.86,
-          0.14,
-          0.055
+          0.625,
+          0.298,
+          0.16,
+          0.036
         ],
-        "label": "Query vector",
-        "semantic_role": "query_vector",
-        "font_size": 8.5
-      },
-      {
-        "id": "score_sum",
-        "panel_id": "answer",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.74,
-          0.855,
-          0.05,
-          0.06
-        ],
-        "label": "+",
-        "semantic_role": "score_aggregation",
+        "label": "LSTM",
+        "semantic_role": "annotation",
         "font_size": 11,
         "bold": true
       },
       {
-        "id": "score",
-        "panel_id": "answer",
-        "kind": "round_rect",
+        "id": "lstm_cell0",
+        "panel_id": "encoder",
+        "kind": "rect",
         "bbox_norm": [
-          0.82,
-          0.85,
-          0.13,
-          0.07
+          0.53,
+          0.347,
+          0.031,
+          0.063
         ],
-        "label": "Relevant score",
-        "semantic_role": "answer_score",
-        "font_size": 8.5,
-        "fill": "#F4E2C5"
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
       },
       {
-        "id": "hop0_title",
+        "id": "lstm_h_top0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.537,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.537,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb0",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.53,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.538,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label0",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.527,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "The",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell1",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.5675,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.5745,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.5745,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb1",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.5675,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.5755,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label1",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.5645,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "film",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell2",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.605,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top2",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.612,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot2",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.612,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb2",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.605,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec2",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.613,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label2",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.602,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "written",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell3",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.6425,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top3",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.6495,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot3",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.6495,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb3",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.6425,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec3",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.6505,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label3",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.6395,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "by",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell4",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.68,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top4",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.687,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot4",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.687,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb4",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.68,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec4",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.688,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label4",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.677,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "Peter",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell5",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.7175,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top5",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7245,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot5",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7245,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb5",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.7175,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec5",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7255,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label5",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.7145,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "Viertel",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell6",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.755,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top6",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.762,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot6",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.762,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb6",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.755,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec6",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.763,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label6",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.752,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "was",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell7",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.7925,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top7",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7995,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot7",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7995,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb7",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.7925,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec7",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8005,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label7",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.7895,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "in",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell8",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.83,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top8",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.837,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot8",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.837,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb8",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.83,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec8",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.838,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label8",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.827,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "which",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "lstm_cell9",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.8675,
+          0.347,
+          0.031,
+          0.063
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#F8F8F8",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "lstm_h_top9",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8745,
+          0.353,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F0B887",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "lstm_h_bot9",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8745,
+          0.381,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_emb9",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.8675,
+          0.428,
+          0.031,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EFEFEF",
+        "stroke": "#A0A4A7"
+      },
+      {
+        "id": "tok_vec9",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8755,
+          0.436,
+          0.015,
+          0.02
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "token_label9",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.8645,
+          0.471,
+          0.037,
+          0.03
+        ],
+        "label": "languages",
+        "semantic_role": "annotation",
+        "font_size": 8.5
+      },
+      {
+        "id": "encoder_label",
+        "panel_id": "encoder",
+        "kind": "text",
+        "bbox_norm": [
+          0.53,
+          0.535,
+          0.16,
+          0.035
+        ],
+        "label": "Graph Encoder",
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
+      },
+      {
+        "id": "query_state",
+        "panel_id": "encoder",
+        "kind": "rect",
+        "bbox_norm": [
+          0.525,
+          0.676,
+          0.035,
+          0.032
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EC8B31"
+      },
+      {
+        "id": "genc_node0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.58,
+          0.69,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb0_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.584,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb0_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.603,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "genc_node1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7,
+          0.69,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb1_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.704,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb1_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.723,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "genc_node2",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.82,
+          0.69,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb2_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.824,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb2_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.843,
+          0.663,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "genc_node3",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.7,
+          0.61,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb3_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.704,
+          0.583,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb3_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.723,
+          0.583,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "genc_node4",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.82,
+          0.58,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb4_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.824,
+          0.553,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb4_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.843,
+          0.553,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "genc_node5",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.88,
+          0.64,
+          0.043,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb5_0",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.884,
+          0.613,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "emb5_1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.903,
+          0.613,
+          0.016,
+          0.019
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A6AAAD",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop_frame",
+        "panel_id": "multi_hop",
+        "kind": "rect",
+        "bbox_norm": [
+          0.046,
+          0.472,
+          0.418,
+          0.514
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#FFFFFF",
+        "stroke": "#92989B"
+      },
+      {
+        "id": "hop_heading",
         "panel_id": "multi_hop",
         "kind": "text",
         "bbox_norm": [
-          0.055,
-          0.625,
-          0.1,
+          0.06,
+          0.48,
+          0.39,
           0.035
+        ],
+        "label": "Multi-hop Graph Update",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "hop0_frame",
+        "panel_id": "multi_hop",
+        "kind": "parallelogram",
+        "bbox_norm": [
+          0.072,
+          0.53,
+          0.2,
+          0.165
+        ],
+        "label": "",
+        "semantic_role": "hop_snapshot",
+        "fill": "#FFFFFF",
+        "stroke": "#9CA3A5"
+      },
+      {
+        "id": "hop0_label",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.092,
+          0.539,
+          0.16,
+          0.032
         ],
         "label": "0-hop",
-        "semantic_role": "hop_state_label",
-        "font_size": 9,
+        "semantic_role": "annotation",
+        "font_size": 10,
         "bold": true
       },
       {
-        "id": "hopmid_title",
+        "id": "hop0_n0",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.108,
+          0.64055,
+          0.026,
+          0.0198
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop0_n1",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.158,
+          0.64055,
+          0.026,
+          0.0198
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop0_n2",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.218,
+          0.64055,
+          0.026,
+          0.0198
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop0_n3",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.152,
+          0.5993,
+          0.026,
+          0.0198
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop0_n4",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.208,
+          0.59105,
+          0.026,
+          0.0198
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "hop0_q",
+        "panel_id": "multi_hop",
+        "kind": "rect",
+        "bbox_norm": [
+          0.078,
+          0.6422,
+          0.019,
+          0.0165
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EC8B31"
+      },
+      {
+        "id": "hop_mid_frame",
+        "panel_id": "multi_hop",
+        "kind": "parallelogram",
+        "bbox_norm": [
+          0.16,
+          0.667,
+          0.21,
+          0.16
+        ],
+        "label": "",
+        "semantic_role": "hop_snapshot",
+        "fill": "#FFFFFF",
+        "stroke": "#9CA3A5"
+      },
+      {
+        "id": "hop_mid_label",
         "panel_id": "multi_hop",
         "kind": "text",
         "bbox_norm": [
-          0.2,
-          0.7,
-          0.11,
-          0.035
+          0.18,
+          0.676,
+          0.17,
+          0.032
         ],
         "label": "(L−1)-hop",
-        "semantic_role": "hop_state_label",
-        "font_size": 9,
+        "semantic_role": "annotation",
+        "font_size": 10,
         "bold": true
       },
       {
-        "id": "hopfinal_title",
-        "panel_id": "multi_hop",
-        "kind": "text",
-        "bbox_norm": [
-          0.355,
-          0.78,
-          0.095,
-          0.035
-        ],
-        "label": "L-hop",
-        "semantic_role": "hop_state_label",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "year1951",
-        "panel_id": "retrieval",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.355,
-          0.27,
-          0.075,
-          0.055
-        ],
-        "label": "1951",
-        "semantic_role": "year_entity",
-        "font_size": 8.5,
-        "fill": "#E6E6E6"
-      },
-      {
-        "id": "has_genre",
-        "panel_id": "retrieval",
-        "kind": "text",
-        "bbox_norm": [
-          0.32,
-          0.185,
-          0.08,
-          0.025
-        ],
-        "label": "has_genre",
-        "semantic_role": "predicate_edge",
-        "font_size": 8.5
-      },
-      {
-        "id": "release_year",
-        "panel_id": "retrieval",
-        "kind": "text",
-        "bbox_norm": [
-          0.31,
-          0.255,
-          0.045,
-          0.025
-        ],
-        "label": "year",
-        "semantic_role": "predicate_edge",
-        "font_size": 8.5
-      },
-      {
-        "id": "h0_node1",
+        "id": "hop_mid_n0",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.07,
-          0.7,
-          0.025,
-          0.03
+          0.1978,
+          0.7742,
+          0.0273,
+          0.0192
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#BFC4CA"
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "h0_node2",
+        "id": "hop_mid_n1",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.115,
-          0.7,
-          0.025,
-          0.03
+          0.2503,
+          0.7742,
+          0.0273,
+          0.0192
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#BFC4CA"
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "h0_node3",
+        "id": "hop_mid_n2",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.09,
-          0.75,
-          0.025,
-          0.03
+          0.3133,
+          0.7742,
+          0.0273,
+          0.0192
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#BFC4CA"
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "h1_node1",
+        "id": "hop_mid_n3",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.215,
-          0.77,
-          0.025,
-          0.03
+          0.244,
+          0.7342,
+          0.0273,
+          0.0192
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#BFC4CA"
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "h1_node2",
+        "id": "hop_mid_n4",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.265,
-          0.77,
-          0.025,
-          0.03
+          0.3028,
+          0.7262,
+          0.0273,
+          0.0192
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#BFC4CA"
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "h1_node3",
+        "id": "hop_mid_q",
         "panel_id": "multi_hop",
-        "kind": "ellipse",
+        "kind": "rect",
+        "bbox_norm": [
+          0.1663,
+          0.7758,
+          0.01995,
+          0.016
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#EC8B31"
+      },
+      {
+        "id": "hopL_frame",
+        "panel_id": "multi_hop",
+        "kind": "parallelogram",
         "bbox_norm": [
           0.24,
-          0.82,
-          0.025,
-          0.03
+          0.802,
+          0.211,
+          0.17
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#F2C98C"
+        "semantic_role": "hop_snapshot",
+        "fill": "#FFFFFF",
+        "stroke": "#9CA3A5"
       },
       {
-        "id": "hL_node1",
+        "id": "hopL_label",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.26,
+          0.811,
+          0.171,
+          0.032
+        ],
+        "label": "L-hop",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "hopL_n0",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.37,
-          0.83,
-          0.025,
-          0.03
+          0.27798,
+          0.9159,
+          0.02743,
+          0.0204
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#E6A15A"
+        "semantic_role": "graph_node",
+        "fill": "#E8B144",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "hL_node2",
+        "id": "hopL_n1",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.405,
-          0.83,
-          0.025,
-          0.03
+          0.33073,
+          0.9159,
+          0.02743,
+          0.0204
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#E6A15A"
+        "semantic_role": "graph_node",
+        "fill": "#EDB27D",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "hL_node3",
+        "id": "hopL_n2",
         "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.385,
-          0.88,
-          0.025,
-          0.03
+          0.39403,
+          0.9159,
+          0.02743,
+          0.0204
         ],
         "label": "",
-        "semantic_role": "graph_entity_node",
-        "fill": "#E6A15A"
+        "semantic_role": "graph_node",
+        "fill": "#F7D6C0",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "hidden1",
-        "panel_id": "encoder",
+        "id": "hopL_n3",
+        "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.6,
-          0.575,
-          0.025,
-          0.02
+          0.3244,
+          0.8734,
+          0.02743,
+          0.0204
         ],
         "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
+        "semantic_role": "graph_node",
+        "fill": "#D7D7D7",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "hidden2",
-        "panel_id": "encoder",
+        "id": "hopL_n4",
+        "panel_id": "multi_hop",
         "kind": "ellipse",
         "bbox_norm": [
-          0.64,
-          0.575,
-          0.025,
-          0.02
+          0.38348,
+          0.8649,
+          0.02743,
+          0.0204
         ],
         "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
+        "semantic_role": "graph_node",
+        "fill": "#D95F19",
+        "stroke": "#919799",
+        "font_size": 9.5
       },
       {
-        "id": "hidden3",
-        "panel_id": "encoder",
-        "kind": "ellipse",
+        "id": "hopL_q",
+        "panel_id": "multi_hop",
+        "kind": "rect",
         "bbox_norm": [
-          0.6799999999999999,
-          0.575,
-          0.025,
-          0.02
+          0.24633,
+          0.9176,
+          0.02005,
+          0.017
         ],
         "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
+        "semantic_role": "scientific_operator",
+        "fill": "#A64318"
       },
       {
-        "id": "hidden4",
-        "panel_id": "encoder",
-        "kind": "ellipse",
+        "id": "time_label",
+        "panel_id": "multi_hop",
+        "kind": "text",
         "bbox_norm": [
-          0.72,
-          0.575,
-          0.025,
-          0.02
-        ],
-        "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
-      },
-      {
-        "id": "hidden5",
-        "panel_id": "encoder",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.76,
-          0.575,
-          0.025,
-          0.02
-        ],
-        "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
-      },
-      {
-        "id": "hidden6",
-        "panel_id": "encoder",
-        "kind": "ellipse",
-        "bbox_norm": [
+          0.052,
           0.8,
-          0.575,
-          0.025,
-          0.02
+          0.075,
+          0.033
+        ],
+        "label": "Time",
+        "semantic_role": "annotation",
+        "font_size": 10
+      },
+      {
+        "id": "answer_frame",
+        "panel_id": "answer",
+        "kind": "rect",
+        "bbox_norm": [
+          0.502,
+          0.786,
+          0.436,
+          0.2
         ],
         "label": "",
-        "semantic_role": "lstm_hidden_state",
-        "fill": "#EAAE88"
+        "semantic_role": "scientific_operator",
+        "fill": "#FFFFFF",
+        "stroke": "#92989B"
+      },
+      {
+        "id": "answer_title",
+        "panel_id": "answer",
+        "kind": "text",
+        "bbox_norm": [
+          0.58,
+          0.791,
+          0.28,
+          0.031
+        ],
+        "label": "Answer Prediction",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "answer_query0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.572,
+          0.84,
+          0.021,
+          0.022
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A64318",
+        "font_size": 9.5
+      },
+      {
+        "id": "answer_query1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.572,
+          0.864,
+          0.021,
+          0.022
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#A64318",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate0_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.52,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E8B144",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate0_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.52,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E8B144",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate1_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.539,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate1_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.539,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate2_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.558,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate2_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.558,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate3_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.577,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate3_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.577,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate4_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.596,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate4_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.596,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E68537",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate5_0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.615,
+          0.925,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "candidate5_1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.615,
+          0.944,
+          0.017,
+          0.018
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#E4E4E4",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "answer_sum",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.704,
+          0.886,
+          0.026,
+          0.044
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 11,
+        "fill": "#FFFFFF",
+        "stroke": "#565B5D",
+        "bold": true
+      },
+      {
+        "id": "score0",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.779,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#D3A029",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score1",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.802,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F1F1F1",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score2",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.825,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#EAA26E",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score3",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.848,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#F5C8AE",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score4",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.871,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#D95A14",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score5",
+        "panel_id": "answer",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.894,
+          0.89,
+          0.021,
+          0.029
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#BFC2C3",
+        "stroke": "#919799",
+        "font_size": 9.5
+      },
+      {
+        "id": "score_label",
+        "panel_id": "answer",
+        "kind": "text",
+        "bbox_norm": [
+          0.775,
+          0.928,
+          0.15,
+          0.03
+        ],
+        "label": "Relevant score",
+        "semantic_role": "annotation",
+        "font_size": 10
       }
     ],
     "connectors": [
       {
-        "id": "question_to_gq",
+        "id": "gc_sab_peter",
         "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.22004,
+            0.24173
+          ],
+          [
+            0.18208,
+            0.2829
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gc_film_peter",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.22588,
+            0.2964
+          ],
+          [
+            0.18208,
+            0.2937
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gc_sab_genre",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.2872,
+            0.2316
+          ],
+          [
+            0.32516,
+            0.22485
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gc_film_language",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.29888,
+            0.2883
+          ],
+          [
+            0.331,
+            0.2748
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gc_film_year",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.29888,
+            0.30315
+          ],
+          [
+            0.331,
+            0.3207
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "question_to_retrieved",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.255,
+            0.145
+          ],
+          [
+            0.255,
+            0.176
+          ]
+        ],
+        "color": "#EC8B31",
+        "width": 1.25
+      },
+      {
+        "id": "kb_link1",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.092,
+            0.373
+          ],
+          [
+            0.128,
+            0.39
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "kb_link2",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.142,
+            0.39
+          ],
+          [
+            0.178,
+            0.373
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "kb_link3",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.192,
+            0.373
+          ],
+          [
+            0.228,
+            0.39
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "kb_link4",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.242,
+            0.39
+          ],
+          [
+            0.278,
+            0.373
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "kb_link5",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.292,
+            0.373
+          ],
+          [
+            0.328,
+            0.39
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "kb_link6",
+        "from_panel": "retrieval",
+        "to_panel": "retrieval",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.342,
+            0.39
+          ],
+          [
+            0.378,
+            0.373
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.55
+      },
+      {
+        "id": "gq_sab_peter",
+        "from_panel": "query_graph",
         "to_panel": "query_graph",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.46,
-            0.135
+            0.71395,
+            0.08325
           ],
           [
-            0.55,
-            0.135
+            0.6704,
+            0.129
           ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       },
       {
-        "id": "gq_to_encoder",
+        "id": "gq_film_peter",
         "from_panel": "query_graph",
-        "to_panel": "encoder",
+        "to_panel": "query_graph",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.27
+            0.72065,
+            0.144
           ],
           [
-            0.75,
-            0.31
+            0.6704,
+            0.141
           ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       },
       {
-        "id": "encoder_to_hops",
-        "from_panel": "encoder",
-        "to_panel": "multi_hop",
+        "id": "gq_sab_genre",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.791,
+            0.072
+          ],
+          [
+            0.83455,
+            0.0645
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gq_film_language",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.8044,
+            0.135
+          ],
+          [
+            0.84125,
+            0.12
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "gq_film_year",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.8044,
+            0.1515
+          ],
+          [
+            0.84125,
+            0.171
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "question_to_qnode",
+        "from_panel": "query_graph",
+        "to_panel": "query_graph",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
             0.54,
-            0.61
+            0.101
           ],
           [
-            0.46,
-            0.7
+            0.52,
+            0.12
           ]
-        ]
-      },
-      {
-        "id": "hops_to_answer",
-        "from_panel": "multi_hop",
-        "to_panel": "answer",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.47,
-            0.85
-          ],
-          [
-            0.55,
-            0.85
-          ]
-        ]
-      },
-      {
-        "id": "peter_to_film",
-        "from_panel": "retrieval",
-        "to_panel": "retrieval",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.195,
-            0.3
-          ],
-          [
-            0.235,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "film_to_german",
-        "from_panel": "retrieval",
-        "to_panel": "retrieval",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.355,
-            0.31
-          ],
-          [
-            0.37,
-            0.38
-          ]
-        ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9
       },
       {
         "id": "q_to_topic",
@@ -961,239 +3215,1037 @@
         "arrow_end": true,
         "points_norm": [
           [
-            0.625,
-            0.205
+            0.551,
+            0.151
           ],
           [
-            0.67,
-            0.205
+            0.604,
+            0.151
           ]
-        ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9,
+        "dashed": true
       },
       {
-        "id": "topic_to_relation",
-        "from_panel": "query_graph",
+        "id": "ret_to_query",
+        "from_panel": "retrieval",
         "to_panel": "query_graph",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.77,
-            0.205
+            0.463,
+            0.115
           ],
           [
-            0.82,
-            0.205
+            0.472,
+            0.115
           ]
-        ]
+        ],
+        "width": 1.2
       },
       {
-        "id": "tokens_to_lstm",
+        "id": "query_to_encoder",
+        "from_panel": "query_graph",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.72,
+            0.23
+          ],
+          [
+            0.72,
+            0.266
+          ]
+        ],
+        "width": 1.25
+      },
+      {
+        "id": "tok_to_cell0",
         "from_panel": "encoder",
         "to_panel": "encoder",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.445
+            0.5455,
+            0.428
           ],
           [
-            0.75,
-            0.47
+            0.5455,
+            0.41
           ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       },
       {
-        "id": "hop0_to_mid",
-        "from_panel": "multi_hop",
+        "id": "lstm_recurrence0",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.561,
+            0.377
+          ],
+          [
+            0.5675,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell1",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.583,
+            0.428
+          ],
+          [
+            0.583,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence1",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.5985,
+            0.377
+          ],
+          [
+            0.605,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell2",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.6205,
+            0.428
+          ],
+          [
+            0.6205,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence2",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.636,
+            0.377
+          ],
+          [
+            0.6425,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell3",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.658,
+            0.428
+          ],
+          [
+            0.658,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence3",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.6735,
+            0.377
+          ],
+          [
+            0.68,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell4",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.6955,
+            0.428
+          ],
+          [
+            0.6955,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence4",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.711,
+            0.377
+          ],
+          [
+            0.7175,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell5",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.733,
+            0.428
+          ],
+          [
+            0.733,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence5",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.7485,
+            0.377
+          ],
+          [
+            0.755,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell6",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.7705,
+            0.428
+          ],
+          [
+            0.7705,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence6",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.786,
+            0.377
+          ],
+          [
+            0.7925,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell7",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.808,
+            0.428
+          ],
+          [
+            0.808,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence7",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.8235,
+            0.377
+          ],
+          [
+            0.83,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell8",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.8455,
+            0.428
+          ],
+          [
+            0.8455,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "lstm_recurrence8",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.861,
+            0.377
+          ],
+          [
+            0.8675,
+            0.377
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.75
+      },
+      {
+        "id": "tok_to_cell9",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.883,
+            0.428
+          ],
+          [
+            0.883,
+            0.41
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge0_1",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.6015,
+            0.708
+          ],
+          [
+            0.7215,
+            0.708
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge1_2",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.7215,
+            0.708
+          ],
+          [
+            0.8415,
+            0.708
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge0_3",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.6015,
+            0.708
+          ],
+          [
+            0.7215,
+            0.628
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge3_4",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.7215,
+            0.628
+          ],
+          [
+            0.8415,
+            0.598
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge3_5",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.7215,
+            0.628
+          ],
+          [
+            0.9015,
+            0.658
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "genc_edge2_5",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.8415,
+            0.708
+          ],
+          [
+            0.9015,
+            0.658
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
+      },
+      {
+        "id": "query_to_graph",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.56,
+            0.692
+          ],
+          [
+            0.58,
+            0.708
+          ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9,
+        "dashed": true
+      },
+      {
+        "id": "lstm_to_query",
+        "from_panel": "encoder",
+        "to_panel": "encoder",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.54,
+            0.521
+          ],
+          [
+            0.54,
+            0.676
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.85,
+        "dashed": true
+      },
+      {
+        "id": "encoder_to_hops",
+        "from_panel": "encoder",
         "to_panel": "multi_hop",
         "kind": "data",
         "arrow_end": true,
+        "points_norm": [
+          [
+            0.5,
+            0.602
+          ],
+          [
+            0.465,
+            0.602
+          ]
+        ],
+        "width": 1.2
+      },
+      {
+        "id": "hop0_e01",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.121,
+            0.65045
+          ],
+          [
+            0.171,
+            0.65045
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop0_e12",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.171,
+            0.65045
+          ],
+          [
+            0.231,
+            0.65045
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop0_e03",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.121,
+            0.65045
+          ],
+          [
+            0.165,
+            0.6092
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop0_e34",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
         "points_norm": [
           [
             0.165,
-            0.72
+            0.6092
+          ],
+          [
+            0.221,
+            0.60095
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop0_e14",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.171,
+            0.65045
+          ],
+          [
+            0.221,
+            0.60095
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop0_q_link",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.097,
+            0.65045
+          ],
+          [
+            0.121,
+            0.65045
+          ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9,
+        "dashed": true
+      },
+      {
+        "id": "hop_mid_e01",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.21145,
+            0.7838
+          ],
+          [
+            0.26395,
+            0.7838
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop_mid_e12",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.26395,
+            0.7838
+          ],
+          [
+            0.32695,
+            0.7838
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop_mid_e03",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.21145,
+            0.7838
+          ],
+          [
+            0.25765,
+            0.7438
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop_mid_e34",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.25765,
+            0.7438
+          ],
+          [
+            0.31645,
+            0.7358
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop_mid_e14",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.26395,
+            0.7838
+          ],
+          [
+            0.31645,
+            0.7358
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hop_mid_q_link",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.18625,
+            0.7838
+          ],
+          [
+            0.21145,
+            0.7838
+          ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9,
+        "dashed": true
+      },
+      {
+        "id": "hopL_e01",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.2917,
+            0.9261
+          ],
+          [
+            0.34445,
+            0.9261
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hopL_e12",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.34445,
+            0.9261
+          ],
+          [
+            0.40775,
+            0.9261
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hopL_e03",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.2917,
+            0.9261
+          ],
+          [
+            0.33812,
+            0.8836
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hopL_e34",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.33812,
+            0.8836
+          ],
+          [
+            0.3972,
+            0.8751
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hopL_e14",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.34445,
+            0.9261
+          ],
+          [
+            0.3972,
+            0.8751
+          ]
+        ],
+        "color": "#777F82",
+        "width": 0.65
+      },
+      {
+        "id": "hopL_q_link",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.26637,
+            0.9261
+          ],
+          [
+            0.2917,
+            0.9261
+          ]
+        ],
+        "color": "#EC8B31",
+        "width": 0.9,
+        "dashed": true
+      },
+      {
+        "id": "time_axis",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.068,
+            0.69
           ],
           [
             0.19,
-            0.78
+            0.958
           ]
-        ]
+        ],
+        "color": "#444444",
+        "width": 1.15
       },
       {
-        "id": "mid_to_final",
+        "id": "hop_to_answer",
         "from_panel": "multi_hop",
-        "to_panel": "multi_hop",
+        "to_panel": "answer",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.32,
-            0.79
+            0.465,
+            0.883
           ],
           [
-            0.35,
-            0.84
+            0.5,
+            0.883
           ]
-        ]
+        ],
+        "width": 1.25
       },
       {
-        "id": "candidate_to_score",
+        "id": "query_to_sum",
         "from_panel": "answer",
         "to_panel": "answer",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.74,
-            0.825
+            0.593,
+            0.851
           ],
           [
-            0.765,
-            0.855
+            0.717,
+            0.851
+          ],
+          [
+            0.717,
+            0.886
           ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       },
       {
-        "id": "query_to_score",
+        "id": "candidate_to_sum",
         "from_panel": "answer",
         "to_panel": "answer",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.69,
-            0.89
+            0.634,
+            0.944
           ],
           [
-            0.74,
-            0.89
+            0.717,
+            0.944
+          ],
+          [
+            0.717,
+            0.93
           ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       },
       {
-        "id": "score_to_output",
+        "id": "sum_to_scores",
         "from_panel": "answer",
         "to_panel": "answer",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.79,
-            0.885
+            0.73,
+            0.908
           ],
           [
-            0.82,
-            0.885
+            0.779,
+            0.908
           ]
-        ]
-      },
-      {
-        "id": "hop0_internal1",
-        "from_panel": "multi_hop",
-        "to_panel": "multi_hop",
-        "kind": "data",
-        "arrow_end": false,
-        "points_norm": [
-          [
-            0.095,
-            0.715
-          ],
-          [
-            0.127,
-            0.715
-          ]
-        ]
-      },
-      {
-        "id": "hop0_internal2",
-        "from_panel": "multi_hop",
-        "to_panel": "multi_hop",
-        "kind": "data",
-        "arrow_end": false,
-        "points_norm": [
-          [
-            0.095,
-            0.715
-          ],
-          [
-            0.102,
-            0.765
-          ]
-        ]
-      },
-      {
-        "id": "hop1_internal1",
-        "from_panel": "multi_hop",
-        "to_panel": "multi_hop",
-        "kind": "data",
-        "arrow_end": false,
-        "points_norm": [
-          [
-            0.24,
-            0.785
-          ],
-          [
-            0.278,
-            0.785
-          ]
-        ]
-      },
-      {
-        "id": "hopL_internal1",
-        "from_panel": "multi_hop",
-        "to_panel": "multi_hop",
-        "kind": "data",
-        "arrow_end": false,
-        "points_norm": [
-          [
-            0.395,
-            0.845
-          ],
-          [
-            0.414,
-            0.845
-          ]
-        ]
-      },
-      {
-        "id": "hidden_to_entity_embeddings",
-        "from_panel": "encoder",
-        "to_panel": "encoder",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.64,
-            0.595
-          ],
-          [
-            0.64,
-            0.605
-          ]
-        ]
-      },
-      {
-        "id": "hidden_to_edge_embeddings",
-        "from_panel": "encoder",
-        "to_panel": "encoder",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.8,
-            0.595
-          ],
-          [
-            0.84,
-            0.605
-          ]
-        ]
+        ],
+        "color": "#777F82",
+        "width": 0.9
       }
     ]
   },
-  "composition_sha256": "b50e974ca950d9e11d81bd0d8439d1a7692868f204030982685c2f460560c949",
+  "composition_sha256": "a3d1ce9f75b5d11df7e67c5b09bb5f20da19b5185d01d450346ac8fa3ee19488",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
@@ -1204,11 +4256,12 @@
   ],
   "review": {
     "status": "draft",
-    "reviewer": "Pending user whole-figure composition review",
+    "reviewer": "Pending user review; source-geometry estimates remain unverified",
     "review_date": "2026-11-29",
     "evidence": [
       "Original PDF and source page-crop hashes frozen in B04_source_intake_receipt.json.",
-      "Original Figure 2 inspected at 2168 × 1492 px."
+      "Original Figure 2 inspected at 2168 × 1492 px.",
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
     ],
     "reasons": [
       "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."

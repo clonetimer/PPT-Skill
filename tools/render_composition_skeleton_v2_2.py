@@ -103,10 +103,14 @@ def render_custom(slide, mark, x, y, w, h, font_size, fill, stroke, dashed, sour
         buffer = BytesIO()
         crop.save(buffer, format="PNG")
         buffer.seek(0)
-        slide.shapes.add_picture(buffer, Inches(x), Inches(y), width=Inches(w), height=Inches(h))
+        # Match SVG preserveAspectRatio: never stretch an actual source asset.
+        cw, ch = crop.size
+        scale = min(w / cw, h / ch)
+        iw, ih = cw * scale, ch * scale
+        slide.shapes.add_picture(buffer, Inches(x + (w-iw)/2), Inches(y + (h-ih)/2), width=Inches(iw), height=Inches(ih))
         return
     if kind == "text":
-        add_text(slide, label, x, y, w, h, mark.get("font_size", 8), mark.get("bold", False), mark.get("align", "center"))
+        add_text(slide, label, x, y, w, h, mark.get("font_size", 8), mark.get("bold", False), mark.get("align", "center"), color=mark.get("text_color", "#26343A"))
         return
     if kind in {"rect", "round_rect", "ellipse", "diamond", "parallelogram", "trapezoid", "cube"}:
         shape_type = {
@@ -207,7 +211,7 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
             frame=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(X),Inches(Y),Inches(W),Inches(H))
             frame.fill.solid();frame.fill.fore_color.rgb=RGBColor(255,255,255)
             frame.line.color.rgb=rgb("#33474B");frame.line.width=Pt(1.05)
-        else:
+        elif panel.get("draw_side_rules", True):
             add_line(slide,X,Y,X,Y+H,"#33474B",1.05)
             add_line(slide,X+W,Y,X+W,Y+H,"#33474B",1.05)
         if panel["title_position"]=="top":
@@ -247,7 +251,7 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
         panel=panels[panel_id];x,y,w,h=panel["bbox_norm"]
         if panel["frame_style"]=="solid":
             svg.append(f'<rect x="{sx(x):.2f}" y="{sy(y):.2f}" width="{sx(w):.2f}" height="{sy(h):.2f}" fill="none" stroke="#33474B" stroke-width="1.2"/>')
-        else:
+        elif panel.get("draw_side_rules", True):
             svg.append(f'<path d="M {sx(x):.2f} {sy(y):.2f} V {sy(y+h):.2f} M {sx(x+w):.2f} {sy(y):.2f} V {sy(y+h):.2f}" fill="none" stroke="#33474B" stroke-width="1.2"/>')
         if panel["title_position"]=="top":
             svg.append(f'<text x="{sx(x+w/2):.2f}" y="{sy(y+.043):.2f}" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" font-weight="bold" fill="#26343A">{html.escape(panel["purpose"])}</text>')
@@ -300,7 +304,7 @@ def render_skeleton(plan, pptx_path: Path, svg_path: Path, review_only=False, so
             tx=X+4 if anchor=="start" else X+W/2 if anchor=="middle" else X+W-4
             lines=label.split("\n");base=Y+H/2-(len(lines)-1)*fs*.58
             tsp="".join(f'<tspan x="{tx:.2f}" dy="{0 if i==0 else fs*1.15:.2f}">{html.escape(line)}</tspan>' for i,line in enumerate(lines))
-            svg.append(f'<text x="{tx:.2f}" y="{base:.2f}" text-anchor="{anchor}" font-family="Times New Roman,serif" font-size="{fs:.2f}" font-weight="{ "bold" if mark.get("bold") else "normal" }" fill="#26343A">{tsp}</text>')
+            svg.append(f'<text x="{tx:.2f}" y="{base:.2f}" text-anchor="{anchor}" font-family="Times New Roman,serif" font-size="{fs:.2f}" font-weight="{ "bold" if mark.get("bold") else "normal" }" fill="{mark.get("text_color", "#26343A")}">{tsp}</text>')
         elif kind=="waveform":
             pts=" ".join(f"{X+W*t:.2f},{Y+H*v:.2f}" for t,v in [(0,.58),(.13,.58),(.24,.24),(.34,.84),(.45,.10),(.56,.76),(.68,.45),(.79,.58),(1,.58)])
             svg.append(f'<polyline points="{pts}" fill="none" stroke="{stroke}" stroke-width="2.0"/>')

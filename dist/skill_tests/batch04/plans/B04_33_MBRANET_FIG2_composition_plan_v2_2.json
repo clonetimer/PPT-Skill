@@ -29,70 +29,74 @@
       {
         "id": "main",
         "bbox_norm": [
-          0.01,
-          0.02,
-          0.98,
-          0.57
+          0.005,
+          0.005,
+          0.99,
+          0.64
         ],
-        "purpose": "MBRANet feature extraction, fusion and multi-branch diagnosis",
-        "primary_claim": "MBRANet feature extraction, fusion and multi-branch diagnosis",
+        "purpose": "Four-scale residual attention diagnosis",
+        "primary_claim": "Four-scale residual attention diagnosis",
         "priority": 1,
         "density_target": "high",
         "alignment_group": "main",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "conv",
         "bbox_norm": [
-          0.01,
-          0.62,
-          0.37,
-          0.36
+          0.005,
+          0.66,
+          0.375,
+          0.33
         ],
-        "purpose": "Conv Block: projection shortcut",
-        "primary_claim": "Conv Block: projection shortcut",
+        "purpose": "Conv Block",
+        "primary_claim": "Conv Block",
         "priority": 2,
         "density_target": "high",
-        "alignment_group": "details",
+        "alignment_group": "inset",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "identity",
         "bbox_norm": [
-          0.4,
-          0.62,
-          0.37,
-          0.36
+          0.39,
+          0.66,
+          0.375,
+          0.33
         ],
-        "purpose": "Identity Block: identity shortcut",
-        "primary_claim": "Identity Block: identity shortcut",
+        "purpose": "Identity Block",
+        "primary_claim": "Identity Block",
         "priority": 2,
         "density_target": "high",
-        "alignment_group": "details",
+        "alignment_group": "inset",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "legend",
         "bbox_norm": [
-          0.79,
-          0.62,
-          0.2,
-          0.36
+          0.775,
+          0.66,
+          0.22,
+          0.33
         ],
         "purpose": "Operator legend",
         "primary_claim": "Operator legend",
         "priority": 3,
-        "density_target": "low",
+        "density_target": "medium",
         "alignment_group": "legend",
         "source_bbox_status": "estimated_unverified",
-        "frame_style": "solid",
-        "title_position": "top"
+        "frame_style": "none",
+        "title_position": "none",
+        "draw_side_rules": false
       }
     ],
     "visual_hierarchy": {
@@ -109,835 +113,257 @@
     },
     "negative_space_regions": [],
     "alignment_rules": [
-      "The main band is a left-to-right four-scale pipeline: chest radiograph → feature extractor → F1–F4 → feature fusion → MFC/CSRA → weighted sigmoid output.",
-      "Preserve four distinct feature lanes, four CSRA branches, source λ values and branch outputs y1–y4 with weights w1–w4.",
-      "Feature fusion contains element-wise sums and upsampling; do not rename it as FPN or replace it with generic concatenation.",
-      "Heat map and diagnosis-results list are separate outputs.",
-      "Conv Block and Identity Block are distinct lower insets with different shortcut semantics; both contain coordinate attention and residual addition.",
-      "Both residual block insets retain the final 1×1 Conv + BN projection before residual addition; only the shortcut branch differs."
+      "Source-shaped upper four-lane architecture; no synthetic global title or generic outer grid.",
+      "Keep three distinct fused-map-to-higher-scale upsampling edges and four aligned lateral convolution paths.",
+      "Preserve the source's separate input stem, sequential stages, projection shortcut, identity shortcut, and exact example result values."
     ],
     "connector_corridors": [
-      "Radiograph enters the feature extractor; four stage outputs feed the feature-fusion stage.",
-      "Four fused feature maps feed the corresponding CSRA branches.",
-      "CSRA branch predictions are weighted and summed before sigmoid and final outputs.",
-      "Lower insets explain the projection-shortcut Conv Block and identity-shortcut Identity Block."
+      "Blue sequential and residual paths, orange lateral 1×1 convolutions, red individual top-down upsampling paths; each route has an explicit endpoint.",
+      "Four weighted branches converge at the source's circled addition and sigmoid; heatmap and diagnosis values occupy the source-style output region."
     ],
     "skeleton_marks": [
-      {
-        "id": "radiograph",
-        "panel_id": "main",
-        "kind": "source_crop",
-        "bbox_norm": [
-          0.02,
-          0.25,
-          0.07,
-          0.2
-        ],
-        "label": "Chest radiograph",
-        "semantic_role": "input_radiograph",
-        "source_bbox_px": [
-          0,
-          300,
-          150,
-          525
-        ],
-        "implementation": "source_image_crop",
-        "editability": "raster_asset",
-        "evidence_ref": "B04-33-Fig2"
-      },
       {
         "id": "extractor",
         "panel_id": "main",
         "kind": "round_rect",
         "bbox_norm": [
-          0.105,
-          0.11,
-          0.14,
-          0.4
+          0.108,
+          0.045,
+          0.15,
+          0.584
         ],
         "label": "",
-        "semantic_role": "feature_extractor",
-        "font_size": 10,
-        "bold": true,
-        "fill": "#E5EEFA"
-      },
-      {
-        "id": "stage1",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.115,
-          0.17,
-          0.12,
-          0.06
-        ],
-        "label": "2× Conv + Identity",
-        "semantic_role": "feature_stage",
-        "font_size": 8.5,
-        "fill": "#DCE8F7"
-      },
-      {
-        "id": "stage2",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.115,
-          0.25,
-          0.12,
-          0.06
-        ],
-        "label": "3× Conv + Identity",
-        "semantic_role": "feature_stage",
-        "font_size": 8.5,
-        "fill": "#DCE8F7"
-      },
-      {
-        "id": "stage3",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.115,
-          0.33,
-          0.12,
-          0.06
-        ],
-        "label": "5× Conv + Identity",
-        "semantic_role": "feature_stage",
-        "font_size": 8.5,
-        "fill": "#DCE8F7"
-      },
-      {
-        "id": "stage4",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.115,
-          0.41,
-          0.12,
-          0.06
-        ],
-        "label": "2× Conv + Identity",
-        "semantic_role": "feature_stage",
-        "font_size": 8.5,
-        "fill": "#DCE8F7"
-      },
-      {
-        "id": "f1",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.275,
-          0.14,
-          0.06,
-          0.07
-        ],
-        "label": "F1",
-        "semantic_role": "feature_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f2",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.275,
-          0.24,
-          0.06,
-          0.07
-        ],
-        "label": "F2",
-        "semantic_role": "feature_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f3",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.275,
-          0.34,
-          0.06,
-          0.07
-        ],
-        "label": "F3",
-        "semantic_role": "feature_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f4",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.275,
-          0.44,
-          0.06,
-          0.07
-        ],
-        "label": "F4",
-        "semantic_role": "feature_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
+        "semantic_role": "group_background",
+        "fill": "#E5EDF9",
+        "stroke": "#E5EDF9"
       },
       {
         "id": "fusion",
         "panel_id": "main",
         "kind": "round_rect",
         "bbox_norm": [
-          0.36,
-          0.11,
-          0.24,
-          0.4
+          0.268,
+          0.045,
+          0.278,
+          0.584
         ],
         "label": "",
-        "semantic_role": "feature_fusion",
-        "font_size": 10,
-        "bold": true,
-        "fill": "#FFF0DB"
-      },
-      {
-        "id": "sum1",
-        "panel_id": "main",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.44,
-          0.16,
-          0.035,
-          0.045
-        ],
-        "label": "+",
-        "semantic_role": "elementwise_sum",
-        "font_size": 10,
-        "bold": true
-      },
-      {
-        "id": "sum2",
-        "panel_id": "main",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.44,
-          0.26,
-          0.035,
-          0.045
-        ],
-        "label": "+",
-        "semantic_role": "elementwise_sum",
-        "font_size": 10,
-        "bold": true
-      },
-      {
-        "id": "sum3",
-        "panel_id": "main",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.44,
-          0.36,
-          0.035,
-          0.045
-        ],
-        "label": "+",
-        "semantic_role": "elementwise_sum",
-        "font_size": 10,
-        "bold": true
-      },
-      {
-        "id": "f1p",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.505,
-          0.14,
-          0.07,
-          0.07
-        ],
-        "label": "F1′",
-        "semantic_role": "fused_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f2p",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.505,
-          0.24,
-          0.07,
-          0.07
-        ],
-        "label": "F2′",
-        "semantic_role": "fused_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f3p",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.505,
-          0.34,
-          0.07,
-          0.07
-        ],
-        "label": "F3′",
-        "semantic_role": "fused_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
-      },
-      {
-        "id": "f4p",
-        "panel_id": "main",
-        "kind": "cube",
-        "bbox_norm": [
-          0.505,
-          0.44,
-          0.07,
-          0.07
-        ],
-        "label": "F4′",
-        "semantic_role": "fused_map",
-        "font_size": 9,
-        "fill": "#DCEAF8"
+        "semantic_role": "group_background",
+        "fill": "#FFF0DB",
+        "stroke": "#FFF0DB"
       },
       {
         "id": "mfc",
         "panel_id": "main",
         "kind": "round_rect",
         "bbox_norm": [
-          0.62,
-          0.11,
-          0.145,
-          0.4
+          0.556,
+          0.045,
+          0.142,
+          0.584
         ],
         "label": "",
-        "semantic_role": "multi_branch_classifier",
+        "semantic_role": "group_background",
+        "fill": "#DFE4F1",
+        "stroke": "#DFE4F1"
+      },
+      {
+        "id": "radiograph",
+        "panel_id": "main",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.007,
+          0.32,
+          0.086,
+          0.162
+        ],
+        "label": "",
+        "semantic_role": "input_radiograph",
+        "source_bbox_px": [
+          1,
+          315,
+          151,
+          467
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "frozen_source_figure"
+      },
+      {
+        "id": "input_label",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.008,
+          0.278,
+          0.084,
+          0.033
+        ],
+        "label": "Images",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "first_conv",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.125,
+          0.074,
+          0.116,
+          0.039
+        ],
+        "label": "Conv, 7×7",
+        "semantic_role": "scientific_operator",
         "font_size": 10,
-        "bold": true,
-        "fill": "#E0E6F5"
+        "fill": "#FFFFFF",
+        "bold": true
+      },
+      {
+        "id": "max_pool",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.125,
+          0.113,
+          0.116,
+          0.039
+        ],
+        "label": "Max-Pool, 3×3",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#BCD2F0",
+        "bold": true
+      },
+      {
+        "id": "conv_stage1",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.177,
+          0.112,
+          0.04
+        ],
+        "label": "Conv Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 10,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "identity_stage1",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.217,
+          0.112,
+          0.04
+        ],
+        "label": "Identity Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "stage_repeat1",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.11,
+          0.194,
+          0.018,
+          0.048
+        ],
+        "label": "2×",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "f1",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.298,
+          0.1765,
+          0.058,
+          0.083
+        ],
+        "label": "F1",
+        "semantic_role": "feature_map",
+        "font_size": 10,
+        "fill": "#BDD5EF",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "fp1",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.468,
+          0.1705,
+          0.075,
+          0.095
+        ],
+        "label": "F1′",
+        "semantic_role": "fused_feature_map",
+        "font_size": 10,
+        "fill": "#A9C6E9",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "sum1",
+        "panel_id": "main",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.407,
+          0.198,
+          0.025,
+          0.04
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 10.5,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
       },
       {
         "id": "csra1",
         "panel_id": "main",
         "kind": "round_rect",
         "bbox_norm": [
-          0.635,
-          0.15,
-          0.115,
-          0.06
+          0.57,
+          0.169,
+          0.113,
+          0.098
         ],
-        "label": "CSRA1 λ=0.5",
-        "semantic_role": "csra_branch",
-        "font_size": 8.5,
-        "fill": "#6D9FE5"
-      },
-      {
-        "id": "csra2",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.635,
-          0.24,
-          0.115,
-          0.06
-        ],
-        "label": "CSRA2 λ=0.4",
-        "semantic_role": "csra_branch",
-        "font_size": 8.5,
-        "fill": "#6D9FE5"
-      },
-      {
-        "id": "csra3",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.635,
-          0.33,
-          0.115,
-          0.06
-        ],
-        "label": "CSRA3 λ=0.3",
-        "semantic_role": "csra_branch",
-        "font_size": 8.5,
-        "fill": "#6D9FE5"
-      },
-      {
-        "id": "csra4",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.635,
-          0.42,
-          0.115,
-          0.06
-        ],
-        "label": "CSRA4 λ=0.1",
-        "semantic_role": "csra_branch",
-        "font_size": 8.5,
-        "fill": "#6D9FE5"
+        "label": "CSRA1\nλ1 = 0.5",
+        "semantic_role": "class_specific_residual_attention",
+        "font_size": 11,
+        "fill": "#70A0E2",
+        "stroke": "#3E73B0",
+        "bold": true
       },
       {
         "id": "y1",
         "panel_id": "main",
         "kind": "text",
         "bbox_norm": [
-          0.775,
-          0.16,
-          0.035,
+          0.705,
+          0.194,
+          0.036,
           0.035
         ],
         "label": "y1",
-        "semantic_role": "branch_prediction",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "y2",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.775,
-          0.25,
-          0.035,
-          0.035
-        ],
-        "label": "y2",
-        "semantic_role": "branch_prediction",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "y3",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.775,
-          0.34,
-          0.035,
-          0.035
-        ],
-        "label": "y3",
-        "semantic_role": "branch_prediction",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "y4",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.775,
-          0.43,
-          0.035,
-          0.035
-        ],
-        "label": "y4",
-        "semantic_role": "branch_prediction",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "sum",
-        "panel_id": "main",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.875,
-          0.27,
-          0.04,
-          0.06
-        ],
-        "label": "+",
-        "semantic_role": "weighted_sum",
+        "semantic_role": "annotation",
         "font_size": 11,
-        "bold": true
-      },
-      {
-        "id": "sigmoid",
-        "panel_id": "main",
-        "kind": "diamond",
-        "bbox_norm": [
-          0.91,
-          0.27,
-          0.045,
-          0.06
-        ],
-        "label": "σ",
-        "semantic_role": "sigmoid",
-        "font_size": 10,
-        "bold": true
-      },
-      {
-        "id": "heatmap",
-        "panel_id": "main",
-        "kind": "source_crop",
-        "bbox_norm": [
-          0.9,
-          0.11,
-          0.08,
-          0.13
-        ],
-        "label": "Heat map",
-        "semantic_role": "heatmap_output",
-        "source_bbox_px": [
-          1510,
-          90,
-          1660,
-          350
-        ],
-        "implementation": "source_image_crop",
-        "editability": "raster_asset",
-        "evidence_ref": "B04-33-Fig2"
-      },
-      {
-        "id": "diagnosis",
-        "panel_id": "main",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.895,
-          0.39,
-          0.09,
-          0.12
-        ],
-        "label": "Diagnosis results\nAtelectasis\nEffusion\nMass\nNodule\nInfiltration",
-        "semantic_role": "diagnosis_results",
-        "font_size": 8.5,
-        "fill": "#F8F8F8"
-      },
-      {
-        "id": "conv_main",
-        "panel_id": "conv",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.05,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "1×1 Conv\nBN · ReLU",
-        "semantic_role": "main_path",
-        "font_size": 8.5
-      },
-      {
-        "id": "conv3",
-        "panel_id": "conv",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.14,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "3×3 Conv\nBN · ReLU",
-        "semantic_role": "main_path",
-        "font_size": 8.5
-      },
-      {
-        "id": "conv_ca",
-        "panel_id": "conv",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.23,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "Coord.\nAttention",
-        "semantic_role": "coordinate_attention",
-        "font_size": 8.5,
-        "fill": "#F7D99F"
-      },
-      {
-        "id": "conv_proj",
-        "panel_id": "conv",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.05,
-          0.87,
-          0.07,
-          0.06
-        ],
-        "label": "1×1 Conv\nBN",
-        "semantic_role": "projection_shortcut",
-        "font_size": 8.5
-      },
-      {
-        "id": "conv_sum",
-        "panel_id": "conv",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.31,
-          0.87,
-          0.035,
-          0.06
-        ],
-        "label": "+",
-        "semantic_role": "residual_add",
-        "font_size": 10
-      },
-      {
-        "id": "conv_out",
-        "panel_id": "conv",
-        "kind": "text",
-        "bbox_norm": [
-          0.345,
-          0.88,
-          0.03,
-          0.04
-        ],
-        "label": "ReLU",
-        "semantic_role": "block_output",
-        "font_size": 8.5,
-        "bold": true
-      },
-      {
-        "id": "id_main1",
-        "panel_id": "identity",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.43,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "1×1 Conv\nBN · ReLU",
-        "semantic_role": "main_path",
-        "font_size": 8.5
-      },
-      {
-        "id": "id_main2",
-        "panel_id": "identity",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.52,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "3×3 Conv\nBN · ReLU",
-        "semantic_role": "main_path",
-        "font_size": 8.5
-      },
-      {
-        "id": "id_ca",
-        "panel_id": "identity",
-        "kind": "round_rect",
-        "bbox_norm": [
-          0.61,
-          0.77,
-          0.07,
-          0.07
-        ],
-        "label": "Coord.\nAttention",
-        "semantic_role": "coordinate_attention",
-        "font_size": 8.5,
-        "fill": "#F7D99F"
-      },
-      {
-        "id": "id_sum",
-        "panel_id": "identity",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.7,
-          0.87,
-          0.035,
-          0.06
-        ],
-        "label": "+",
-        "semantic_role": "residual_add",
-        "font_size": 10
-      },
-      {
-        "id": "id_out",
-        "panel_id": "identity",
-        "kind": "text",
-        "bbox_norm": [
-          0.735,
-          0.88,
-          0.035,
-          0.04
-        ],
-        "label": "ReLU",
-        "semantic_role": "block_output",
-        "font_size": 8.5,
-        "bold": true
-      },
-      {
-        "id": "legend_sum",
-        "panel_id": "legend",
-        "kind": "ellipse",
-        "bbox_norm": [
-          0.81,
-          0.76,
-          0.035,
-          0.05
-        ],
-        "label": "+",
-        "semantic_role": "legend_operator",
-        "font_size": 9
-      },
-      {
-        "id": "legend_sum_text",
-        "panel_id": "legend",
-        "kind": "text",
-        "bbox_norm": [
-          0.85,
-          0.76,
-          0.12,
-          0.05
-        ],
-        "label": "Element-wise sum",
-        "semantic_role": "legend_text",
-        "font_size": 8.5,
-        "align": "left"
-      },
-      {
-        "id": "legend_conv",
-        "panel_id": "legend",
-        "kind": "text",
-        "bbox_norm": [
-          0.81,
-          0.84,
-          0.035,
-          0.05
-        ],
-        "label": "→",
-        "semantic_role": "legend_operator",
-        "font_size": 12
-      },
-      {
-        "id": "legend_conv_text",
-        "panel_id": "legend",
-        "kind": "text",
-        "bbox_norm": [
-          0.85,
-          0.84,
-          0.12,
-          0.05
-        ],
-        "label": "1×1 convolution",
-        "semantic_role": "legend_text",
-        "font_size": 8.5,
-        "align": "left"
-      },
-      {
-        "id": "legend_up",
-        "panel_id": "legend",
-        "kind": "text",
-        "bbox_norm": [
-          0.81,
-          0.91,
-          0.035,
-          0.05
-        ],
-        "label": "↑",
-        "semantic_role": "legend_operator",
-        "font_size": 12
-      },
-      {
-        "id": "legend_up_text",
-        "panel_id": "legend",
-        "kind": "text",
-        "bbox_norm": [
-          0.85,
-          0.91,
-          0.12,
-          0.05
-        ],
-        "label": "Up sampling",
-        "semantic_role": "legend_text",
-        "font_size": 8.5,
-        "align": "left"
-      },
-      {
-        "id": "extractor_heading",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.11,
-          0.12,
-          0.13,
-          0.035
-        ],
-        "label": "Feature Extractor",
-        "semantic_role": "stage_heading",
-        "font_size": 9.5,
-        "bold": true
-      },
-      {
-        "id": "fusion_heading",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.38,
-          0.12,
-          0.2,
-          0.035
-        ],
-        "label": "Feature Fusion",
-        "semantic_role": "stage_heading",
-        "font_size": 9.5,
-        "bold": true
-      },
-      {
-        "id": "mfc_heading",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.64,
-          0.12,
-          0.1,
-          0.035
-        ],
-        "label": "MFC",
-        "semantic_role": "stage_heading",
-        "font_size": 9.5,
-        "bold": true
-      },
-      {
-        "id": "upsample_label",
-        "panel_id": "main",
-        "kind": "text",
-        "bbox_norm": [
-          0.38,
-          0.49,
-          0.12,
-          0.025
-        ],
-        "label": "↑ upsampling",
-        "semantic_role": "upsampling",
-        "font_size": 8.5,
-        "bold": true
-      },
-      {
-        "id": "conv_input",
-        "panel_id": "conv",
-        "kind": "text",
-        "bbox_norm": [
-          0.02,
-          0.79,
-          0.025,
-          0.045
-        ],
-        "label": "X",
-        "semantic_role": "block_input",
-        "font_size": 9,
-        "bold": true
-      },
-      {
-        "id": "id_input",
-        "panel_id": "identity",
-        "kind": "text",
-        "bbox_norm": [
-          0.405,
-          0.79,
-          0.025,
-          0.045
-        ],
-        "label": "X",
-        "semantic_role": "block_input",
-        "font_size": 9,
         "bold": true
       },
       {
@@ -945,14 +371,144 @@
         "panel_id": "main",
         "kind": "text",
         "bbox_norm": [
-          0.83,
-          0.135,
-          0.035,
-          0.025
+          0.746,
+          0.187,
+          0.036,
+          0.026
         ],
         "label": "w1",
-        "semantic_role": "branch_weight",
-        "font_size": 8.5,
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
+      },
+      {
+        "id": "conv_stage2",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.297,
+          0.112,
+          0.04
+        ],
+        "label": "Conv Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 10,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "identity_stage2",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.337,
+          0.112,
+          0.04
+        ],
+        "label": "Identity Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "stage_repeat2",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.11,
+          0.314,
+          0.018,
+          0.048
+        ],
+        "label": "3×",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "f2",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.298,
+          0.2995,
+          0.052,
+          0.077
+        ],
+        "label": "F2",
+        "semantic_role": "feature_map",
+        "font_size": 10,
+        "fill": "#BDD5EF",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "fp2",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.468,
+          0.2935,
+          0.069,
+          0.089
+        ],
+        "label": "F2′",
+        "semantic_role": "fused_feature_map",
+        "font_size": 10,
+        "fill": "#A9C6E9",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "sum2",
+        "panel_id": "main",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.407,
+          0.318,
+          0.025,
+          0.04
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 10.5,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "csra2",
+        "panel_id": "main",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.57,
+          0.289,
+          0.113,
+          0.098
+        ],
+        "label": "CSRA2\nλ2 = 0.4",
+        "semantic_role": "class_specific_residual_attention",
+        "font_size": 11,
+        "fill": "#70A0E2",
+        "stroke": "#3E73B0",
+        "bold": true
+      },
+      {
+        "id": "y2",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.705,
+          0.314,
+          0.036,
+          0.035
+        ],
+        "label": "y2",
+        "semantic_role": "annotation",
+        "font_size": 11,
         "bold": true
       },
       {
@@ -960,14 +516,144 @@
         "panel_id": "main",
         "kind": "text",
         "bbox_norm": [
-          0.83,
-          0.225,
-          0.035,
-          0.025
+          0.746,
+          0.307,
+          0.036,
+          0.026
         ],
         "label": "w2",
-        "semantic_role": "branch_weight",
-        "font_size": 8.5,
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
+      },
+      {
+        "id": "conv_stage3",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.417,
+          0.112,
+          0.04
+        ],
+        "label": "Conv Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 10,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "identity_stage3",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.457,
+          0.112,
+          0.04
+        ],
+        "label": "Identity Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "stage_repeat3",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.11,
+          0.434,
+          0.018,
+          0.048
+        ],
+        "label": "5×",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "f3",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.298,
+          0.4225,
+          0.046,
+          0.071
+        ],
+        "label": "F3",
+        "semantic_role": "feature_map",
+        "font_size": 10,
+        "fill": "#BDD5EF",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "fp3",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.468,
+          0.4165,
+          0.063,
+          0.083
+        ],
+        "label": "F3′",
+        "semantic_role": "fused_feature_map",
+        "font_size": 10,
+        "fill": "#A9C6E9",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "sum3",
+        "panel_id": "main",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.407,
+          0.438,
+          0.025,
+          0.04
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 10.5,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "csra3",
+        "panel_id": "main",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.57,
+          0.409,
+          0.113,
+          0.098
+        ],
+        "label": "CSRA3\nλ3 = 0.3",
+        "semantic_role": "class_specific_residual_attention",
+        "font_size": 11,
+        "fill": "#70A0E2",
+        "stroke": "#3E73B0",
+        "bold": true
+      },
+      {
+        "id": "y3",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.705,
+          0.434,
+          0.036,
+          0.035
+        ],
+        "label": "y3",
+        "semantic_role": "annotation",
+        "font_size": 11,
         "bold": true
       },
       {
@@ -975,14 +661,127 @@
         "panel_id": "main",
         "kind": "text",
         "bbox_norm": [
-          0.83,
-          0.315,
-          0.035,
-          0.025
+          0.746,
+          0.427,
+          0.036,
+          0.026
         ],
         "label": "w3",
-        "semantic_role": "branch_weight",
-        "font_size": 8.5,
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
+      },
+      {
+        "id": "conv_stage4",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.537,
+          0.112,
+          0.04
+        ],
+        "label": "Conv Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 10,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "identity_stage4",
+        "panel_id": "main",
+        "kind": "rect",
+        "bbox_norm": [
+          0.128,
+          0.577,
+          0.112,
+          0.04
+        ],
+        "label": "Identity Block",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.5,
+        "fill": "#C4DFB6",
+        "bold": true
+      },
+      {
+        "id": "stage_repeat4",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.11,
+          0.554,
+          0.018,
+          0.048
+        ],
+        "label": "2×",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "f4",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.298,
+          0.5455,
+          0.04,
+          0.065
+        ],
+        "label": "F4",
+        "semantic_role": "feature_map",
+        "font_size": 10,
+        "fill": "#BDD5EF",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "fp4",
+        "panel_id": "main",
+        "kind": "cube",
+        "bbox_norm": [
+          0.468,
+          0.5395,
+          0.057,
+          0.077
+        ],
+        "label": "F4′",
+        "semantic_role": "fused_feature_map",
+        "font_size": 10,
+        "fill": "#A9C6E9",
+        "stroke": "#487EBA",
+        "bold": true
+      },
+      {
+        "id": "csra4",
+        "panel_id": "main",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.57,
+          0.529,
+          0.113,
+          0.098
+        ],
+        "label": "CSRA4\nλ4 = 0.1",
+        "semantic_role": "class_specific_residual_attention",
+        "font_size": 11,
+        "fill": "#70A0E2",
+        "stroke": "#3E73B0",
+        "bold": true
+      },
+      {
+        "id": "y4",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.705,
+          0.554,
+          0.036,
+          0.035
+        ],
+        "label": "y4",
+        "semantic_role": "annotation",
+        "font_size": 11,
         "bold": true
       },
       {
@@ -990,745 +789,1278 @@
         "panel_id": "main",
         "kind": "text",
         "bbox_norm": [
-          0.83,
-          0.405,
-          0.035,
-          0.025
+          0.746,
+          0.547,
+          0.036,
+          0.026
         ],
         "label": "w4",
-        "semantic_role": "branch_weight",
-        "font_size": 8.5,
+        "semantic_role": "annotation",
+        "font_size": 10.5,
         "bold": true
       },
       {
-        "id": "conv_final_1x1",
+        "id": "extractor_title",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.12,
+          0.598,
+          0.13,
+          0.027
+        ],
+        "label": "Feature Extractor",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "fusion_title",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.281,
+          0.598,
+          0.25,
+          0.027
+        ],
+        "label": "Feature Fusion",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "mfc_title",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.57,
+          0.598,
+          0.11,
+          0.027
+        ],
+        "label": "MFC",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "weighted_sum",
+        "panel_id": "main",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.796,
+          0.374,
+          0.025,
+          0.048
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 12,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "sigmoid",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.824,
+          0.356,
+          0.057,
+          0.035
+        ],
+        "label": "Sigmoid",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "bold": true
+      },
+      {
+        "id": "out_frame",
+        "panel_id": "main",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.879,
+          0.075,
+          0.113,
+          0.53
+        ],
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#3F6FB4",
+        "dashed": true,
+        "stroke_width": 1.5
+      },
+      {
+        "id": "heatmap_label",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.882,
+          0.08,
+          0.106,
+          0.037
+        ],
+        "label": "Heat map",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "heatmap",
+        "panel_id": "main",
+        "kind": "source_crop",
+        "bbox_norm": [
+          0.888,
+          0.122,
+          0.095,
+          0.237
+        ],
+        "label": "",
+        "semantic_role": "source_heatmap",
+        "source_bbox_px": [
+          1557,
+          163,
+          1753,
+          359
+        ],
+        "implementation": "source_image_crop",
+        "editability": "raster_asset",
+        "evidence_ref": "frozen_source_figure"
+      },
+      {
+        "id": "final_y",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.881,
+          0.373,
+          0.106,
+          0.038
+        ],
+        "label": "yfinal",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true
+      },
+      {
+        "id": "diagnosis_values",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.882,
+          0.423,
+          0.108,
+          0.139
+        ],
+        "label": "Atelectasis: 0.852\nEffusion: 0.808\nMass: 0.771\nNodule: 0.425\nInfiltration: 0.402",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "bold": true,
+        "align": "right"
+      },
+      {
+        "id": "diag_heading",
+        "panel_id": "main",
+        "kind": "text",
+        "bbox_norm": [
+          0.879,
+          0.57,
+          0.113,
+          0.031
+        ],
+        "label": "Diagnosis Results",
+        "semantic_role": "annotation",
+        "font_size": 10,
+        "bold": true
+      },
+      {
+        "id": "conv_frame",
         "panel_id": "conv",
         "kind": "round_rect",
         "bbox_norm": [
-          0.23,
-          0.87,
-          0.06,
-          0.06
+          0.007,
+          0.664,
+          0.371,
+          0.323
         ],
-        "label": "1×1 Conv\nBN",
-        "semantic_role": "main_path_projection",
-        "font_size": 8.5
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#42B784",
+        "dashed": true,
+        "stroke_width": 1.3
       },
       {
-        "id": "id_final_1x1",
+        "id": "conv_title",
+        "panel_id": "conv",
+        "kind": "text",
+        "bbox_norm": [
+          0.019,
+          0.675,
+          0.105,
+          0.034
+        ],
+        "label": "Conv Block",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
+      },
+      {
+        "id": "conv_op0",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.036,
+          0.839,
+          0.058,
+          0.107
+        ],
+        "label": "1×1 Conv\nBN · ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "conv_op1",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.108,
+          0.839,
+          0.058,
+          0.107
+        ],
+        "label": "3×3 Conv\nBN · ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "conv_op2",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.18,
+          0.839,
+          0.044,
+          0.107
+        ],
+        "label": "CA",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#F4D392"
+      },
+      {
+        "id": "conv_op3",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.24,
+          0.839,
+          0.056,
+          0.107
+        ],
+        "label": "1×1 Conv\nBN",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "conv_sum",
+        "panel_id": "conv",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.309,
+          0.87,
+          0.022,
+          0.047
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 10,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "conv_relu",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.342,
+          0.847,
+          0.03,
+          0.09
+        ],
+        "label": "ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 8.5,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "proj_conv",
+        "panel_id": "conv",
+        "kind": "rect",
+        "bbox_norm": [
+          0.155,
+          0.723,
+          0.095,
+          0.077
+        ],
+        "label": "1×1 Conv · BN",
+        "semantic_role": "scientific_operator",
+        "font_size": 9,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "identity_frame",
         "panel_id": "identity",
         "kind": "round_rect",
         "bbox_norm": [
-          0.61,
-          0.87,
-          0.07,
-          0.06
+          0.392,
+          0.664,
+          0.371,
+          0.323
+        ],
+        "label": "",
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#42B784",
+        "dashed": true,
+        "stroke_width": 1.3
+      },
+      {
+        "id": "identity_title",
+        "panel_id": "identity",
+        "kind": "text",
+        "bbox_norm": [
+          0.404,
+          0.675,
+          0.105,
+          0.034
+        ],
+        "label": "Identity Block",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
+      },
+      {
+        "id": "identity_op0",
+        "panel_id": "identity",
+        "kind": "rect",
+        "bbox_norm": [
+          0.421,
+          0.839,
+          0.058,
+          0.107
+        ],
+        "label": "1×1 Conv\nBN · ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "identity_op1",
+        "panel_id": "identity",
+        "kind": "rect",
+        "bbox_norm": [
+          0.493,
+          0.839,
+          0.058,
+          0.107
+        ],
+        "label": "3×3 Conv\nBN · ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "identity_op2",
+        "panel_id": "identity",
+        "kind": "rect",
+        "bbox_norm": [
+          0.565,
+          0.839,
+          0.044,
+          0.107
+        ],
+        "label": "CA",
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#F4D392"
+      },
+      {
+        "id": "identity_op3",
+        "panel_id": "identity",
+        "kind": "rect",
+        "bbox_norm": [
+          0.625,
+          0.839,
+          0.056,
+          0.107
         ],
         "label": "1×1 Conv\nBN",
-        "semantic_role": "main_path_projection",
-        "font_size": 8.5
+        "semantic_role": "scientific_operator",
+        "font_size": 9.2,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "identity_sum",
+        "panel_id": "identity",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.694,
+          0.87,
+          0.022,
+          0.047
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 10,
+        "fill": "#FFFFFF",
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "identity_relu",
+        "panel_id": "identity",
+        "kind": "rect",
+        "bbox_norm": [
+          0.727,
+          0.847,
+          0.03,
+          0.09
+        ],
+        "label": "ReLU",
+        "semantic_role": "scientific_operator",
+        "font_size": 8.5,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "legend_sum",
+        "panel_id": "legend",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.788,
+          0.728,
+          0.025,
+          0.04
+        ],
+        "label": "+",
+        "semantic_role": "graph_node",
+        "font_size": 11,
+        "stroke": "#4383D6",
+        "bold": true
+      },
+      {
+        "id": "legend_label0",
+        "panel_id": "legend",
+        "kind": "text",
+        "bbox_norm": [
+          0.826,
+          0.718,
+          0.163,
+          0.056
+        ],
+        "label": "Element-wise sum",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
+      },
+      {
+        "id": "legend_label1",
+        "panel_id": "legend",
+        "kind": "text",
+        "bbox_norm": [
+          0.826,
+          0.795,
+          0.163,
+          0.056
+        ],
+        "label": "Convolution 1×1",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
+      },
+      {
+        "id": "legend_label2",
+        "panel_id": "legend",
+        "kind": "text",
+        "bbox_norm": [
+          0.826,
+          0.872,
+          0.163,
+          0.056
+        ],
+        "label": "Up sampling",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
       }
     ],
     "connectors": [
       {
-        "id": "input_to_extractor",
+        "id": "image_to_stem",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.09,
-            0.35
+            0.093,
+            0.4
           ],
           [
-            0.105,
-            0.35
+            0.1,
+            0.4
+          ],
+          [
+            0.1,
+            0.025
+          ],
+          [
+            0.183,
+            0.025
+          ],
+          [
+            0.183,
+            0.074
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.4
       },
       {
-        "id": "extractor_f1",
+        "id": "stage_sequence_1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.245,
-            0.18
+            0.184,
+            0.152
           ],
           [
-            0.275,
-            0.18
+            0.184,
+            0.177
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "extractor_f2",
+        "id": "stage_to_f1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.245,
-            0.27
+            0.24,
+            0.218
           ],
           [
-            0.275,
-            0.27
+            0.298,
+            0.218
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.3
       },
       {
-        "id": "extractor_f3",
+        "id": "lateral_conv1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.245,
-            0.37
+            0.356,
+            0.218
           ],
           [
-            0.275,
-            0.37
+            0.407,
+            0.218
           ]
-        ]
+        ],
+        "color": "#ECA849",
+        "width": 1.3
       },
       {
-        "id": "extractor_f4",
+        "id": "sum_to_fused1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.245,
-            0.46
+            0.432,
+            0.218
           ],
           [
-            0.275,
-            0.46
+            0.468,
+            0.218
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "f1_fusion",
+        "id": "fused_to_csra1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.335,
-            0.18
+            0.543,
+            0.218
           ],
           [
-            0.44,
-            0.18
+            0.57,
+            0.218
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.25
       },
       {
-        "id": "f2_fusion",
+        "id": "csra_to_output1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.335,
-            0.27
+            0.683,
+            0.218
           ],
           [
-            0.44,
-            0.27
+            0.705,
+            0.218
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.15
       },
       {
-        "id": "f3_fusion",
+        "id": "weighted_lane1",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.741,
+            0.218
+          ],
+          [
+            0.807,
+            0.218
+          ],
+          [
+            0.807,
+            0.398
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.1
+      },
+      {
+        "id": "stage_sequence_2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.335,
-            0.37
+            0.184,
+            0.257
           ],
           [
-            0.44,
-            0.37
+            0.184,
+            0.297
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "f4_fusion",
+        "id": "stage_to_f2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.335,
-            0.46
+            0.24,
+            0.338
           ],
           [
-            0.505,
-            0.46
+            0.298,
+            0.338
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.3
       },
       {
-        "id": "sum1_f1p",
+        "id": "lateral_conv2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.475,
-            0.18
+            0.35,
+            0.338
           ],
           [
-            0.505,
-            0.18
+            0.407,
+            0.338
           ]
-        ]
+        ],
+        "color": "#ECA849",
+        "width": 1.3
       },
       {
-        "id": "sum2_f2p",
+        "id": "sum_to_fused2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.475,
-            0.27
+            0.432,
+            0.338
           ],
           [
-            0.505,
-            0.27
+            0.468,
+            0.338
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "sum3_f3p",
+        "id": "fused_to_csra2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.475,
-            0.37
+            0.537,
+            0.338
           ],
           [
-            0.505,
-            0.37
+            0.57,
+            0.338
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.25
       },
       {
-        "id": "f1p_csra1",
+        "id": "csra_to_output2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.575,
-            0.18
+            0.683,
+            0.338
           ],
           [
-            0.635,
-            0.18
+            0.705,
+            0.338
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.15
       },
       {
-        "id": "f2p_csra2",
+        "id": "weighted_lane2",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.741,
+            0.338
+          ],
+          [
+            0.807,
+            0.338
+          ],
+          [
+            0.807,
+            0.398
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.1
+      },
+      {
+        "id": "upsample_2_to_1",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.575,
-            0.27
+            0.468,
+            0.338
           ],
           [
-            0.635,
-            0.27
+            0.451,
+            0.338
+          ],
+          [
+            0.451,
+            0.253
+          ],
+          [
+            0.421,
+            0.238
           ]
-        ]
+        ],
+        "color": "#D85D70",
+        "width": 1.7
       },
       {
-        "id": "f3p_csra3",
+        "id": "stage_sequence_3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.575,
-            0.37
+            0.184,
+            0.377
           ],
           [
-            0.635,
-            0.37
+            0.184,
+            0.417
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "f4p_csra4",
+        "id": "stage_to_f3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.575,
-            0.46
+            0.24,
+            0.458
           ],
           [
-            0.635,
-            0.46
+            0.298,
+            0.458
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.3
       },
       {
-        "id": "csra1_y1",
+        "id": "lateral_conv3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.18
+            0.344,
+            0.458
           ],
           [
-            0.775,
-            0.18
+            0.407,
+            0.458
           ]
-        ]
+        ],
+        "color": "#ECA849",
+        "width": 1.3
       },
       {
-        "id": "csra2_y2",
+        "id": "sum_to_fused3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.27
+            0.432,
+            0.458
           ],
           [
-            0.775,
-            0.27
+            0.468,
+            0.458
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "csra3_y3",
+        "id": "fused_to_csra3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.36
+            0.531,
+            0.458
           ],
           [
-            0.775,
-            0.36
+            0.57,
+            0.458
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.25
       },
       {
-        "id": "csra4_y4",
+        "id": "csra_to_output3",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.75,
-            0.45
+            0.683,
+            0.458
           ],
           [
-            0.775,
-            0.45
+            0.705,
+            0.458
           ]
-        ]
+        ],
+        "color": "#344B60",
+        "width": 1.15
       },
       {
-        "id": "weighted_sigmoid",
+        "id": "weighted_lane3",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.741,
+            0.458
+          ],
+          [
+            0.807,
+            0.458
+          ],
+          [
+            0.807,
+            0.398
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.1
+      },
+      {
+        "id": "upsample_3_to_2",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.915,
-            0.3
+            0.468,
+            0.458
           ],
           [
-            0.91,
-            0.3
+            0.451,
+            0.458
+          ],
+          [
+            0.451,
+            0.373
+          ],
+          [
+            0.421,
+            0.358
           ]
-        ]
+        ],
+        "color": "#D85D70",
+        "width": 1.7
       },
       {
-        "id": "sigmoid_heatmap",
+        "id": "stage_sequence_4",
         "from_panel": "main",
         "to_panel": "main",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.932,
-            0.27
+            0.184,
+            0.497
           ],
           [
-            0.94,
-            0.24
+            0.184,
+            0.537
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.25
       },
       {
-        "id": "conv_path1",
+        "id": "stage_to_f4",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.24,
+            0.578
+          ],
+          [
+            0.298,
+            0.578
+          ]
+        ],
+        "color": "#344B60",
+        "width": 1.3
+      },
+      {
+        "id": "lateral_conv4",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.338,
+            0.578
+          ],
+          [
+            0.468,
+            0.578
+          ]
+        ],
+        "color": "#ECA849",
+        "width": 1.3
+      },
+      {
+        "id": "fused_to_csra4",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.525,
+            0.578
+          ],
+          [
+            0.57,
+            0.578
+          ]
+        ],
+        "color": "#344B60",
+        "width": 1.25
+      },
+      {
+        "id": "csra_to_output4",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.683,
+            0.578
+          ],
+          [
+            0.705,
+            0.578
+          ]
+        ],
+        "color": "#344B60",
+        "width": 1.15
+      },
+      {
+        "id": "weighted_lane4",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.741,
+            0.578
+          ],
+          [
+            0.807,
+            0.578
+          ],
+          [
+            0.807,
+            0.398
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.1
+      },
+      {
+        "id": "upsample_4_to_3",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.468,
+            0.578
+          ],
+          [
+            0.451,
+            0.578
+          ],
+          [
+            0.451,
+            0.493
+          ],
+          [
+            0.421,
+            0.478
+          ]
+        ],
+        "color": "#D85D70",
+        "width": 1.7
+      },
+      {
+        "id": "weighted_to_output",
+        "from_panel": "main",
+        "to_panel": "main",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.821,
+            0.398
+          ],
+          [
+            0.878,
+            0.398
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.5
+      },
+      {
+        "id": "conv_input",
         "from_panel": "conv",
         "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.12,
-            0.805
+            0.017,
+            0.895
           ],
           [
-            0.14,
-            0.805
+            0.036,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "conv_path2",
+        "id": "conv_seq0",
         "from_panel": "conv",
         "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.21,
-            0.805
+            0.094,
+            0.895
           ],
           [
-            0.23,
-            0.805
+            0.108,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "id_path1",
-        "from_panel": "identity",
-        "to_panel": "identity",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.5,
-            0.805
-          ],
-          [
-            0.52,
-            0.805
-          ]
-        ]
-      },
-      {
-        "id": "id_path2",
-        "from_panel": "identity",
-        "to_panel": "identity",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.59,
-            0.805
-          ],
-          [
-            0.61,
-            0.805
-          ]
-        ]
-      },
-      {
-        "id": "y1_to_weighted_sum",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.81,
-            0.18
-          ],
-          [
-            0.85,
-            0.18
-          ],
-          [
-            0.85,
-            0.3
-          ],
-          [
-            0.875,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "y2_to_weighted_sum",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.81,
-            0.27
-          ],
-          [
-            0.85,
-            0.27
-          ],
-          [
-            0.875,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "y3_to_weighted_sum",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.81,
-            0.36
-          ],
-          [
-            0.85,
-            0.36
-          ],
-          [
-            0.85,
-            0.3
-          ],
-          [
-            0.875,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "y4_to_weighted_sum",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.81,
-            0.45
-          ],
-          [
-            0.85,
-            0.45
-          ],
-          [
-            0.85,
-            0.3
-          ],
-          [
-            0.875,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "weighted_to_sigmoid",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.915,
-            0.3
-          ],
-          [
-            0.91,
-            0.3
-          ]
-        ]
-      },
-      {
-        "id": "conv_x_to_main",
+        "id": "conv_seq1",
         "from_panel": "conv",
         "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.045,
-            0.81
+            0.166,
+            0.895
           ],
           [
-            0.05,
-            0.805
+            0.18,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "conv_x_to_projection",
-        "from_panel": "conv",
-        "to_panel": "conv",
-        "kind": "context",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.045,
-            0.81
-          ],
-          [
-            0.045,
-            0.9
-          ],
-          [
-            0.05,
-            0.9
-          ]
-        ]
-      },
-      {
-        "id": "id_x_to_main",
-        "from_panel": "identity",
-        "to_panel": "identity",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.43,
-            0.81
-          ],
-          [
-            0.43,
-            0.805
-          ]
-        ]
-      },
-      {
-        "id": "id_x_skip",
-        "from_panel": "identity",
-        "to_panel": "identity",
-        "kind": "context",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.43,
-            0.81
-          ],
-          [
-            0.43,
-            0.91
-          ],
-          [
-            0.7,
-            0.91
-          ]
-        ]
-      },
-      {
-        "id": "upsampling_vertical",
-        "from_panel": "main",
-        "to_panel": "main",
-        "kind": "data",
-        "arrow_end": true,
-        "color": "#E86C75",
-        "points_norm": [
-          [
-            0.39,
-            0.46
-          ],
-          [
-            0.39,
-            0.16
-          ]
-        ]
-      },
-      {
-        "id": "conv_ca_to_final_1x1",
+        "id": "conv_seq2",
         "from_panel": "conv",
         "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.305,
-            0.805
+            0.224,
+            0.895
           ],
           [
-            0.26,
-            0.87
+            0.24,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "conv_final_to_sum",
+        "id": "conv_last_to_sum",
         "from_panel": "conv",
         "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.29,
-            0.9
+            0.296,
+            0.895
           ],
           [
-            0.31,
-            0.9
+            0.309,
+            0.895
           ]
-        ]
-      },
-      {
-        "id": "conv_projection_to_sum",
-        "from_panel": "conv",
-        "to_panel": "conv",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.12,
-            0.9
-          ],
-          [
-            0.31,
-            0.9
-          ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
         "id": "conv_sum_to_relu",
@@ -1738,69 +2070,245 @@
         "arrow_end": true,
         "points_norm": [
           [
-            0.345,
-            0.9
+            0.331,
+            0.895
           ],
           [
-            0.35,
-            0.9
+            0.342,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "id_ca_to_final_1x1",
-        "from_panel": "identity",
-        "to_panel": "identity",
+        "id": "conv_projection_in",
+        "from_panel": "conv",
+        "to_panel": "conv",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.685,
-            0.805
+            0.017,
+            0.895
           ],
           [
-            0.645,
+            0.017,
+            0.741
+          ],
+          [
+            0.155,
+            0.741
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "conv_projection_out",
+        "from_panel": "conv",
+        "to_panel": "conv",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.25,
+            0.741
+          ],
+          [
+            0.32,
+            0.741
+          ],
+          [
+            0.32,
             0.87
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "id_final_to_sum",
+        "id": "identity_input",
         "from_panel": "identity",
         "to_panel": "identity",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.68,
-            0.9
+            0.402,
+            0.895
           ],
           [
-            0.7,
-            0.9
+            0.421,
+            0.895
           ]
-        ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
       },
       {
-        "id": "id_sum_to_relu",
+        "id": "identity_seq0",
         "from_panel": "identity",
         "to_panel": "identity",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.735,
+            0.479,
+            0.895
+          ],
+          [
+            0.493,
+            0.895
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "identity_seq1",
+        "from_panel": "identity",
+        "to_panel": "identity",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.551,
+            0.895
+          ],
+          [
+            0.565,
+            0.895
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "identity_seq2",
+        "from_panel": "identity",
+        "to_panel": "identity",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.609,
+            0.895
+          ],
+          [
+            0.625,
+            0.895
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "identity_last_to_sum",
+        "from_panel": "identity",
+        "to_panel": "identity",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.681,
+            0.895
+          ],
+          [
+            0.694,
+            0.895
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "identity_sum_to_relu",
+        "from_panel": "identity",
+        "to_panel": "identity",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.716,
+            0.895
+          ],
+          [
+            0.727,
+            0.895
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "identity_identity_shortcut",
+        "from_panel": "identity",
+        "to_panel": "identity",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.402,
+            0.895
+          ],
+          [
+            0.402,
+            0.741
+          ],
+          [
+            0.705,
+            0.741
+          ],
+          [
+            0.705,
+            0.87
+          ]
+        ],
+        "color": "#4383D6",
+        "width": 1.15
+      },
+      {
+        "id": "legend_line1",
+        "from_panel": "legend",
+        "to_panel": "legend",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.789,
+            0.823
+          ],
+          [
+            0.815,
+            0.823
+          ]
+        ],
+        "color": "#ECA849",
+        "width": 1.6
+      },
+      {
+        "id": "legend_line2",
+        "from_panel": "legend",
+        "to_panel": "legend",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.789,
             0.9
           ],
           [
-            0.75,
+            0.815,
             0.9
           ]
-        ]
+        ],
+        "color": "#D85D70",
+        "width": 1.6
       }
     ]
   },
-  "composition_sha256": "6e87668307dd9c4d149a2c2b419479ca0daa5f3e1e4c6a07bbe81cd76641bc37",
+  "composition_sha256": "0530a4b9292607517255693e494cd398306d2b017a982c5eab35da882e204963",
   "source_style_anchors": [
     "Blue feature-extractor region, pale orange feature-fusion region and blue-gray MFC region.",
     "Four repeated scale lanes stay aligned from F1–F4 through F1′–F4′, CSRA1–CSRA4 and y1–y4.",
@@ -1810,11 +2318,12 @@
   ],
   "review": {
     "status": "draft",
-    "reviewer": "Pending user whole-figure composition review",
+    "reviewer": "Pending user review; source-geometry estimates remain unverified",
     "review_date": "2026-11-29",
     "evidence": [
       "Source PDF and publisher Figure 2 hashes frozen in B04_source_intake_receipt.json.",
-      "Original publisher figure visually inspected at 1772 × 973 px."
+      "Original publisher figure visually inspected at 1772 × 973 px.",
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
     ],
     "reasons": [
       "Panel and internal element coordinates are first-pass estimates; detailed decomposition is blocked until whole-figure composition approval."

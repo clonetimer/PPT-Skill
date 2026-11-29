@@ -28,53 +28,56 @@
       {
         "id": "framework",
         "bbox_norm": [
-          0.01,
-          0.02,
-          0.31,
-          0.96
+          0.006,
+          0.012,
+          0.315,
+          0.976
         ],
         "purpose": "(a) Hybrid Bayesian physics-informed framework",
         "primary_claim": "(a) Hybrid Bayesian physics-informed framework",
         "priority": 1,
         "density_target": "high",
-        "alignment_group": "left_framework",
+        "alignment_group": "left",
         "source_bbox_status": "estimated_unverified",
         "frame_style": "none",
-        "title_position": "none"
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "application",
         "bbox_norm": [
           0.34,
-          0.02,
-          0.65,
-          0.49
+          0.012,
+          0.652,
+          0.53
         ],
         "purpose": "(b) Li-ion battery prognosis application",
         "primary_claim": "(b) Li-ion battery prognosis application",
         "priority": 1,
         "density_target": "high",
-        "alignment_group": "right_application",
+        "alignment_group": "right",
         "source_bbox_status": "estimated_unverified",
         "frame_style": "none",
-        "title_position": "none"
+        "title_position": "none",
+        "draw_side_rules": false
       },
       {
         "id": "forecast",
         "bbox_norm": [
           0.34,
-          0.52,
-          0.65,
-          0.47
+          0.55,
+          0.652,
+          0.438
         ],
-        "purpose": "Quantitative forecast and uncertainty plot",
-        "primary_claim": "Quantitative forecast and uncertainty plot",
+        "purpose": "Quantitative forecast and actionable outcomes",
+        "primary_claim": "Quantitative forecast and actionable outcomes",
         "priority": 2,
-        "density_target": "medium",
-        "alignment_group": "right_plot",
+        "density_target": "high",
+        "alignment_group": "right",
         "source_bbox_status": "estimated_unverified",
         "frame_style": "none",
-        "title_position": "none"
+        "title_position": "none",
+        "draw_side_rules": false
       }
     ],
     "visual_hierarchy": {
@@ -89,244 +92,384 @@
     },
     "negative_space_regions": [],
     "alignment_rules": [
-      "Preserve the two-panel narrative: panel (a) is the general hybrid Bayesian physics-informed framework; panel (b) is the Li-ion battery prognosis/health-management application.",
-      "Panel (a) has four heterogeneous data sources feeding a hybrid graph model, then target applications.",
-      "Principle-based models, deep neural networks and variational Bayesian nodes remain distinct node types.",
-      "Panel (b) includes battery context, deployment examples, actionable outcomes, a typed hybrid model graph and a separate quantitative forecast/uncertainty plot.",
-      "The plot is a data figure; preserve original curves, axes, observations and uncertainty bands as a source asset rather than inventing a mechanism diagram."
+      "Retain the original two-part narrative without unnecessary rectangular region dividers.",
+      "Use the original five node-type legend and reconstruct the source-visible arrows inside the hybrid physics-informed recurrent cell; do not name unlabeled tensor operations.",
+      "Keep the actual forecast plot and both forms of uncertainty as an unchanged source crop; do not invent data."
     ],
     "connector_corridors": [
-      "Design, testbed, historical and usage data converge into the hybrid graph model; outputs support diagnosis/prognosis, robust control and design under uncertainty.",
-      "Battery application context is associated with a hybrid physics-informed model with distinct node types and recurrent state flow.",
-      "The model and uncertainty estimates are represented in the quantitative forecast plot."
+      "Heterogeneous data feed the hybrid graph model, which groups the three model families.",
+      "The source cell diagram has three principle-based nodes, one variational Bayesian node, one data-driven node and explicit tensor operations; dashed callouts show the recurrent cell detail, not a model-to-plot data arrow."
     ],
     "skeleton_marks": [
       {
-        "id": "framework_heading",
+        "id": "framework_title",
         "panel_id": "framework",
         "kind": "text",
         "bbox_norm": [
-          0.02,
-          0.035,
-          0.29,
-          0.075
+          0.008,
+          0.017,
+          0.31,
+          0.094
         ],
-        "label": "Proposed hybrid Bayesian physics-informed neural network framework",
-        "semantic_role": "panel_heading",
-        "font_size": 9.2,
-        "bold": true
+        "label": "(a) Proposed hybrid Bayesian\nphysics-informed neural network framework",
+        "semantic_role": "annotation",
+        "font_size": 11.5,
+        "bold": true,
+        "align": "left",
+        "text_color": "#173D9C"
+      },
+      {
+        "id": "input_title",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.014,
+          0.115,
+          0.3,
+          0.046
+        ],
+        "label": "Unstructured and heterogeneous data",
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true,
+        "align": "left"
       },
       {
         "id": "design_icon",
         "panel_id": "framework",
         "kind": "document",
         "bbox_norm": [
-          0.035,
-          0.16,
-          0.05,
-          0.07
+          0.02,
+          0.18,
+          0.054,
+          0.105
         ],
         "label": "",
-        "semantic_role": "design_input"
+        "semantic_role": "heterogeneous_data",
+        "stroke": "#225CA3"
       },
       {
         "id": "design_label",
         "panel_id": "framework",
         "kind": "text",
         "bbox_norm": [
-          0.025,
-          0.24,
-          0.075,
-          0.055
+          0.016,
+          0.29,
+          0.068,
+          0.08
         ],
         "label": "Design",
-        "semantic_role": "input_label",
-        "font_size": 8.5
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
       },
       {
         "id": "testbed_icon",
         "panel_id": "framework",
         "kind": "image_icon",
         "bbox_norm": [
-          0.105,
-          0.16,
-          0.05,
-          0.07
+          0.095,
+          0.18,
+          0.054,
+          0.105
         ],
         "label": "",
-        "semantic_role": "testbed_input"
+        "semantic_role": "heterogeneous_data",
+        "stroke": "#225CA3"
       },
       {
         "id": "testbed_label",
         "panel_id": "framework",
         "kind": "text",
         "bbox_norm": [
-          0.095,
-          0.24,
-          0.075,
-          0.055
+          0.091,
+          0.29,
+          0.068,
+          0.08
         ],
         "label": "Testbed\ndata",
-        "semantic_role": "input_label",
-        "font_size": 8.5
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
       },
       {
         "id": "history_icon",
         "panel_id": "framework",
         "kind": "database",
         "bbox_norm": [
+          0.17,
           0.18,
-          0.16,
-          0.05,
-          0.07
+          0.054,
+          0.105
         ],
         "label": "",
-        "semantic_role": "historical_input"
+        "semantic_role": "heterogeneous_data",
+        "stroke": "#225CA3"
       },
       {
         "id": "history_label",
         "panel_id": "framework",
         "kind": "text",
         "bbox_norm": [
-          0.17,
-          0.24,
-          0.075,
-          0.055
+          0.166,
+          0.29,
+          0.068,
+          0.08
         ],
         "label": "Historical\ndata",
-        "semantic_role": "input_label",
-        "font_size": 8.5
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
       },
       {
         "id": "usage_icon",
         "panel_id": "framework",
         "kind": "brain",
         "bbox_norm": [
-          0.255,
-          0.16,
-          0.045,
-          0.07
+          0.245,
+          0.18,
+          0.054,
+          0.105
         ],
         "label": "",
-        "semantic_role": "usage_input"
+        "semantic_role": "heterogeneous_data",
+        "stroke": "#225CA3"
       },
       {
         "id": "usage_label",
         "panel_id": "framework",
         "kind": "text",
         "bbox_norm": [
-          0.245,
-          0.24,
-          0.065,
-          0.055
+          0.241,
+          0.29,
+          0.068,
+          0.08
         ],
         "label": "Usage\ndata",
-        "semantic_role": "input_label",
-        "font_size": 8.5
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "bold": true
       },
       {
-        "id": "hybrid_graph",
+        "id": "input_aggregate",
         "panel_id": "framework",
-        "kind": "round_rect",
+        "kind": "rect",
         "bbox_norm": [
-          0.035,
-          0.37,
-          0.27,
-          0.34
+          0.01,
+          0.378,
+          0.307,
+          0.016
         ],
         "label": "",
-        "semantic_role": "hybrid_graph_model",
-        "font_size": 10,
+        "semantic_role": "scientific_operator",
+        "fill": "#FFFFFF",
+        "stroke": "#225CA3"
+      },
+      {
+        "id": "graph_title",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.014,
+          0.41,
+          0.3,
+          0.048
+        ],
+        "label": "Hybrid graph model",
+        "semantic_role": "annotation",
+        "font_size": 11,
         "bold": true,
-        "fill": "#F7FBFF"
+        "align": "left"
+      },
+      {
+        "id": "graph_hub",
+        "panel_id": "framework",
+        "kind": "brain",
+        "bbox_norm": [
+          0.132,
+          0.465,
+          0.065,
+          0.13
+        ],
+        "label": "",
+        "semantic_role": "hybrid_graph_hub",
+        "stroke": "#225CA3"
       },
       {
         "id": "principle",
         "panel_id": "framework",
-        "kind": "ellipse",
+        "kind": "document",
         "bbox_norm": [
-          0.05,
-          0.48,
-          0.07,
-          0.11
+          0.031,
+          0.6,
+          0.056,
+          0.105
         ],
-        "label": "Principle-\nbased",
-        "semantic_role": "principle_based_models",
-        "font_size": 8.5,
-        "fill": "#DCEBFA"
+        "label": "",
+        "semantic_role": "principle_family",
+        "stroke": "#225CA3"
+      },
+      {
+        "id": "principle_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.013,
+          0.712,
+          0.09,
+          0.085
+        ],
+        "label": "Principle-based\nmodels",
+        "semantic_role": "annotation",
+        "font_size": 10.5
       },
       {
         "id": "deep",
         "panel_id": "framework",
-        "kind": "ellipse",
+        "kind": "brain",
         "bbox_norm": [
-          0.135,
-          0.48,
-          0.07,
-          0.11
+          0.134,
+          0.6,
+          0.056,
+          0.105
+        ],
+        "label": "",
+        "semantic_role": "deep_family",
+        "stroke": "#225CA3"
+      },
+      {
+        "id": "deep_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.116,
+          0.712,
+          0.09,
+          0.085
         ],
         "label": "Deep neural\nnetworks",
-        "semantic_role": "deep_learning_models",
-        "font_size": 8.5,
-        "fill": "#DCEFD9"
+        "semantic_role": "annotation",
+        "font_size": 10.5
       },
       {
         "id": "bayes",
         "panel_id": "framework",
-        "kind": "ellipse",
+        "kind": "waveform",
         "bbox_norm": [
-          0.22,
-          0.48,
-          0.07,
-          0.11
+          0.237,
+          0.6,
+          0.056,
+          0.105
         ],
-        "label": "Variational\nBayesian",
-        "semantic_role": "variational_bayesian_nodes",
-        "font_size": 8.5,
-        "fill": "#FFF0C9"
+        "label": "",
+        "semantic_role": "bayes_family",
+        "stroke": "#225CA3"
+      },
+      {
+        "id": "bayes_label",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.219,
+          0.712,
+          0.09,
+          0.085
+        ],
+        "label": "Variational\nBayesian nodes",
+        "semantic_role": "annotation",
+        "font_size": 10.5
+      },
+      {
+        "id": "target_aggregate",
+        "panel_id": "framework",
+        "kind": "rect",
+        "bbox_norm": [
+          0.01,
+          0.8,
+          0.307,
+          0.016
+        ],
+        "label": "",
+        "semantic_role": "scientific_operator",
+        "fill": "#FFFFFF",
+        "stroke": "#225CA3"
+      },
+      {
+        "id": "target_title",
+        "panel_id": "framework",
+        "kind": "text",
+        "bbox_norm": [
+          0.016,
+          0.853,
+          0.3,
+          0.046
+        ],
+        "label": "Target applications",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
       },
       {
         "id": "target_apps",
         "panel_id": "framework",
-        "kind": "round_rect",
+        "kind": "text",
         "bbox_norm": [
-          0.035,
-          0.79,
-          0.27,
-          0.14
+          0.014,
+          0.905,
+          0.3,
+          0.071
         ],
-        "label": "Target applications\nDiagnosis & prognosis\nDesign under uncertainty\nRobust control",
-        "semantic_role": "target_applications",
-        "font_size": 8.5,
-        "fill": "#F4F4F4"
+        "label": "Diagnosis and prognosis  ·  Robust control\nDesign under uncertainty",
+        "semantic_role": "annotation",
+        "font_size": 10.5,
+        "align": "left"
       },
       {
-        "id": "application_heading",
+        "id": "application_title",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.344,
+          0.017,
+          0.64,
+          0.071
+        ],
+        "label": "(b) Example of prognosis and health-management application",
+        "semantic_role": "annotation",
+        "font_size": 12,
+        "bold": true,
+        "align": "left",
+        "text_color": "#173D9C"
+      },
+      {
+        "id": "battery_title",
         "panel_id": "application",
         "kind": "text",
         "bbox_norm": [
           0.35,
-          0.035,
-          0.63,
-          0.06
+          0.1,
+          0.19,
+          0.045
         ],
-        "label": "Example of prognosis and health-management application",
-        "semantic_role": "panel_heading",
-        "font_size": 10,
-        "bold": true
+        "label": "Li-ion battery",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
       },
       {
         "id": "battery",
         "panel_id": "application",
         "kind": "source_crop",
         "bbox_norm": [
-          0.36,
-          0.12,
-          0.085,
+          0.493,
+          0.14,
+          0.102,
           0.19
         ],
-        "label": "Li-ion battery",
-        "semantic_role": "battery_image",
+        "label": "",
+        "semantic_role": "battery_asset",
         "source_bbox_px": [
           1035,
           110,
@@ -335,190 +478,431 @@
         ],
         "implementation": "source_image_crop",
         "editability": "raster_asset",
-        "evidence_ref": "B04-36-Fig1"
+        "evidence_ref": "frozen_source_figure"
       },
       {
         "id": "deployment",
         "panel_id": "application",
         "kind": "text",
         "bbox_norm": [
-          0.475,
-          0.12,
-          0.17,
-          0.2
+          0.35,
+          0.16,
+          0.143,
+          0.32
         ],
         "label": "Deployment examples\n• Electric cars / trucks\n• Unmanned aerial vehicles\n• Urban air mobility\n• Power storage",
-        "semantic_role": "deployment_examples",
-        "font_size": 8.5,
+        "semantic_role": "annotation",
+        "font_size": 10.5,
         "align": "left"
       },
       {
-        "id": "outcomes",
+        "id": "pinn_title",
         "panel_id": "application",
         "kind": "text",
         "bbox_norm": [
-          0.36,
-          0.34,
-          0.27,
-          0.15
+          0.61,
+          0.1,
+          0.375,
+          0.046
         ],
-        "label": "Actionable outcomes\n• State of charge\n• State of health\n• Probability of failure",
-        "semantic_role": "actionable_outcomes",
-        "font_size": 8.5,
+        "label": "Hybrid physics-informed neural network",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
         "align": "left"
       },
       {
-        "id": "pinn_graph",
+        "id": "pinn_container",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.65,
-          0.1,
-          0.205,
-          0.39
+          0.647,
+          0.17,
+          0.16,
+          0.27
         ],
         "label": "",
-        "semantic_role": "hybrid_pinn_architecture",
-        "font_size": 8.2,
-        "bold": true,
-        "fill": "#FFFFFF"
+        "semantic_role": "group_background",
+        "fill": "#FFFFFF",
+        "stroke": "#26343A",
+        "stroke_width": 1.4
       },
       {
-        "id": "principle1",
+        "id": "p1",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.675,
-          0.19,
-          0.055,
+          0.664,
+          0.218,
+          0.032,
           0.05
         ],
-        "label": "P",
-        "semantic_role": "principle_node",
-        "font_size": 8.5,
-        "bold": true,
-        "fill": "#DCEBFA"
+        "label": "",
+        "semantic_role": "p1",
+        "fill": "#CFE1F5",
+        "stroke": "#6796CF",
+        "stroke_width": 1.2
       },
       {
-        "id": "principle2",
+        "id": "p2",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.675,
-          0.26,
-          0.055,
+          0.664,
+          0.286,
+          0.032,
           0.05
         ],
-        "label": "P",
-        "semantic_role": "principle_node",
-        "font_size": 8.5,
-        "bold": true,
-        "fill": "#DCEBFA"
+        "label": "",
+        "semantic_role": "p2",
+        "fill": "#CFE1F5",
+        "stroke": "#6796CF",
+        "stroke_width": 1.2
       },
       {
-        "id": "bayes_node",
+        "id": "vb",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.675,
-          0.33,
-          0.055,
+          0.664,
+          0.354,
+          0.032,
           0.05
         ],
-        "label": "VB",
-        "semantic_role": "variational_bayesian_node",
-        "font_size": 8.5,
-        "bold": true,
-        "fill": "#FFF0C9"
+        "label": "",
+        "semantic_role": "vb",
+        "fill": "#FFF0C3",
+        "stroke": "#D4AB3D",
+        "stroke_width": 1.2
       },
       {
-        "id": "data_node",
+        "id": "p3",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.765,
-          0.26,
-          0.055,
+          0.746,
+          0.286,
+          0.032,
           0.05
         ],
-        "label": "D",
-        "semantic_role": "data_driven_node",
-        "font_size": 8.5,
-        "bold": true,
-        "fill": "#DCEFD9"
+        "label": "",
+        "semantic_role": "p3",
+        "fill": "#CFE1F5",
+        "stroke": "#6796CF",
+        "stroke_width": 1.2
       },
       {
-        "id": "tensor_op",
+        "id": "data",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.746,
+          0.354,
+          0.032,
+          0.05
+        ],
+        "label": "",
+        "semantic_role": "data",
+        "fill": "#9CCB83",
+        "stroke": "#659D4D",
+        "stroke_width": 1.2
+      },
+      {
+        "id": "op_left",
         "panel_id": "application",
         "kind": "ellipse",
         "bbox_norm": [
-          0.8,
-          0.17,
-          0.03,
-          0.04
+          0.711,
+          0.191,
+          0.016,
+          0.035
         ],
-        "label": "×",
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#252525",
+        "stroke_width": 1.35
+      },
+      {
+        "id": "tensor_mid",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.746,
+          0.218,
+          0.033,
+          0.05
+        ],
+        "label": "",
         "semantic_role": "tensor_operation",
-        "font_size": 8.5
+        "fill": "#FFFFFF",
+        "stroke": "#252525",
+        "stroke_width": 1.35
+      },
+      {
+        "id": "op_right_top",
+        "panel_id": "application",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.787,
+          0.231,
+          0.016,
+          0.032
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#252525",
+        "stroke_width": 1.35
+      },
+      {
+        "id": "op_right_bottom",
+        "panel_id": "application",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.787,
+          0.295,
+          0.016,
+          0.032
+        ],
+        "label": "",
+        "semantic_role": "graph_node",
+        "fill": "#FFFFFF",
+        "stroke": "#252525",
+        "stroke_width": 1.35
+      },
+      {
+        "id": "rnn0",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.644,
+          0.465,
+          0.042,
+          0.049
+        ],
+        "label": "",
+        "semantic_role": "recurrent_node",
+        "fill": "#F4C8C8",
+        "stroke": "#BF665C",
+        "stroke_width": 1.15
       },
       {
         "id": "rnn1",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.69,
-          0.415,
-          0.05,
-          0.045
+          0.711,
+          0.465,
+          0.042,
+          0.049
         ],
-        "label": "RNN",
+        "label": "",
         "semantic_role": "recurrent_node",
-        "font_size": 8.5,
-        "fill": "#F6D6D6"
+        "fill": "#F4C8C8",
+        "stroke": "#BF665C",
+        "stroke_width": 1.15
       },
       {
         "id": "rnn2",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.755,
-          0.415,
-          0.05,
-          0.045
+          0.785,
+          0.465,
+          0.042,
+          0.049
         ],
-        "label": "RNN",
+        "label": "",
         "semantic_role": "recurrent_node",
-        "font_size": 8.5,
-        "fill": "#F6D6D6"
+        "fill": "#F4C8C8",
+        "stroke": "#BF665C",
+        "stroke_width": 1.15
       },
       {
-        "id": "rnn3",
+        "id": "legend_symbol0",
         "panel_id": "application",
         "kind": "round_rect",
         "bbox_norm": [
-          0.82,
-          0.415,
-          0.05,
-          0.045
+          0.825,
+          0.172,
+          0.024,
+          0.036
         ],
-        "label": "RNN",
-        "semantic_role": "recurrent_node",
-        "font_size": 8.5,
-        "fill": "#F6D6D6"
+        "label": "",
+        "semantic_role": "node_type_legend",
+        "fill": "#CFE1F5",
+        "stroke": "#6796CF",
+        "stroke_width": 1.2
       },
       {
-        "id": "legend",
+        "id": "legend_label0",
         "panel_id": "application",
         "kind": "text",
         "bbox_norm": [
-          0.865,
-          0.12,
-          0.115,
-          0.34
+          0.858,
+          0.17,
+          0.129,
+          0.041
         ],
-        "label": "Blue: Principle-based\nGreen: Data-driven\nYellow: Variational Bayes\nRed: Recurrent NN\nBlack: Tensor operations",
+        "label": "Principle-based node",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "align": "left"
+      },
+      {
+        "id": "legend_symbol1",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.825,
+          0.239,
+          0.024,
+          0.036
+        ],
+        "label": "",
         "semantic_role": "node_type_legend",
-        "font_size": 8.5,
+        "fill": "#9CCB83",
+        "stroke": "#659D4D",
+        "stroke_width": 1.2
+      },
+      {
+        "id": "legend_label1",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.858,
+          0.237,
+          0.129,
+          0.041
+        ],
+        "label": "Data-driven node",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "align": "left"
+      },
+      {
+        "id": "legend_symbol2",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.825,
+          0.306,
+          0.024,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "node_type_legend",
+        "fill": "#FFF0C3",
+        "stroke": "#D4AB3D",
+        "stroke_width": 1.2
+      },
+      {
+        "id": "legend_label2",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.858,
+          0.304,
+          0.129,
+          0.041
+        ],
+        "label": "Variational Bayesian node",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "align": "left"
+      },
+      {
+        "id": "legend_symbol3",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.825,
+          0.373,
+          0.024,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "node_type_legend",
+        "fill": "#F4C8C8",
+        "stroke": "#BF665C",
+        "stroke_width": 1.2
+      },
+      {
+        "id": "legend_label3",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.858,
+          0.371,
+          0.129,
+          0.041
+        ],
+        "label": "Recurrent neural network",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "align": "left"
+      },
+      {
+        "id": "legend_symbol4",
+        "panel_id": "application",
+        "kind": "round_rect",
+        "bbox_norm": [
+          0.825,
+          0.44,
+          0.024,
+          0.036
+        ],
+        "label": "",
+        "semantic_role": "node_type_legend",
+        "fill": "#FFFFFF",
+        "stroke": "#252525",
+        "stroke_width": 1.2
+      },
+      {
+        "id": "legend_label4",
+        "panel_id": "application",
+        "kind": "text",
+        "bbox_norm": [
+          0.858,
+          0.438,
+          0.129,
+          0.041
+        ],
+        "label": "Tensor operations",
+        "semantic_role": "annotation",
+        "font_size": 9.5,
+        "align": "left"
+      },
+      {
+        "id": "outcomes_heading",
+        "panel_id": "forecast",
+        "kind": "text",
+        "bbox_norm": [
+          0.35,
+          0.558,
+          0.23,
+          0.055
+        ],
+        "label": "Actionable outcomes",
+        "semantic_role": "annotation",
+        "font_size": 11,
+        "bold": true,
+        "align": "left"
+      },
+      {
+        "id": "outcomes",
+        "panel_id": "forecast",
+        "kind": "text",
+        "bbox_norm": [
+          0.35,
+          0.68,
+          0.2,
+          0.23
+        ],
+        "label": "Desired outputs\n• State of charge\n• State of health\n• Probability of failure",
+        "semantic_role": "annotation",
+        "font_size": 11,
         "align": "left"
       },
       {
@@ -526,13 +910,13 @@
         "panel_id": "forecast",
         "kind": "source_crop",
         "bbox_norm": [
-          0.55,
-          0.52,
-          0.44,
-          0.47
+          0.565,
+          0.558,
+          0.421,
+          0.423
         ],
-        "label": "Original forecast plot with uncertainty bands",
-        "semantic_role": "forecast_uncertainty_plot",
+        "label": "",
+        "semantic_role": "source_quantitative_plot",
         "source_bbox_px": [
           1100,
           420,
@@ -541,196 +925,689 @@
         ],
         "implementation": "source_image_crop",
         "editability": "raster_asset",
-        "evidence_ref": "B04-36-Fig1"
-      },
-      {
-        "id": "hybrid_graph_heading",
-        "panel_id": "framework",
-        "kind": "text",
-        "bbox_norm": [
-          0.05,
-          0.4,
-          0.24,
-          0.04
-        ],
-        "label": "Hybrid graph model",
-        "semantic_role": "hybrid_graph_heading",
-        "font_size": 9.5,
-        "bold": true
-      },
-      {
-        "id": "pinn_heading",
-        "panel_id": "application",
-        "kind": "text",
-        "bbox_norm": [
-          0.655,
-          0.115,
-          0.19,
-          0.045
-        ],
-        "label": "Hybrid physics-informed NN",
-        "semantic_role": "pinn_heading",
-        "font_size": 8.5,
-        "bold": true
+        "evidence_ref": "frozen_source_figure"
       }
     ],
     "connectors": [
       {
-        "id": "design_to_graph",
+        "id": "input_to_hybrid",
         "from_panel": "framework",
         "to_panel": "framework",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.06,
-            0.295
+            0.164,
+            0.394
           ],
           [
-            0.06,
-            0.37
+            0.164,
+            0.437
           ]
-        ]
+        ],
+        "color": "#225CA3",
+        "width": 1.5
       },
       {
-        "id": "testbed_to_graph",
+        "id": "graph_to_principle",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.164,
+            0.595
+          ],
+          [
+            0.164,
+            0.59
+          ],
+          [
+            0.059,
+            0.59
+          ],
+          [
+            0.059,
+            0.6
+          ]
+        ],
+        "color": "#225CA3",
+        "width": 1.25
+      },
+      {
+        "id": "graph_to_deep",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.164,
+            0.595
+          ],
+          [
+            0.164,
+            0.59
+          ],
+          [
+            0.162,
+            0.59
+          ],
+          [
+            0.162,
+            0.6
+          ]
+        ],
+        "color": "#225CA3",
+        "width": 1.25
+      },
+      {
+        "id": "graph_to_bayes",
+        "from_panel": "framework",
+        "to_panel": "framework",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.164,
+            0.595
+          ],
+          [
+            0.164,
+            0.59
+          ],
+          [
+            0.265,
+            0.59
+          ],
+          [
+            0.265,
+            0.6
+          ]
+        ],
+        "color": "#225CA3",
+        "width": 1.25
+      },
+      {
+        "id": "aggregate_to_targets",
         "from_panel": "framework",
         "to_panel": "framework",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.13,
-            0.295
+            0.164,
+            0.816
           ],
           [
-            0.13,
-            0.37
+            0.164,
+            0.855
           ]
-        ]
+        ],
+        "color": "#225CA3",
+        "width": 1.5
       },
       {
-        "id": "history_to_graph",
-        "from_panel": "framework",
-        "to_panel": "framework",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.205,
-            0.295
-          ],
-          [
-            0.205,
-            0.37
-          ]
-        ]
-      },
-      {
-        "id": "usage_to_graph",
-        "from_panel": "framework",
-        "to_panel": "framework",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.275,
-            0.295
-          ],
-          [
-            0.275,
-            0.37
-          ]
-        ]
-      },
-      {
-        "id": "graph_to_targets",
-        "from_panel": "framework",
-        "to_panel": "framework",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.17,
-            0.71
-          ],
-          [
-            0.17,
-            0.79
-          ]
-        ]
-      },
-      {
-        "id": "model_to_rnn",
+        "id": "input_main",
         "from_panel": "application",
         "to_panel": "application",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.73,
-            0.38
+            0.632,
+            0.208
           ],
           [
-            0.715,
-            0.415
+            0.711,
+            0.208
           ]
-        ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
       },
       {
-        "id": "rnn1_rnn2",
+        "id": "main_branch",
         "from_panel": "application",
         "to_panel": "application",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.74,
-            0.437
+            0.727,
+            0.208
           ],
           [
-            0.755,
-            0.437
+            0.795,
+            0.208
+          ],
+          [
+            0.811,
+            0.208
           ]
-        ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
       },
       {
-        "id": "rnn2_rnn3",
+        "id": "input_p2",
         "from_panel": "application",
         "to_panel": "application",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.805,
-            0.437
+            0.648,
+            0.208
           ],
           [
-            0.82,
-            0.437
+            0.654,
+            0.208
+          ],
+          [
+            0.654,
+            0.311
+          ],
+          [
+            0.664,
+            0.311
           ]
-        ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
       },
       {
-        "id": "rnn_to_plot",
+        "id": "input_p1",
         "from_panel": "application",
-        "to_panel": "forecast",
+        "to_panel": "application",
         "kind": "data",
         "arrow_end": true,
         "points_norm": [
           [
-            0.85,
-            0.49
+            0.654,
+            0.311
           ],
           [
-            0.85,
-            0.52
+            0.659,
+            0.311
+          ],
+          [
+            0.659,
+            0.243
+          ],
+          [
+            0.664,
+            0.243
           ]
-        ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "p1_to_op",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.696,
+            0.243
+          ],
+          [
+            0.719,
+            0.243
+          ],
+          [
+            0.719,
+            0.226
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "p2_to_op",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.696,
+            0.311
+          ],
+          [
+            0.708,
+            0.311
+          ],
+          [
+            0.719,
+            0.289
+          ],
+          [
+            0.719,
+            0.226
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "vb_to_p2",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.68,
+            0.354
+          ],
+          [
+            0.68,
+            0.336
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "op_to_tensor",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.727,
+            0.208
+          ],
+          [
+            0.736,
+            0.208
+          ],
+          [
+            0.736,
+            0.243
+          ],
+          [
+            0.746,
+            0.243
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "vb_to_p3",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.696,
+            0.379
+          ],
+          [
+            0.734,
+            0.379
+          ],
+          [
+            0.734,
+            0.311
+          ],
+          [
+            0.746,
+            0.311
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "op_to_p3",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.734,
+            0.243
+          ],
+          [
+            0.734,
+            0.311
+          ],
+          [
+            0.746,
+            0.311
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "p3_branch_to_data",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.739,
+            0.311
+          ],
+          [
+            0.739,
+            0.379
+          ],
+          [
+            0.746,
+            0.379
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "tensor_to_right",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.779,
+            0.243
+          ],
+          [
+            0.787,
+            0.247
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "p3_to_right",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.778,
+            0.311
+          ],
+          [
+            0.787,
+            0.311
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "data_to_right",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.778,
+            0.379
+          ],
+          [
+            0.795,
+            0.379
+          ],
+          [
+            0.795,
+            0.327
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "right_lower_to_upper",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.795,
+            0.295
+          ],
+          [
+            0.795,
+            0.263
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "upper_to_output",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.795,
+            0.231
+          ],
+          [
+            0.795,
+            0.155
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_in0",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.665,
+            0.535
+          ],
+          [
+            0.665,
+            0.514
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_out0",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.665,
+            0.465
+          ],
+          [
+            0.665,
+            0.451
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_in1",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.732,
+            0.535
+          ],
+          [
+            0.732,
+            0.514
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_out1",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.732,
+            0.465
+          ],
+          [
+            0.732,
+            0.451
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_in2",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.806,
+            0.535
+          ],
+          [
+            0.806,
+            0.514
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_out2",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.806,
+            0.465
+          ],
+          [
+            0.806,
+            0.451
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_forward1",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.686,
+            0.489
+          ],
+          [
+            0.711,
+            0.489
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25
+      },
+      {
+        "id": "rnn_forward2",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.753,
+            0.489
+          ],
+          [
+            0.785,
+            0.489
+          ]
+        ],
+        "color": "#26343A",
+        "width": 1.25,
+        "dashed": true
+      },
+      {
+        "id": "unroll_left",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "context",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.647,
+            0.44
+          ],
+          [
+            0.711,
+            0.465
+          ]
+        ],
+        "color": "#26343A",
+        "width": 0.85,
+        "dashed": true
+      },
+      {
+        "id": "unroll_right",
+        "from_panel": "application",
+        "to_panel": "application",
+        "kind": "context",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.807,
+            0.44
+          ],
+          [
+            0.753,
+            0.465
+          ]
+        ],
+        "color": "#26343A",
+        "width": 0.85,
+        "dashed": true
       }
     ]
   },
-  "composition_sha256": "91e6e79586c44dd325ec10abb03a0e6f4aa75f6cf5981879f7840f236e648f9d",
+  "composition_sha256": "7710346e16dcd16fd0c90fb317683f3af858451cffa74ed57222a14d2add5dde",
   "source_style_anchors": [
     "Two-part composition: general hybrid framework at left and Li-ion prognosis application at right.",
     "Panel (a) uses four heterogeneous input categories and three visually distinct hybrid-model node families.",
@@ -740,11 +1617,12 @@
   ],
   "review": {
     "status": "draft",
-    "reviewer": "Pending user whole-figure composition review",
+    "reviewer": "Pending user review; source-geometry estimates remain unverified",
     "review_date": "2026-11-29",
     "evidence": [
       "Original PDF and publisher Figure 1 hashes frozen in B04_source_intake_receipt.json.",
-      "Original figure visually inspected at 2010 × 824 px; two-panel framework and quantitative uncertainty plot preserved."
+      "Original figure visually inspected at 2010 × 824 px; two-panel framework and quantitative uncertainty plot preserved.",
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
     ],
     "reasons": [
       "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
