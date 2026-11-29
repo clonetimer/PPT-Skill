@@ -374,9 +374,9 @@
         "panel_id": "perception",
         "kind": "round_rect",
         "bbox_norm": [
-          0.555,
+          0.57,
           0.085,
-          0.065,
+          0.055,
           0.07
         ],
         "label": "Vector /\nEmbedding",
@@ -389,9 +389,9 @@
         "panel_id": "perception",
         "kind": "stack",
         "bbox_norm": [
-          0.56,
+          0.575,
           0.16,
-          0.055,
+          0.045,
           0.035
         ],
         "label": "",
@@ -535,21 +535,6 @@
         "label": "Related\ncontext",
         "semantic_role": "retrieved_context",
         "font_size": 8.5
-      },
-      {
-        "id": "retrieval_label",
-        "panel_id": "self_action",
-        "kind": "text",
-        "bbox_norm": [
-          0.42,
-          0.455,
-          0.15,
-          0.03
-        ],
-        "label": "Retrieval / grounding",
-        "semantic_role": "retrieval_process",
-        "font_size": 8.5,
-        "bold": true
       },
       {
         "id": "memory_heading",
@@ -1011,57 +996,6 @@
         ]
       },
       {
-        "id": "text_to_embedding",
-        "from_panel": "perception",
-        "to_panel": "perception",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.38,
-            0.12
-          ],
-          [
-            0.555,
-            0.12
-          ]
-        ]
-      },
-      {
-        "id": "image_to_embedding",
-        "from_panel": "perception",
-        "to_panel": "perception",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.46,
-            0.12
-          ],
-          [
-            0.555,
-            0.12
-          ]
-        ]
-      },
-      {
-        "id": "audio_to_embedding",
-        "from_panel": "perception",
-        "to_panel": "perception",
-        "kind": "data",
-        "arrow_end": true,
-        "points_norm": [
-          [
-            0.55,
-            0.12
-          ],
-          [
-            0.555,
-            0.12
-          ]
-        ]
-      },
-      {
         "id": "embedding_to_tokens",
         "from_panel": "perception",
         "to_panel": "perception",
@@ -1077,10 +1011,27 @@
             0.16
           ]
         ]
+      },
+      {
+        "id": "modalities_to_embedding",
+        "from_panel": "perception",
+        "to_panel": "perception",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.55,
+            0.12
+          ],
+          [
+            0.57,
+            0.12
+          ]
+        ]
       }
     ]
   },
-  "composition_sha256": "9a7857e5add582f267c4ac8f6ee720d12cc416660b65312558fe2cb872a5fab8",
+  "composition_sha256": "9ee99f83fcb6852d50cde878a8b220e011044edc627d749348232e48f44acac3",
   "source_style_anchors": [
     "Five pastel functional regions with unequal sizes; avoid a uniform card grid.",
     "Mutual Interaction uses an original illustrated task scene and a detailed group-planning trace.",
