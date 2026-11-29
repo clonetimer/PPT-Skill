@@ -1,0 +1,53 @@
+name: B04 source-aligned composition skeletons
+
+on:
+  push:
+    branches:
+      - feature/batch04-real-figure-reproduction-20261129
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-four-composition-skeletons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout B04 plans and R2.2 renderer
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install source and rendering dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pymupdf pillow python-pptx jsonschema cairosvg
+      - name: Validate B04 source manifest
+        run: |
+          python tools/test_batch04_source_manifest.py
+      - name: Fetch original PDFs and verified figure crops
+        run: |
+          python tools/fetch_batch04_sources.py --out-dir artifacts/batch04
+      - name: Validate all four R2.2 composition plans
+        run: |
+          python tools/test_batch04_composition_plans.py
+      - name: Render source-aligned editable PPTX and SVG skeletons
+        run: |
+          python tools/render_batch04_skeletons.py \
+            --receipt artifacts/batch04/B04_source_intake_receipt.json \
+            --out-dir artifacts/batch04_review
+      - name: Include source intake receipt and selection report
+        run: |
+          cp artifacts/batch04/B04_source_intake_receipt.json artifacts/batch04_review/
+          cp docs/BATCH04_CANDIDATE_SELECTION_20261129.md artifacts/batch04_review/
+          cp docs/BATCH04_SOURCE_INTAKE_20261129.md artifacts/batch04_review/
+      - name: Upload four-case review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: B04-four-composition-skeletons-review
+          path: |
+            artifacts/batch04/
+            artifacts/batch04_review/
+          if-no-files-found: error
+          retention-days: 30
