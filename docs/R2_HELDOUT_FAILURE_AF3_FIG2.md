@@ -47,7 +47,7 @@ The prior counts (384 FigureSpec elements, 147 visual units before later mapping
 1. Retrieve the original PDF and selected figure page; record the actual PDF hash, page crop hash, page locator and licence before drawing.
 2. Inspect the entire source figure at high resolution. Freeze source-pixel panel bounds and 5–7 visible style anchors; do not infer coordinates from caption text.
 3. Create a composition blueprint before recursive object decomposition. It must define panel bounds, panel purpose, hierarchy, reading path, density, alignment groups, negative-space regions and connector corridors.
-4. Require an explicit composition review before creating the visual-unit tree or element mappings. A rejected or unreviewed blueprint blocks drawing.
+4. Require an explicit composition review before creating the visual-unit tree or element mappings. A rejected or unreviewed blueprint blocks drawing. The neutral skeleton renderer is `tools/render_composition_skeleton_v2.py`; its `--allow-rejected` option is only for inspecting a negative fixture, not for approval.
 5. Only after composition approval, create the visual-unit tree, independent topology graph and source-to-PPTX element mapping.
 6. Render an early low-detail composition skeleton first. Inspect the full page at final size and correct macro layout before adding dense local details.
 7. Use region metrics only as diagnostics. No SSIM, pixel similarity, shape count or edge count can override a global-composition failure.
