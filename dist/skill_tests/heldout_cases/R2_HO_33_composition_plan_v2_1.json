@@ -185,7 +185,12 @@
       "RAG panel -> central LM hub.",
       "Multimodal panel -> central LM hub.",
       "Time-series panel -> central LM hub.",
-      "Central LM hub -> four PHM task outputs."
+      "Central LM hub -> four PHM task outputs.",
+      "Within in-context learning: agent roles -> prompt template.",
+      "Within fine-tuning: pretrained weights and low-rank A/B adapters -> adapted weights.",
+      "Within RAG: sensor input -> retrieval/database -> response generator.",
+      "Within multimodal learning: signal, image and text encoders -> alignment/concatenation.",
+      "Within time-series learning: signal/condition -> patching -> embedding -> attention stack -> fault type/RUL."
     ],
     "skeleton_marks": [
       {
@@ -616,6 +621,57 @@
         ]
       },
       {
+        "id": "adapter_a_to_adapted",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.56,
+            0.2
+          ],
+          [
+            0.56,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "adapter_b_to_adapted",
+        "from_panel": "panel_finetuning",
+        "to_panel": "panel_finetuning",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.56,
+            0.33
+          ],
+          [
+            0.56,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "rag_sensor_to_retrieval",
+        "from_panel": "panel_rag",
+        "to_panel": "panel_rag",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.82,
+            0.15
+          ],
+          [
+            0.82,
+            0.2
+          ]
+        ]
+      },
+      {
         "id": "rag_to_response",
         "from_panel": "panel_rag",
         "to_panel": "panel_rag",
@@ -633,7 +689,24 @@
         ]
       },
       {
-        "id": "multimodal_to_align",
+        "id": "mm_signal_to_align",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.14,
+            0.59
+          ],
+          [
+            0.18,
+            0.65
+          ]
+        ]
+      },
+      {
+        "id": "mm_image_to_align",
         "from_panel": "panel_multimodal",
         "to_panel": "panel_multimodal",
         "kind": "data",
@@ -650,7 +723,24 @@
         ]
       },
       {
-        "id": "timeseries_flow",
+        "id": "mm_text_to_align",
+        "from_panel": "panel_multimodal",
+        "to_panel": "panel_multimodal",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.14,
+            0.79
+          ],
+          [
+            0.18,
+            0.75
+          ]
+        ]
+      },
+      {
+        "id": "ts_input_to_patch",
         "from_panel": "panel_timeseries",
         "to_panel": "panel_timeseries",
         "kind": "data",
@@ -663,14 +753,70 @@
           [
             0.76,
             0.63
+          ]
+        ]
+      },
+      {
+        "id": "ts_patch_to_embed",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.76,
+            0.68
           ],
           [
             0.76,
             0.71
+          ]
+        ]
+      },
+      {
+        "id": "ts_embed_to_attention",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.82,
+            0.735
           ],
           [
+            0.84,
+            0.735
+          ]
+        ]
+      },
+      {
+        "id": "ts_attention_to_model",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
+            0.84,
+            0.85
+          ],
+          [
+            0.82,
+            0.815
+          ]
+        ]
+      },
+      {
+        "id": "ts_model_to_output",
+        "from_panel": "panel_timeseries",
+        "to_panel": "panel_timeseries",
+        "kind": "data",
+        "arrow_end": true,
+        "points_norm": [
+          [
             0.76,
-            0.79
+            0.84
           ],
           [
             0.76,
@@ -702,5 +848,5 @@
       "Awaiting user review of the low-detail composition skeleton before detailed decomposition."
     ]
   },
-  "composition_sha256": "00d11b9c7b77826cecd24be5f92e09eab78836a811b3020a4bbe75f350c82b0a"
+  "composition_sha256": "86e6fa25eeb4ef952f94a2d8a03245db55317f6aaa13cdc69a85078043cb5219"
 }
