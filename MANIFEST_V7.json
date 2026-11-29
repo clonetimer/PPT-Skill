@@ -122,7 +122,8 @@
       "docs/R2_IMPLEMENTATION_FREEZE_20261129.md",
       "docs/R2_1_HO33_RENDERER_FAILURE.md",
       "docs/R2_1_HO33_COMPOSITION_REVIEW.md",
-      "docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md"
+      "docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md",
+      "docs/R2_RECONSTRUCTION_RECORD_V2.md"
     ],
     "generated_outputs": [
       "dist/C01_FBG_construction_v73.pptx",
