@@ -402,7 +402,7 @@ def finalize(pptx, contract, mapping, output, review_path, destination):
     require(review.get("reviewer_role") in {"author_agent", "independent_agent", "human", "user"},
             "reviewer role required; no implied independence")
     checks = review.get("checks", {})
-    require(set(checks) == set(RULES), "missing mandatory R01-R08 review")
+    require(set(checks) == set(RULES), "missing mandatory R01-R09 review")
     for rule in RULES:
         entry = checks[rule]
         require(entry.get("status") == "pass" and nonempty(entry.get("observation"))
