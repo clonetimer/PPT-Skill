@@ -64,13 +64,17 @@ class ReconstructionRecordTests(unittest.TestCase):
 
     def test_tree_cycle_fails(self):
         record=sample_record()
-        record["visual_unit_tree"]["units"][2]["parent_id"]="node_b"
+        record["visual_unit_tree"]["units"][0]["child_ids"]=["panel_a"]
+        record["visual_unit_tree"]["units"][1]["child_ids"]=["node_a"]
         record["visual_unit_tree"]["units"][2]["child_ids"]=["node_b"]
         record["visual_unit_tree"]["units"][3]["parent_id"]="node_a"
         record["visual_unit_tree"]["units"][3]["child_ids"]=["node_a"]
-        record["visual_unit_tree"]["units"][1]["child_ids"]=[]
         with self.assertRaisesRegex(ReconstructionRecordError,"cycle detected"):
             validate_record(record)
+
+    def test_require_ready_blocks_unreviewed_render_regions(self):
+        with self.assertRaisesRegex(ReconstructionRecordError,"all render regions must be reviewed"):
+            validate_record(sample_record(), require_ready=True)
 
     def test_raster_asset_requires_explicit_editability_boundary(self):
         record=sample_record()
