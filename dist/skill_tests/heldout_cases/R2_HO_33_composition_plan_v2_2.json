@@ -435,9 +435,9 @@
         "kind": "round_rect",
         "bbox_norm": [
           0.5,
-          0.455,
+          0.448,
           0.12,
-          0.035
+          0.032
         ],
         "label": "H",
         "semantic_role": "merged_weights",
@@ -1648,5 +1648,5 @@
       "Awaiting user review of the source-aligned semantic skeleton before detailed recursive decomposition."
     ]
   },
-  "composition_sha256": "ec643b53d56b2cdfa55946ad28d330903c414348a7ded7f67e961cc7265873b7"
+  "composition_sha256": "1fbfe3f45450851c2c737a40005e0cc82b78e98b7cac320e641f20405a454908"
 }
