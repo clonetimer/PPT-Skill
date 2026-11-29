@@ -399,7 +399,7 @@
           0.56,
           0.545,
           0.38,
-          0.02
+          0.018
         ],
         "label": "LSTM hidden states",
         "semantic_role": "query_hidden_states",
@@ -411,9 +411,9 @@
         "kind": "round_rect",
         "bbox_norm": [
           0.55,
-          0.6,
+          0.605,
           0.17,
-          0.04
+          0.035
         ],
         "label": "Entity embeddings",
         "semantic_role": "entity_embeddings",
@@ -425,9 +425,9 @@
         "kind": "round_rect",
         "bbox_norm": [
           0.75,
-          0.6,
+          0.605,
           0.18,
-          0.04
+          0.035
         ],
         "label": "Predicate / edge embeddings",
         "semantic_role": "edge_embeddings",
@@ -531,7 +531,7 @@
           0.05,
           0.06
         ],
-        "label": "⊕",
+        "label": "+",
         "semantic_role": "score_aggregation",
         "font_size": 11,
         "bold": true
@@ -1176,7 +1176,7 @@
       }
     ]
   },
-  "composition_sha256": "d5cc27273f5f28447ad3929f0d4762b01bd512cc006c4c80d9a48f3605f96ad1",
+  "composition_sha256": "8d5c77d50e33dcb079892d5410cd17616ec56f1261bc6c1c0f68295380f94f0d",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
