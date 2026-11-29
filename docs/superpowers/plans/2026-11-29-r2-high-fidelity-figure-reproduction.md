@@ -18,7 +18,7 @@
 - Every critical source mark and relation has an independent source-derived record.
 - Every visual unit, mark and relation maps to output elements.
 - The held-out PDF is downloaded in CI; do not commit the full paper or page image.
-- The VMamba figure must remain native/editable and source-matched.
+- The AlphaFold 3 figure must preserve source composition and keep meaning-bearing structures native/editable.
 - Automated visual comparison cannot set human review to approved.
 
 ## Review Focus
@@ -106,10 +106,10 @@
 
 - [ ] Add the source-analysis → visual-unit tree → topology graph → style-anchor → native rebuild → comparison workflow to SKILL.
 - [ ] Record which external methods were adopted, adapted or rejected.
-- [ ] Add CI for the R2 tests and VMamba held-out build; upload source crop, comparison board, PPTX, SVG, PDF, PNG and QA report.
+- [ ] Add CI for the R2 tests and AlphaFold 3 held-out build; upload source crop, comparison board, PPTX, SVG, PDF, PNG and QA report.
 - [ ] Verify all existing CI checks remain green.
 - [ ] Preserve the first rendered candidate and every repair as separate revision-bound evidence.
 
 ## Release boundary
 
-R2 capability upgrade is technically ready only when the new tests and existing regression suite pass, the VMamba held-out mutation tests reject missing scientific relations, and the actual PPTX/PDF/PNG have been visually inspected. The held-out case still requires user approval. Do not start the next four-example batch before that approval.
+R2 capability upgrade is technically ready only when the new tests and existing regression suite pass, the AlphaFold 3 held-out mutation tests reject missing scientific relations, and the actual PPTX/PDF/PNG have been visually inspected. The held-out case still requires user approval. Do not start the next four-example batch before that approval.
