@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clonetimer/PPT-Skill/specs/composition_plan_v2_2.schema.json",
+  "title": "R2.2 source-aligned semantic composition plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "figure_id",
+    "source",
+    "canvas",
+    "composition",
+    "composition_sha256",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.2.0"
+    },
+    "figure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "locator",
+        "source_pdf_sha256",
+        "source_crop_sha256",
+        "source_verified"
+      ],
+      "properties": {
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_pdf_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_crop_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_verified": {
+          "type": "boolean"
+        },
+        "source_image_width": {
+          "type": "integer"
+        },
+        "source_image_height": {
+          "type": "integer"
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "aspect_ratio"
+      ],
+      "properties": {
+        "aspect_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": [
+        "archetype",
+        "reading_order",
+        "panels",
+        "visual_hierarchy",
+        "negative_space_regions",
+        "alignment_rules",
+        "connector_corridors",
+        "skeleton_marks",
+        "connectors"
+      ],
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "reading_order": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "bbox_norm",
+              "purpose",
+              "primary_claim",
+              "priority",
+              "density_target",
+              "alignment_group",
+              "source_bbox_status",
+              "frame_style",
+              "title_position"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "bbox_norm": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "primary_claim": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "density_target": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "alignment_group": {
+                "type": "string"
+              },
+              "source_bbox_status": {
+                "enum": [
+                  "source_verified",
+                  "estimated_unverified",
+                  "not_applicable"
+                ]
+              },
+              "frame_style": {
+                "enum": [
+                  "solid",
+                  "none"
+                ]
+              },
+              "title_position": {
+                "enum": [
+                  "top",
+                  "bottom",
+                  "none"
+                ]
+              },
+              "source_bbox_px": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "visual_hierarchy": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "tertiary"
+          ],
+          "properties": {
+            "primary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "secondary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tertiary": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "negative_space_regions": {
+          "type": "array"
+        },
+        "alignment_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connector_corridors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skeleton_marks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "panel_id",
+              "kind",
+              "bbox_norm",
+              "label",
+              "semantic_role"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "panel_id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "rect",
+                  "round_rect",
+                  "ellipse",
+                  "diamond",
+                  "parallelogram",
+                  "trapezoid",
+                  "cube",
+                  "waveform",
+                  "matrix",
+                  "bracket",
+                  "document",
+                  "database",
+                  "brain",
+                  "robot",
+                  "image_icon",
+                  "chat_bubble",
+                  "stack",
+                  "text"
+                ]
+              },
+              "bbox_norm": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "label": {
+                "type": "string"
+              },
+              "semantic_role": {
+                "type": "string"
+              },
+              "font_size": {
+                "type": "number"
+              },
+              "bold": {
+                "type": "boolean"
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "fill": {
+                "type": "string"
+              },
+              "stroke": {
+                "type": "string"
+              },
+              "dashed": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from_panel",
+              "to_panel",
+              "kind",
+              "arrow_end",
+              "points_norm"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "from_panel": {
+                "type": "string"
+              },
+              "to_panel": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "data",
+                  "context",
+                  "control",
+                  "feedback"
+                ]
+              },
+              "arrow_end": {
+                "type": "boolean"
+              },
+              "points_norm": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "composition_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_style_anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "reviewer",
+        "review_date",
+        "evidence",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "review_date": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
