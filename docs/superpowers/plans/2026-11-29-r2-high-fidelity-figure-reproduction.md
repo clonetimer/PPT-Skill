@@ -2,7 +2,7 @@
 
 > **For agentic workers:** Execute task-by-task on the existing scientific-visual-planning branch. Use the current FigureSpec renderer and R01–R09 gate; do not create a second renderer.
 
-**Goal:** Add source-analysis, recursive visual-unit, style-anchor, topology-mapping and render-critic capabilities, then pressure-test them on VMamba Figure 2.
+**Goal:** Add source-analysis, recursive visual-unit, style-anchor, topology-mapping and render-critic capabilities, then pressure-test them on AlphaFold 3 Figure 2.
 
 **Architecture:** Reference PDF analysis → reviewed R2 contract → source-specific FigureSpec → native PPTX/SVG → LibreOffice PDF/PNG → structural/text/style critic and manual review.
 
@@ -23,11 +23,11 @@
 
 ## Review Focus
 
-- Four scan orders and their reverse/merge correspondence must not be confused.
-- Four S6 paths must remain independent; no collapsed single stream.
-- Parameter-generation inputs (Embedding, Linear Δ, Linear B/C) and recurrence equations must remain correctly connected.
-- Input and output patch identity correspondence must be preserved.
-- A missing source label, scan path, S6 stream, merge route or equation must fail.
+- Panel a's pair/single stream handoff and residual branches must remain distinct.
+- Panel b's per-token and per-atom streams must remain distinct through local/global attention.
+- Panel c's inference and training diffusion paths, shared weights, rollout and stop-gradient must remain correctly connected.
+- Panel d's axes, eight metric series, raw scatter, fine-tuning boundaries and 97% markers must be preserved from the source.
+- A missing panel, triangle operation, residual edge, conditioning path, stop-gradient, plot series or stage marker must fail.
 - A style-anchor score cannot hide a topology failure or unresolved scientific ambiguity.
 
 ---
@@ -38,7 +38,7 @@
 - Create: tools/test_figure_reproduction_r2.py
 - Modify: .github/workflows/validate-assets.yml
 
-- [x] Add baseline assertion documenting that the existing 12-glyph FigurePlan rejects the VMamba-specific cross_scan kind instead of inventing a generic box.
+- [x] Add baseline assertion documenting that the existing 12-glyph FigurePlan rejects the AlphaFold 3-specific triangle_update kind instead of inventing a generic box.
 - [ ] Add failing tests for source PDF analysis, style-anchor count, visual-unit tree validity, mark/edge mapping, direction mutations, stale reference hashes, text recall, comparison output and non-self-approval.
 - [ ] Wire the test file into CI and observe the expected RED failure before implementing the module.
 
@@ -77,23 +77,23 @@
 - [ ] Record geometry/style observations separately from semantic/topology results.
 - [ ] Always leave visual review pending; no numeric or global similarity score can auto-approve.
 
-### Task 5: Complex held-out VMamba Figure 2
+### Task 5: Complex held-out AlphaFold 3 Figure 2
 
 **Files:**
-- Create: dist/skill_tests/r2_holdout_vmamba/SOURCE.md
-- Create: dist/skill_tests/r2_holdout_vmamba/source_contract.json
-- Create: dist/skill_tests/r2_holdout_vmamba/expected_topology.json
-- Create: dist/skill_tests/r2_holdout_vmamba/source_style.json
-- Create: dist/skill_tests/r2_holdout_vmamba/figure_spec.json
-- Create: tools/build_vmamba_holdout.py
-- Create: tools/validate_vmamba_holdout.py
+- Create: dist/skill_tests/r2_holdout_af3/SOURCE.md
+- Create: dist/skill_tests/r2_holdout_af3/source_contract.json
+- Create: dist/skill_tests/r2_holdout_af3/expected_topology.json
+- Create: dist/skill_tests/r2_holdout_af3/source_style.json
+- Create: dist/skill_tests/r2_holdout_af3/figure_spec.json
+- Create: tools/build_af3_holdout.py
+- Create: tools/validate_af3_holdout.py
 
-- [ ] Pin VMamba arXiv v4, PDF page 4 / zero-based page index 3, and Figure 2 crop.
-- [ ] Inventory input/output patch grids, four scan-path glyphs and sequences, four independent S6 streams, parameter-generation inputs, recurrence equations, cross-merge routes and all critical connectors.
+- [ ] Pin the Nature version-of-record PDF, DOI 10.1038/s41586-024-07487-w, page index 2 / printed page 495, CC BY 4.0, and Figure 2 crop.
+- [ ] Inventory panels a–d, all pair/single streams, triangle operators, residual routes, diffusion conditioning and attention blocks, training/rollout paths, stop-gradient marks, plot axes/series/markers, and all critical connectors.
 - [ ] Freeze style anchors before rendering.
 - [ ] Build the source-matched FigureSpec and editable PPTX/SVG.
 - [ ] Export PDF/PNG with LibreOffice and run R01–R09 plus R2 validation.
-- [ ] Run mutations removing each scan path, S6 stream, formula/parameter input, merge path and patch correspondence; all must fail.
+- [ ] Run mutations removing each panel, triangle operator, residual edge, conditioning stream, attention block, shared-weight relation, stop-gradient, plot series or phase marker; all must fail.
 
 ### Task 6: Skill integration, CI and review packet
 
