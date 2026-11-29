@@ -127,7 +127,8 @@
       "docs/R2_2_HO33_SOURCE_ALIGNED_REFINEMENT.md",
       "docs/R2_RECONSTRUCTION_RECORD_V2.md",
       "docs/BATCH04_CANDIDATE_SELECTION_20261129.md",
-      "docs/HO33_USER_ACCEPTANCE_20261129.md"
+      "docs/HO33_USER_ACCEPTANCE_20261129.md",
+      "docs/BATCH04_SOURCE_INTAKE_20261129.md"
     ],
     "generated_outputs": [
       "dist/C01_FBG_construction_v73.pptx",
@@ -200,7 +201,8 @@
       "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_1.json",
       "dist/skill_tests/heldout_cases/R2_HO_33_source_provenance.json",
       "dist/skill_tests/heldout_cases/R2_HO_33_composition_plan_v2_2.json",
-      "dist/skill_tests/batch04/B04_source_manifest.json"
+      "dist/skill_tests/batch04/B04_source_manifest.json",
+      "dist/skill_tests/batch04/B04_source_intake_receipt.json"
     ],
     "workflows": [
       ".github/workflows/r2-heldout-ho33.yml",
