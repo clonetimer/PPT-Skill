@@ -1,0 +1,58 @@
+{
+  "schema_version": "batch04.case41-44.review.v1",
+  "date": "2026-11-29",
+  "numbering": "41-44 continue the original 40-case sequence; old B04 internal IDs retained for historical provenance",
+  "user_feedback": "41，44可以，43需要改进，42原图也不满足要求，换一个复现参照插图",
+  "cases": [
+    {
+      "case_number": 41,
+      "old_source_id": "B04-33",
+      "status": "user_visual_accepted",
+      "accepted_revision": "R1",
+      "pptx_sha256": "38fc8f94b318475bff69cab5e929567ba09f0c6fc93e733fb36db4609ee06807",
+      "png_sha256": "5410958f94c22b776a44e246cc9b762f10b442f2a6df83f83e006f3b13959e5a",
+      "freeze": true
+    },
+    {
+      "case_number": 42,
+      "old_source_id": "B04-34",
+      "status": "original_reference_rejected_replace",
+      "rejected_revision": "R1",
+      "pptx_sha256": "0e24d4d4cc64f9a0ba1c9e220d6aca8d08b5759bb082ca0071cceb7d6cface6d",
+      "png_sha256": "f0ed45b1cb2689efaaca378ed388b5b9f5490b10c0cba4dc9a90fbbef932d7cd",
+      "replacement": {
+        "candidate_id": "CASE42_TCRA_FIG1",
+        "paper_title": "A Unified Joint Approach with Topological Context Learning and Rule Augmentation for Knowledge Graph Completion",
+        "doi": "10.18653/v1/2024.findings-acl.812",
+        "source_url": "https://aclanthology.org/2024.findings-acl.812.pdf",
+        "figure": "Figure 1",
+        "page_index_zero_based": 3,
+        "source_review": "original publisher PDF page visually checked; compact source-native two-branch structure; source bytes and crop SHA256 must be retrieved before reconstruction",
+        "license_policy": "https://aclanthology.org/faq/copyright/",
+        "license": "CC BY 4.0 (ACL 2024; third-party exceptions require check)",
+        "status": "candidate_pending_user_review_and_source_intake"
+      }
+    },
+    {
+      "case_number": 43,
+      "old_source_id": "B04-35",
+      "status": "user_requested_revision",
+      "rejected_revision": "R1",
+      "pptx_sha256": "ce251253ba8e179ecf7f80ad87887579352b027011dff331e6ddbb2d6d38dbce",
+      "png_sha256": "e2129d26b73b6a96b88b181be6176b02d92e8374d246b4c5bd48fe41a5a0f30f",
+      "required": "Keep shared Self-Action, actual typed perception objects, knowledge/memory convergence, original profile/trajectory evidence, evolution fork, source-specific artwork boundaries."
+    },
+    {
+      "case_number": 44,
+      "old_source_id": "B04-36",
+      "status": "user_visual_accepted",
+      "accepted_revision": "R1",
+      "pptx_sha256": "096047af39b7152ebbd21dc090d610c7ce1cbd6057ecfec433fc110c2213f1bc",
+      "png_sha256": "325fd4465b89003ca8f51ff80309df9e1d6da427a9e2a8cf893268a33335119b",
+      "freeze": true
+    }
+  ],
+  "visual_user_accepted_count": 2,
+  "next_batch_allowed": false,
+  "evidence_boundary": "R1 PPTX and PNG hashes checked on delivered files. Human visual approval is not full Office 2016 host acceptance. This ledger does not publish the binary files or approve rejected historical composition plans."
+}

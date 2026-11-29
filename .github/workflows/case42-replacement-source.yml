@@ -1,0 +1,32 @@
+name: Case 42 replacement source intake
+
+on:
+  push:
+    branches:
+      - feature/batch04-real-figure-reproduction-20261129
+    paths:
+      - 'tools/fetch_case42_replacement.py'
+      - '.github/workflows/case42-replacement-source.yml'
+      - 'dist/skill_tests/batch04/CASE41_44_user_review_20261129.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retrieve-replacement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymupdf
+      - run: python tools/fetch_case42_replacement.py --out-dir artifacts/case42_replacement
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Case42-TCRA-Fig1-source-intake
+          path: artifacts/case42_replacement/
+          if-no-files-found: error
+          retention-days: 30
