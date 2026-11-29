@@ -32,6 +32,7 @@ jobs:
       - name: Run R2.2 composition and rendering tests
         run: |
           python tools/test_composition_plan_v2_2.py
+          python tools/test_figure_reconstruction_v2.py
       - name: Render source-aligned semantic skeleton
         run: |
           python tools/render_composition_skeleton_v2_2.py \
