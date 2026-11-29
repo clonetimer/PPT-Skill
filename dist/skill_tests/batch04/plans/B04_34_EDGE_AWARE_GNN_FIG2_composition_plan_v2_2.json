@@ -399,7 +399,7 @@
           0.56,
           0.545,
           0.38,
-          0.018
+          0.02
         ],
         "label": "LSTM hidden states",
         "semantic_role": "query_hidden_states",
@@ -616,9 +616,9 @@
         "panel_id": "retrieval",
         "kind": "text",
         "bbox_norm": [
-          0.3,
-          0.205,
-          0.09,
+          0.32,
+          0.185,
+          0.08,
           0.025
         ],
         "label": "has_genre",
@@ -630,12 +630,12 @@
         "panel_id": "retrieval",
         "kind": "text",
         "bbox_norm": [
-          0.3,
-          0.245,
-          0.105,
-          0.02
+          0.31,
+          0.255,
+          0.045,
+          0.025
         ],
-        "label": "release_year",
+        "label": "year",
         "semantic_role": "predicate_edge",
         "font_size": 8.5
       },
@@ -771,7 +771,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.6,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -785,7 +785,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.64,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -799,7 +799,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.6799999999999999,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -813,7 +813,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.72,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -827,7 +827,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.76,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -841,7 +841,7 @@
         "kind": "ellipse",
         "bbox_norm": [
           0.8,
-          0.568,
+          0.575,
           0.025,
           0.02
         ],
@@ -1176,7 +1176,7 @@
       }
     ]
   },
-  "composition_sha256": "3139e1f310c5c3d3737e1c5a4eb6cef952139929e26338ce2a553203a1d80de1",
+  "composition_sha256": "abcf7751a032232047c0dc0f04920e7ff7fd8c2edadc18c61ebe3c771c3213d7",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
