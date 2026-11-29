@@ -169,6 +169,15 @@ def validate_record(record: dict, require_ready: bool = False) -> dict:
         if record["review"]["independent_review"] != "passed" or record["review"]["user_approval"] != "approved":
             raise ReconstructionRecordError("independent review and user approval are required")
 
+    ready = (
+        not unmapped_leaves and not duplicate_element_ids and critical_recall == 1.0
+        and all(m["review_status"] == "passed" for m in mappings)
+        and all(r["status"] == "reviewed" for r in comparison["regions"])
+        and comparison["overall_status"] == "reviewed"
+        and all(record["review"][key] == "passed" for key in ["scientific_semantics","topology","source_visual_fidelity","editability","final_size_render"])
+        and record["review"]["independent_review"] == "passed"
+        and record["review"]["user_approval"] == "approved"
+    )
     return {
         "figure_id": record["figure_id"],
         "visual_units": len(units),
@@ -180,8 +189,7 @@ def validate_record(record: dict, require_ready: bool = False) -> dict:
         "unmapped_leaf_units": unmapped_leaves,
         "duplicate_figure_spec_element_ids": duplicate_element_ids,
         "render_regions": len(comparison["regions"]),
-        "ready_for_release": not unmapped_leaves and not duplicate_element_ids and critical_recall == 1.0
-            and record["review"]["user_approval"] == "approved",
+        "ready_for_release": ready,
     }
 
 
