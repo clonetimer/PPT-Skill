@@ -11,7 +11,7 @@ The four cases deliberately exercise four different scientific visual grammars. 
 
 - Main horizontal path: chest radiograph → residual feature extractor with coordinate attention → four feature scales F1–F4 → FPN lateral/top-down fusion → MFC/CSRA branches → weighted decision fusion → sigmoid → heatmap/final diagnosis.
 - Two lower insets remain separate: Conv Block and Identity Block. Their operator sequences and residual-add semantics must not be merged.
-- Hard checks: all four scales and four classifier outputs remain distinct; FPN add/upsample paths remain explicit; heatmap and diagnosis are separate outputs.
+- Hard checks: all four scales and four classifier outputs remain distinct; element-wise sum and upsampling paths remain explicit; do not relabel this stage as FPN; heatmap and diagnosis are separate outputs.
 
 ### B04-34 — Edge-Aware GNN, Figure 2
 
