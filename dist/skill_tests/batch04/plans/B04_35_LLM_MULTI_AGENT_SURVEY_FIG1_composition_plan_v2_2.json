@@ -1625,16 +1625,18 @@
     "Original illustrations are source-cropped raster assets; surrounding structure and text remain native/editable."
   ],
   "review": {
-    "status": "draft",
-    "reviewer": "Pending user review; source-geometry estimates remain unverified",
+    "status": "rejected",
+    "reviewer": "User feedback, 2026-11-29; source-aligned engineering diagnosis",
     "review_date": "2026-11-29",
     "evidence": [
       "Original PDF and publisher Figure 1 hashes frozen in B04_source_intake_receipt.json.",
       "Original figure visually inspected at 1946 × 1141 px.",
-      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction.",
+      "User rejected all four current drafts for excessive whitespace and small fonts. Frozen review artifact: GitHub Actions 46270846542 / 15313759346; ledger dist/skill_tests/batch04/B04_user_rejection_20261129.json."
     ],
     "reasons": [
-      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition.",
+      "Group planning and trajectories contain large unused gaps and lose source examples; recover source-grounded reasoning traces, modality encodings, knowledge/memory flow and evolution branches; no generic cards or dummy filler."
     ]
   }
 }

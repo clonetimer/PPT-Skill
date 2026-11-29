@@ -37,6 +37,10 @@ jobs:
           python tools/render_batch04_skeletons.py \
             --receipt artifacts/batch04/B04_source_intake_receipt.json \
             --out-dir artifacts/batch04_review
+      - name: Audit actual native typography and source-relative rendered detail
+        run: |
+          python tools/test_batch04_rendered_quality.py
+          python tools/audit_batch04_rendered_quality.py --review-dir artifacts/batch04_review
       - name: Include source intake receipt and selection report
         run: |
           cp artifacts/batch04/B04_source_intake_receipt.json artifacts/batch04_review/

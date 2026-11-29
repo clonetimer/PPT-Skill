@@ -29,11 +29,15 @@ class Batch04CompositionPlanTests(unittest.TestCase):
         for path in PLAN_FILES.values():
             self.assertTrue(path.is_file(), path)
 
-    def test_each_plan_passes_r2_2_schema_and_remains_draft(self):
+    def test_each_plan_passes_r2_2_schema_and_remains_review_only(self):
+        rejected = json.loads((PLANS.parent / "B04_user_rejection_20261129.json").read_text(encoding="utf-8"))
+        frozen = {c["case_id"]: c["composition_sha256"] for c in rejected["cases"]}
         for case_id, path in PLAN_FILES.items():
             plan = json.loads(path.read_text(encoding="utf-8"))
             result = validate_plan(plan)
-            self.assertEqual(result["status"], "draft")
+            self.assertIn(result["status"], ("draft", "rejected"))
+            if plan["composition_sha256"] == frozen[case_id]:
+                self.assertEqual(result["status"], "rejected")
             self.assertFalse(result["drawing_allowed"])
             self.assertGreater(result["semantic_marks"], 5)
             self.assertGreater(result["connectors"], 3)

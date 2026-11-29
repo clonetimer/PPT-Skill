@@ -106,7 +106,7 @@ def main() -> int:
     summary = {
         "schema_version": "batch04-composition-review.v1",
         "batch_id": "B04",
-        "status": "draft_skeletons_ready_for_user_review",
+        "status": ("rejected_baseline_diagnostic_only" if any(c["review_status"] == "rejected" for c in results) else "draft_skeletons_pending_visual_qa"),
         "all_source_pdf_hashes_verified": True,
         "all_source_crop_hashes_verified": True,
         "production_drawing_allowed": False,
@@ -117,8 +117,9 @@ def main() -> int:
     )
     (args.out_dir / "REVIEW_STATUS.md").write_text(
         "# B04 composition skeleton review\n\n"
-        "These are source-aligned low-detail composition skeletons, not final reproductions. "
-        "All four plans remain draft. Review the whole-figure layout, information density, "
+        "These are source-aligned low-detail composition skeletons, not final reproductions. " +
+        ("This package contains a user-rejected baseline; it is diagnostic only. " if any(c["review_status"] == "rejected" for c in results) else "Plans remain review-only. ") +
+        "Review the whole-figure layout, information density, "
         "scientific grouping and major topology before detailed decomposition. "
         "The original source PDFs and figure crops are included with their hashes. "
         "No production drawing is authorized by this artifact.\n",

@@ -1616,16 +1616,18 @@
     "Use restrained blue, green, yellow and red node semantics; keep quantitative data distinct from mechanism diagrams."
   ],
   "review": {
-    "status": "draft",
-    "reviewer": "Pending user review; source-geometry estimates remain unverified",
+    "status": "rejected",
+    "reviewer": "User feedback, 2026-11-29; source-aligned engineering diagnosis",
     "review_date": "2026-11-29",
     "evidence": [
       "Original PDF and publisher Figure 1 hashes frozen in B04_source_intake_receipt.json.",
       "Original figure visually inspected at 2010 × 824 px; two-panel framework and quantitative uncertainty plot preserved.",
-      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction.",
+      "User rejected all four current drafts for excessive whitespace and small fonts. Frozen review artifact: GitHub Actions 46270846542 / 15313759346; ledger dist/skill_tests/batch04/B04_user_rejection_20261129.json."
     ],
     "reasons": [
-      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition.",
+      "Restore dense source-specific design/testbed/history/usage and physics/DNN/Bayesian visual symbols; compact deployment/outcomes column and expand native hybrid cell and legend. Preserve actual forecast plot aspect and data."
     ]
   }
 }

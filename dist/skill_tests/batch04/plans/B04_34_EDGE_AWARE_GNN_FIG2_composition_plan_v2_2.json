@@ -4255,16 +4255,18 @@
     "Answer prediction has two inputs, a plus/aggregation operator and a relevant-score vector."
   ],
   "review": {
-    "status": "draft",
-    "reviewer": "Pending user review; source-geometry estimates remain unverified",
+    "status": "rejected",
+    "reviewer": "User feedback, 2026-11-29; source-aligned engineering diagnosis",
     "review_date": "2026-11-29",
     "evidence": [
       "Original PDF and source page-crop hashes frozen in B04_source_intake_receipt.json.",
       "Original Figure 2 inspected at 2168 × 1492 px.",
-      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction.",
+      "User rejected all four current drafts for excessive whitespace and small fonts. Frozen review artifact: GitHub Actions 46270846542 / 15313759346; ledger dist/skill_tests/batch04/B04_user_rejection_20261129.json."
     ],
     "reasons": [
-      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition."
+      "Panel and internal positions are first-pass estimates; awaiting user approval before detailed decomposition.",
+      "The retrieval background graph and typed node/edge state representations remain simplified; enlarge graph and relation labels without crossings and preserve actual source topology."
     ]
   }
 }

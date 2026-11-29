@@ -2317,16 +2317,18 @@
     "Heat map is enclosed in a dashed blue region; diagnosis results remain separate."
   ],
   "review": {
-    "status": "draft",
-    "reviewer": "Pending user review; source-geometry estimates remain unverified",
+    "status": "rejected",
+    "reviewer": "User feedback, 2026-11-29; source-aligned engineering diagnosis",
     "review_date": "2026-11-29",
     "evidence": [
       "Source PDF and publisher Figure 2 hashes frozen in B04_source_intake_receipt.json.",
       "Original publisher figure visually inspected at 1772 × 973 px.",
-      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction."
+      "Revised against actual source and e253200a rendered comparison; major source-specific operator and graph structure restored. This remains a composition draft, not independently verified detailed reconstruction.",
+      "User rejected all four current drafts for excessive whitespace and small fonts. Frozen review artifact: GitHub Actions 46270846542 / 15313759346; ledger dist/skill_tests/batch04/B04_user_rejection_20261129.json."
     ],
     "reasons": [
-      "Panel and internal element coordinates are first-pass estimates; detailed decomposition is blocked until whole-figure composition approval."
+      "Panel and internal element coordinates are first-pass estimates; detailed decomposition is blocked until whole-figure composition approval.",
+      "Large group backgrounds do not add information; lower operator chains compress distinct operators into text; restore separated Conv/BN/ReLU geometry and stronger stage/fusion labels."
     ]
   }
 }
