@@ -123,7 +123,9 @@
         "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/4734179",
         "pdf_url": "https://downloads.hindawi.com/journals/cin/2022/4734179.pdf",
         "license": "Creative Commons Attribution (version not stated in the publisher PDF)",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        "license_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/4734179",
+        "license_evidence_url": "https://downloads.hindawi.com/journals/cin/2022/4734179.pdf",
+        "license_version_verified": false
       },
       "figure": {
         "number": 2,
@@ -175,7 +177,8 @@
         "publisher_url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2839228",
         "pdf_url": "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2839228/liu_2025_oi_250938_1758037398.61133.pdf",
         "license": "CC BY",
-        "license_url": "https://jamanetwork.com/pages/cc-by-license-permissions/"
+        "license_url": "https://jamanetwork.com/pages/cc-by-license-permissions/",
+        "license_version_verified": false
       },
       "figure": {
         "number": 1,
