@@ -166,7 +166,7 @@
         ],
         "label": "Retrieved Gc",
         "semantic_role": "retrieved_subgraph",
-        "font_size": 8,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -181,7 +181,7 @@
         ],
         "label": "Peter\nViertel",
         "semantic_role": "entity_node",
-        "font_size": 7.3,
+        "font_size": 8.5,
         "fill": "#F6D27C"
       },
       {
@@ -196,7 +196,7 @@
         ],
         "label": "Decision\nBefore Dawn",
         "semantic_role": "entity_node",
-        "font_size": 6.9,
+        "font_size": 8.5,
         "fill": "#E6E6E6"
       },
       {
@@ -211,7 +211,7 @@
         ],
         "label": "German",
         "semantic_role": "answer_entity",
-        "font_size": 7.3,
+        "font_size": 8.5,
         "fill": "#E65C55"
       },
       {
@@ -226,7 +226,7 @@
         ],
         "label": "Saboteur",
         "semantic_role": "entity_node",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#E6E6E6"
       },
       {
@@ -241,7 +241,7 @@
         ],
         "label": "Thriller",
         "semantic_role": "entity_node",
-        "font_size": 6.8,
+        "font_size": 8.5,
         "fill": "#E6E6E6"
       },
       {
@@ -256,7 +256,7 @@
         ],
         "label": "written_by",
         "semantic_role": "predicate_edge",
-        "font_size": 6.4
+        "font_size": 8.5
       },
       {
         "id": "in_language",
@@ -270,7 +270,7 @@
         ],
         "label": "in_language",
         "semantic_role": "predicate_edge",
-        "font_size": 6.4
+        "font_size": 8.5
       },
       {
         "id": "retrieval_caption",
@@ -284,7 +284,7 @@
         ],
         "label": "Candidate entities and relations from knowledge base",
         "semantic_role": "retrieval_context",
-        "font_size": 7.2
+        "font_size": 8.5
       },
       {
         "id": "gq_question",
@@ -298,7 +298,7 @@
         ],
         "label": "Normalized question → query representation",
         "semantic_role": "query_text",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "fill": "#FFF7E9"
       },
       {
@@ -313,7 +313,7 @@
         ],
         "label": "q",
         "semantic_role": "query_node",
-        "font_size": 8,
+        "font_size": 8.5,
         "fill": "#F5A623"
       },
       {
@@ -328,7 +328,7 @@
         ],
         "label": "Peter\nViertel",
         "semantic_role": "topic_entity",
-        "font_size": 6.9,
+        "font_size": 8.5,
         "fill": "#F6D27C"
       },
       {
@@ -343,7 +343,7 @@
         ],
         "label": "written_by",
         "semantic_role": "query_relation",
-        "font_size": 6.7,
+        "font_size": 8.5,
         "fill": "#E7E7E7"
       },
       {
@@ -358,7 +358,7 @@
         ],
         "label": "Query graph Gq: query node + topic entity + predicate",
         "semantic_role": "query_graph_semantics",
-        "font_size": 6.9,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -373,7 +373,7 @@
         ],
         "label": "Question token sequence",
         "semantic_role": "question_tokens",
-        "font_size": 7.8,
+        "font_size": 8.5,
         "fill": "#F3F3F3"
       },
       {
@@ -403,7 +403,7 @@
         ],
         "label": "Hidden states / query vector",
         "semantic_role": "query_hidden_states",
-        "font_size": 7.3
+        "font_size": 8.5
       },
       {
         "id": "entity_emb",
@@ -417,7 +417,7 @@
         ],
         "label": "Entity embeddings",
         "semantic_role": "entity_embeddings",
-        "font_size": 6.9
+        "font_size": 8.5
       },
       {
         "id": "edge_emb",
@@ -431,7 +431,7 @@
         ],
         "label": "Predicate / edge embeddings",
         "semantic_role": "edge_embeddings",
-        "font_size": 6.7
+        "font_size": 8.5
       },
       {
         "id": "hop0",
@@ -443,9 +443,9 @@
           0.115,
           0.2
         ],
-        "label": "0-hop\nInitial\nsubgraph",
+        "label": "",
         "semantic_role": "hop_state",
-        "font_size": 8,
+        "font_size": 8.5,
         "fill": "#F3F3F3"
       },
       {
@@ -458,9 +458,9 @@
           0.13,
           0.2
         ],
-        "label": "(L−1)-hop\nUpdated\nsubgraph",
+        "label": "",
         "semantic_role": "hop_state",
-        "font_size": 8,
+        "font_size": 8.5,
         "fill": "#F3F3F3"
       },
       {
@@ -473,9 +473,9 @@
           0.105,
           0.17
         ],
-        "label": "L-hop\nFinal\nsubgraph",
+        "label": "",
         "semantic_role": "hop_state",
-        "font_size": 8,
+        "font_size": 8.5,
         "fill": "#F6E0C7"
       },
       {
@@ -490,7 +490,7 @@
         ],
         "label": "Time / message-passing depth →",
         "semantic_role": "hop_time_axis",
-        "font_size": 7.6,
+        "font_size": 8.5,
         "bold": true
       },
       {
@@ -505,7 +505,7 @@
         ],
         "label": "Final candidate entity representations",
         "semantic_role": "candidate_vectors",
-        "font_size": 7.6
+        "font_size": 8.5
       },
       {
         "id": "query_vector",
@@ -519,7 +519,7 @@
         ],
         "label": "Query vector",
         "semantic_role": "query_vector",
-        "font_size": 7.2
+        "font_size": 8.5
       },
       {
         "id": "score_sum",
@@ -548,8 +548,306 @@
         ],
         "label": "Relevant score",
         "semantic_role": "answer_score",
-        "font_size": 7.5,
+        "font_size": 8.5,
         "fill": "#F4E2C5"
+      },
+      {
+        "id": "hop0_title",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.055,
+          0.625,
+          0.1,
+          0.035
+        ],
+        "label": "0-hop",
+        "semantic_role": "hop_state_label",
+        "font_size": 9,
+        "bold": true
+      },
+      {
+        "id": "hopmid_title",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.2,
+          0.7,
+          0.11,
+          0.035
+        ],
+        "label": "(L−1)-hop",
+        "semantic_role": "hop_state_label",
+        "font_size": 9,
+        "bold": true
+      },
+      {
+        "id": "hopfinal_title",
+        "panel_id": "multi_hop",
+        "kind": "text",
+        "bbox_norm": [
+          0.355,
+          0.78,
+          0.095,
+          0.035
+        ],
+        "label": "L-hop",
+        "semantic_role": "hop_state_label",
+        "font_size": 9,
+        "bold": true
+      },
+      {
+        "id": "year1951",
+        "panel_id": "retrieval",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.355,
+          0.27,
+          0.075,
+          0.055
+        ],
+        "label": "1951",
+        "semantic_role": "year_entity",
+        "font_size": 8.5,
+        "fill": "#E6E6E6"
+      },
+      {
+        "id": "has_genre",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.3,
+          0.205,
+          0.09,
+          0.025
+        ],
+        "label": "has_genre",
+        "semantic_role": "predicate_edge",
+        "font_size": 8
+      },
+      {
+        "id": "release_year",
+        "panel_id": "retrieval",
+        "kind": "text",
+        "bbox_norm": [
+          0.31,
+          0.34,
+          0.09,
+          0.025
+        ],
+        "label": "release_year",
+        "semantic_role": "predicate_edge",
+        "font_size": 8
+      },
+      {
+        "id": "h0_node1",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.07,
+          0.7,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#BFC4CA"
+      },
+      {
+        "id": "h0_node2",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.115,
+          0.7,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#BFC4CA"
+      },
+      {
+        "id": "h0_node3",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.09,
+          0.75,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#BFC4CA"
+      },
+      {
+        "id": "h1_node1",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.215,
+          0.77,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#BFC4CA"
+      },
+      {
+        "id": "h1_node2",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.265,
+          0.77,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#BFC4CA"
+      },
+      {
+        "id": "h1_node3",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.24,
+          0.82,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#F2C98C"
+      },
+      {
+        "id": "hL_node1",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.37,
+          0.83,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#E6A15A"
+      },
+      {
+        "id": "hL_node2",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.405,
+          0.83,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#E6A15A"
+      },
+      {
+        "id": "hL_node3",
+        "panel_id": "multi_hop",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.385,
+          0.88,
+          0.025,
+          0.03
+        ],
+        "label": "",
+        "semantic_role": "graph_entity_node",
+        "fill": "#E6A15A"
+      },
+      {
+        "id": "hidden1",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.6,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
+      },
+      {
+        "id": "hidden2",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.64,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
+      },
+      {
+        "id": "hidden3",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.68,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
+      },
+      {
+        "id": "hidden4",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.72,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
+      },
+      {
+        "id": "hidden5",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.76,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
+      },
+      {
+        "id": "hidden6",
+        "panel_id": "encoder",
+        "kind": "ellipse",
+        "bbox_norm": [
+          0.8,
+          0.55,
+          0.025,
+          0.025
+        ],
+        "label": "",
+        "semantic_role": "lstm_hidden_state",
+        "fill": "#EAAE88"
       }
     ],
     "connectors": [
@@ -807,10 +1105,78 @@
             0.885
           ]
         ]
+      },
+      {
+        "id": "hop0_internal1",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.095,
+            0.715
+          ],
+          [
+            0.127,
+            0.715
+          ]
+        ]
+      },
+      {
+        "id": "hop0_internal2",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.095,
+            0.715
+          ],
+          [
+            0.102,
+            0.765
+          ]
+        ]
+      },
+      {
+        "id": "hop1_internal1",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.24,
+            0.785
+          ],
+          [
+            0.278,
+            0.785
+          ]
+        ]
+      },
+      {
+        "id": "hopL_internal1",
+        "from_panel": "multi_hop",
+        "to_panel": "multi_hop",
+        "kind": "data",
+        "arrow_end": false,
+        "points_norm": [
+          [
+            0.395,
+            0.845
+          ],
+          [
+            0.414,
+            0.845
+          ]
+        ]
       }
     ]
   },
-  "composition_sha256": "9a36ae6a716df6d954d0fe27644d4940c16c286481c43661c56d3f42ee5bf728",
+  "composition_sha256": "1c70b5d6c692c5c27358eb3b50f1d9a61fc7fd1804f58b1e4cb93f1a65078158",
   "source_style_anchors": [
     "Five source-framed regions in an asymmetrical two-column layout.",
     "Entity nodes are gray ellipses, query node orange, answer entity warm red/orange.",
