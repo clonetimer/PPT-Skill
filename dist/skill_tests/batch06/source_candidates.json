@@ -18,7 +18,8 @@
       ],
       "alternate_figure": "https://raw.githubusercontent.com/Thinklab-SJTU/Crossformer/master/pic/TSA.PNG",
       "crop": null,
-      "why": "2D vector array, cross-time/cross-dimension stage, dense all-to-all attention versus gather/distribute routers. Fully semantic grid and edge reconstruction."
+      "why": "2D vector array, cross-time/cross-dimension stage, dense all-to-all attention versus gather/distribute routers. Fully semantic grid and edge reconstruction.",
+      "source_limit": "OpenReview PDF HTTP 403; author repository's exact TSA.PNG is available and hashed. Paper figure number confirmed from paper text. Review-only until PDF obtained."
     },
     {
       "case_number": 50,
@@ -28,13 +29,14 @@
       "figure": "Figure 1(b,c)",
       "page": 2,
       "urls": [
+        "https://arxiv.org/pdf/2108.06040v2",
         "https://openreview.net/pdf/ffcc80a2c7056b0648c91f5f334d20815e2e209e.pdf"
       ],
       "crop": [
         0.403,
-        0.1,
+        0.106,
         0.899,
-        0.251
+        0.256
       ],
       "why": "Explicitly select only (b,c) layered r-digraph and recursive encoding; exclude photo-containing (a) at selection, not during redraw. Preserve colored/reverse relations and overlapping subgraphs."
     },
