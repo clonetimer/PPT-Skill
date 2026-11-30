@@ -1,0 +1,85 @@
+{
+  "schema_version": "batch11.r5_source_fidelity_repair.v1",
+  "date": "2026-11-30",
+  "status": "R5_RENDERED_PENDING_USER_REVIEW",
+  "parent_commit": "157edbfdc2c61d11cf97157a851efca2526f159d",
+  "method": "Source PDF vector geometry converted to native DrawingML path shapes; selected safe ordinary spans reconstituted as editable text; math/fragmented labels as editable vector outlines; original raster-only elements retained locally. Not original semantic reconstruction or pixel-perfect duplication.",
+  "delivery": {
+    "filename": "PPT-Skill_Cases69-72_R5_review.zip",
+    "sha256": "194a20112271cae847f7baf4d376a2ed14334f9574f5152f34785e9a2d56229b",
+    "distribution": "Conversation artifact only; actual native PPTX files, actual PDF/PNG exports, source-vs-render and R4/R5 comparisons, build_r5.py, package_r5.py, geometry_audit.json and audit_final.json. Source PDF inputs from previous B11-source-review.zip."
+  },
+  "cases": [
+    {
+      "case": 69,
+      "revision": "R5",
+      "slides": 4,
+      "native_geometry_paths": 556,
+      "editable_source_text_runs": 37,
+      "source_glyph_outline_shapes": 177,
+      "picture_objects": 0,
+      "min_editable_label_pt": 17.9,
+      "pptx_sha256": "b1d0934f0aabb596b409cd6a5377e9a20ec7e57e81008281e0e6d6f5688bd305",
+      "pdf_sha256": "fece839cab998bd84cc35512e06acb26d027c4726932e67ded2f2f1c30f424af",
+      "mechanism": "Source Figs.2–5 separated, black/white main architecture and original path/arrow geometry.",
+      "out_of_bounds": [],
+      "actual_compatible_render": true,
+      "user_review": "pending"
+    },
+    {
+      "case": 70,
+      "revision": "R5",
+      "slides": 5,
+      "native_geometry_paths": 704,
+      "editable_source_text_runs": 82,
+      "source_glyph_outline_shapes": 883,
+      "picture_objects": 10,
+      "min_editable_label_pt": 8.67,
+      "pptx_sha256": "2ddafc65c66e538eef50a9059468edbd4d7233845069419e0217a53316681faf",
+      "pdf_sha256": "9f115df325e5ee8c23920511b932030f94b6a19e25c958e2b7f1fd4e94ab1de3",
+      "mechanism": "Fig.2 full source panel and Step1–4 detail panels. Source palette, hierarchy operations and geometric embedding constraints restored from native vector geometry. Original raster-only pictograms retained; repeated instances counted.",
+      "out_of_bounds": [],
+      "actual_compatible_render": true,
+      "user_review": "pending"
+    },
+    {
+      "case": 71,
+      "revision": "R5",
+      "slides": 3,
+      "native_geometry_paths": 886,
+      "editable_source_text_runs": 48,
+      "source_glyph_outline_shapes": 124,
+      "picture_objects": 0,
+      "min_editable_label_pt": 10.59,
+      "pptx_sha256": "23359363e533cacf9796ca90583b7db0d7dbbd55ef0dd2fa725827e5341b9ed6",
+      "pdf_sha256": "4c63cc13e193704b643ef65b5d9758587155d494529d8f12c89dc66bf5a019ab",
+      "mechanism": "Fig.2 complete overview and panels (a),(b); source path directions, neighbor conditioning and shifted windows.",
+      "out_of_bounds": [],
+      "actual_compatible_render": true,
+      "user_review": "pending"
+    },
+    {
+      "case": 72,
+      "revision": "R5",
+      "slides": 5,
+      "native_geometry_paths": 1332,
+      "editable_source_text_runs": 74,
+      "source_glyph_outline_shapes": 56,
+      "picture_objects": 41,
+      "min_editable_label_pt": 10.75,
+      "pptx_sha256": "1679f595ceaae44edb17998fbfa59d8d81cb154f51a217af59d1dd68ffd6c111",
+      "pdf_sha256": "a7fadad056e3b49fd707092a8df2390c58e7e9d1ad0ded7066c075c3708a171a",
+      "mechanism": "Figs.1,15,16 full source regions with Fig.1 details; retain original raster-only field thumbnails and gradient elements, including repetitions across detail pages, not generated data.",
+      "out_of_bounds": [],
+      "actual_compatible_render": true,
+      "user_review": "pending"
+    }
+  ],
+  "limitations": [
+    "Original source colors and topology reconstructed from extracted path geometry, not a proof of source scientific completeness or independent correctness.",
+    "Some source text is vector outlines, not directly editable as text; fallback font changes and source-density labels below 12 pt remain. Detail panels may cut external interfaces, so use full-source overview for full relationships.",
+    "Original raster-only elements retained for cases 70 and 72; no full-figure bitmap. Counts include repeated instances in details. Not all graphics are native vectors.",
+    "Three full-source crossing-boundary paths (69 Fig3,70 Fig2,71 Fig2) were skipped by the containment filter; no independent completeness proof. Detailed boundary omissions are recorded in the local geometry audit.",
+    "No projection/print actual-size test, Office 2016 native-host verification, or independent scientific review. Case42 separate carryover. No main merge."
+  ]
+}

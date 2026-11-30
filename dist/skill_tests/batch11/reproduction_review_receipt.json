@@ -1,6 +1,6 @@
 {
   "schema_version": "batch11.visual_review.v1",
-  "status": "R4_RENDERED_AWAITING_USER_REVIEW",
+  "status": "R4_REJECTED_ALL_FOUR_R5_SOURCE_FIDELITY_REPAIR_REQUESTED",
   "date": "2026-11-30",
   "source_intake_run": 46420327043,
   "source_intake_artifact": 15378149582,
@@ -82,7 +82,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "rejected_revision_required",
+      "freeze": false
     },
     {
       "case": 70,
@@ -116,7 +117,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "rejected_revision_required",
+      "freeze": false
     },
     {
       "case": 71,
@@ -150,7 +152,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "rejected_revision_required",
+      "freeze": false
     },
     {
       "case": 72,
@@ -206,7 +209,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "rejected_revision_required",
+      "freeze": false
     }
   ],
   "limitations": [
@@ -215,5 +219,10 @@
     "Local hierarchy edits, tensor/field glyphs and boundary input features condensed and schematic. No numerical fidelity or complete source equivalence claimed.",
     "Historical case42 replacement reconstruction remains separate.",
     "No main merge."
-  ]
+  ],
+  "user_feedback": {
+    "date": "2026-11-30",
+    "quote": "69，70例的颜色不对，又变成浅色蓝/绿色了；第69例，图(a)的箭头指向与参考图不同，需要调整；第70例，复现图简化了很多图形表示和箭头，导致丢失了语义，需要调整；第71例，图(a)有些箭头方向不对，图(b)的箭头方向也不对，需要调整；第72例，复现图简化了很多图形表示和箭头，导致丢失了语义。而且模块比较拥挤，需要调整",
+    "scope": "All four R4 candidates require repair. No approval inferred."
+  }
 }

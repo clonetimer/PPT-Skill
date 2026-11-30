@@ -1,0 +1,10 @@
+# B11 R5 source fidelity repair (not yet user accepted)
+
+All four R4 candidates were rejected for source palette changes, direction errors, loss of semantic glyphs and links, and overcrowding. R5 prioritizes source fidelity over manually condensed redraw. Full source regions and supplemental detail slides are rendered separately, rather than forcing all panels into one slide. Source PDF paths become native DrawingML custom shapes; safe ordinary text spans remain native text, and math/fragmented spans retain vector outlines. Some source raster-only pictograms/heatmaps/gradient patches are retained in cases 70 and 72. No whole-figure raster is embedded. The user has not authorized a new universal acceptance of source-vector conversion as original illustration skill.
+
+Candidate lessons (to be confirmed after visual review):
+- 69/70: color is source-specific semantic information. Monochrome source architecture remains monochrome; vivid distinct cluster colors do not get substituted by a generic pale palette.
+- 69/71: preserve source edge endpoints, arrows, direction and branch/merge geometry. Extracted path fidelity is a reference scaffold rather than proof of independent scientific correctness.
+- 70/72: avoid abstraction that deletes actual graph mechanisms, repeated operators, typed edges, legends and constraints. Use original source hierarchy and separate full-source-region detail pages when the fixed canvas would cause overcrowding.
+- Tradeoffs: source-derived font sizes may fall below 12 pt, math/fragmented source glyphs can be outlines instead of editable text, detail crops can omit external interfaces, and source raster-only elements may be retained as explicitly disclosed exceptions. Keep source reconstruction separate from independent semantic redraw and transferable original-illustration ability.
+- Technical receipt records actual files and rendered outputs. The archive contains the scripts and granular boundary omissions; it is supplied in conversation, not committed here. Four R5 candidates await user approval; no new cohort or main merge.
