@@ -1,0 +1,100 @@
+{
+  "status": "R2_DELIVERED_AWAITING_USER_VISUAL_REVIEW",
+  "source_intake": {
+    "run_id": 46356089123,
+    "conclusion": "success",
+    "artifact_id": 15348227871,
+    "source_crops": "inspected locally"
+  },
+  "delivery": {
+    "filename": "PPT-Skill_Cases53-56_R2_review.zip",
+    "sha256": "3f11e92dfdc71c555cdf78f2c8ceabcc6b6c2082e00cef9fc45ba20ecd6a7722",
+    "distribution": "conversation attachment only; not committed to public repository"
+  },
+  "cases": [
+    {
+      "case": 53,
+      "native_objects": 282,
+      "pptx_sha256": "6cf9d3a42a6035f9c1258c44e75aa237f256b26a6c3e6db63be68602d9903390",
+      "render_png_sha256": "5d924ba5d4a3d05b57abcd4f963c0164f7747d7f751e18b25d7d3779da60839b",
+      "source_pdf_sha256": "79580118987a028db9c83c9bfedbc5b8bc126d40c357bf0284dcf044299db5b5",
+      "source_crop_sha256": "a6d1eca0652861dd49c2e8803752962bd95538994c63da9fd9e25e94fdfd1e40",
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "min_explicit_font_pt": 10.5,
+      "render_host": "LibreOffice 25.2.3.2",
+      "user_review": "pending"
+    },
+    {
+      "case": 54,
+      "native_objects": 266,
+      "pptx_sha256": "508a91defee1be52814e7056721f6a49a6376830f1e5930a0b66f02b200175f8",
+      "render_png_sha256": "7a8fb4e39b9f8f3d992a17ca2d87eb1523e00ca7c036216cc77a42f51bedf27d",
+      "source_pdf_sha256": "f6681efd1f690e08bff14a9ffd5ca174c35298fd01c83bfa116ac9f022ee7d52",
+      "source_crop_sha256": "e8b651401be788d963627bd59c8c3661826518ec0a786080b10800c977f3d86d",
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "min_explicit_font_pt": 10.5,
+      "render_host": "LibreOffice 25.2.3.2",
+      "user_review": "pending"
+    },
+    {
+      "case": 55,
+      "native_objects": 177,
+      "pptx_sha256": "8093f10651b90cce7d1e66a7c7b803c3033f2c7287f986e7b6137c0c2ee3b2c7",
+      "render_png_sha256": "152df4fec9adc3c9f60938536e731b8f2989d78af3301cddb3b9a57de9130689",
+      "source_pdf_sha256": "c88093cd95417a12b8c7166ecc1132c9b52d077a4f73f84e7100e25722902b98",
+      "source_crop_sha256": "3dd2016582c59c32218f48b444c56d06dfe4c2e4717207783f82057468db3f52",
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "min_explicit_font_pt": 10.5,
+      "render_host": "LibreOffice 25.2.3.2",
+      "user_review": "pending"
+    },
+    {
+      "case": 56,
+      "native_objects": 310,
+      "pptx_sha256": "a2dd650a9ec1cc8cb5d3d10099866ce13597da47b5cd056c07eb29de2cb187e5",
+      "render_png_sha256": "08a9e900d0ec77fc936480c352a0cb73b3b14b1ef316c7ee1bea1c78ac6bc65f",
+      "source_pdf_sha256": "54ee248315a978a87f4739d1407896b7d86088d45e0bf8806de294a43a4bc6d9",
+      "source_crop_sha256": "0ebd77d1209f7264cdfcd07cbc0db0e3c194e2ec1511a07731894f6d9ec6f135",
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "min_explicit_font_pt": 10.5,
+      "render_host": "LibreOffice 25.2.3.2",
+      "user_review": "pending"
+    }
+  ],
+  "bounded_variation": {
+    "case": 54,
+    "mask_sets": [
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "assertions": "retained nodes equal original minus masked nodes; every retained edge endpoint exists",
+    "status": "PASS",
+    "scope": "schematic subgraph pruning, not independent numerical attention or full architecture generalization"
+  },
+  "limitations": [
+    "Manual semantic reproduction; independent scientific topology and formula audit incomplete",
+    "Case 55 uses a taller canvas than source; Case 56 reorganizes equations",
+    "Case 54 matrix colors are qualitative schematic encodings",
+    "Office 2016 actual host not verified",
+    "Case 42 replacement reproduction remains an independent open carryover",
+    "R2 files and scripts delivered locally; only receipt tracked here"
+  ]
+}
