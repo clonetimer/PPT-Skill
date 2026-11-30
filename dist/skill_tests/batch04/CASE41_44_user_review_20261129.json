@@ -16,7 +16,7 @@
     {
       "case_number": 42,
       "old_source_id": "B04-34",
-      "status": "original_reference_rejected_replace",
+      "status": "replacement_reference_user_accepted_reconstruction_pending",
       "rejected_revision": "R1",
       "pptx_sha256": "0e24d4d4cc64f9a0ba1c9e220d6aca8d08b5759bb082ca0071cceb7d6cface6d",
       "png_sha256": "f0ed45b1cb2689efaaca378ed388b5b9f5490b10c0cba4dc9a90fbbef932d7cd",
@@ -27,10 +27,10 @@
         "source_url": "https://aclanthology.org/2024.findings-acl.812.pdf",
         "figure": "Figure 1",
         "page_index_zero_based": 3,
-        "source_review": "Publisher PDF and exact Figure 1 crop retrieved, hashed, and visually inspected; selected as replacement reference candidate, awaiting user review; no reconstruction accepted.",
+        "source_review": "Publisher PDF and exact Figure 1 crop retrieved, hashed and visually inspected; user accepted this replacement reference. No replacement reconstruction or final PPTX has been reviewed.",
         "license_policy": "https://aclanthology.org/faq/copyright/",
         "license": "CC BY 4.0 (ACL 2024; third-party exceptions require check)",
-        "status": "source_retrieved_and_crop_visually_confirmed_pending_user_reference_review",
+        "status": "user_reference_accepted",
         "source_pdf_sha256": "574de7d31e74e26521bd4e5354c4ca426393581d398c2e3501956392ebb4e2c8",
         "source_crop_sha256": "1f8964be495f17d1c821fdd1f8f02c538e57fb56883ea71f0912ed0a7d79b962",
         "source_crop_dimensions": [
@@ -38,13 +38,14 @@
           1163
         ],
         "source_intake_workflow": 46283474330,
-        "source_intake_artifact": 15318734084
+        "source_intake_artifact": 15318734084,
+        "user_acceptance_date": "2026-11-30"
       }
     },
     {
       "case_number": 43,
       "old_source_id": "B04-35",
-      "status": "r2_local_review_candidate",
+      "status": "user_visual_accepted",
       "rejected_revision": "R1",
       "pptx_sha256": "ce251253ba8e179ecf7f80ad87887579352b027011dff331e6ddbb2d6d38dbce",
       "png_sha256": "e2129d26b73b6a96b88b181be6176b02d92e8374d246b4c5bd48fe41a5a0f30f",
@@ -59,10 +60,15 @@
         "runs_under_12pt": 14,
         "out_of_canvas_ids": [],
         "render_host": "LibreOffice Impress PDF/PNG",
-        "review_status": "pending_user_visual_review",
+        "review_status": "user_visual_accepted",
         "artifacts": "Local review deliverables; hashes are not evidence of GitHub binary upload or Office 2016 validation.",
-        "limits": "Source icon contours are editable freeforms rather than semantic components; five localized artwork crops remain raster. Local source and render reviewed; no final fidelity PASS asserted."
-      }
+        "limits": "Source icon contours are editable freeforms rather than semantic components; five localized artwork crops remain raster. Local source and render reviewed; no final fidelity PASS asserted.",
+        "user_acceptance_date": "2026-11-30"
+      },
+      "accepted_revision": "R2",
+      "freeze": true,
+      "accepted_pptx_sha256": "27e18468680a3d511b81c7c6e97ea32be5fab77a70f3ed5e0c1dbd5ec21297b3",
+      "accepted_png_sha256": "2828d9b5781cff1b373e32a3914b97c2f61f2245391b0b5766de80c796f03e28"
     },
     {
       "case_number": 44,
@@ -74,7 +80,16 @@
       "freeze": true
     }
   ],
-  "visual_user_accepted_count": 2,
+  "visual_user_accepted_count": 3,
   "next_batch_allowed": false,
-  "evidence_boundary": "R1 PPTX and PNG hashes checked on delivered files. Human visual approval is not full Office 2016 host acceptance. This ledger does not publish the binary files or approve rejected historical composition plans."
+  "evidence_boundary": "Visual acceptance is distinct from final scientific/reproduction acceptance and Office 2016 host verification. Case 42 replacement reference only. Preserve all previous source hashes, failed compositions and accepted binary hashes. No binary uploads or Office 2016 verification claimed.",
+  "latest_user_review": {
+    "date": "2026-11-30",
+    "feedback": "42，43通过。从41～44例，能为PPT-Skill积累哪些插图经验",
+    "scope": "Accept case 42's replacement reference selection and case 43's displayed R2 reconstruction. Case 42's replacement PPTX has not yet been produced; do not promote source-only acceptance to reproduced-figure acceptance."
+  },
+  "user_decision_recorded_count": 4,
+  "replacement_reference_user_accepted_count": 1,
+  "next_batch_blocker": "Case 42 replacement source selection passed, but editable reproduction and visual comparison are still pending. User accepted all four items actually presented, not four replacement reconstructions.",
+  "lessons_document": "docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md"
 }

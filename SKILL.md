@@ -95,12 +95,25 @@ The composition skeleton is only the macro-layout gate. Once that composition is
 ## B04 skeleton visual QA — projection typography and group labels
 
 - Skeleton approval previews must be checked at their actual slide aspect ratio and presentation size, not only as JSON or SVG source.
-- Use a practical typography floor of 8.5 pt for labelled scientific marks in the skeleton; module headings should generally be 10–11 pt. A label may be smaller only when it is a secondary source annotation that cannot be enlarged without changing source semantics, and it must be recorded for review.
+- For B04-style 13.333-inch reference-width presentation skeletons, screen actual native PPTX text runs against a provisional 10 pt minimum (including renderer-generated labels) and target 12 pt or larger for substantive labels, with stronger headings. The earlier 8.5 pt plan-only check is insufficient for visual approval. These are engineering screening values, not universal journal standards. Recheck final placement/print size, actual render clipping and crossings; re-layout or provide a separately labelled detail view instead of silently reducing or removing scientific content.
 - Do not put a text label in the centre of a large background/container shape when internal marks occupy that space. Keep the container label empty and place a separate, aligned heading in a reserved title band.
 - Avoid duplicate headings: choose either the panel title band or an internal heading, unless the source explicitly repeats both.
 - Every major module must show its scientific function through source-specific operators, typed objects, or input/output roles; avoid empty boxes with generic prose.
 - A quantitative plot remains a data figure. Preserve source axes, traces, observations, legends and uncertainty bands as a source crop or a faithful data reconstruction; do not convert it into a mechanism diagram.
 - Review each source figure before naming its operators. Do not infer FPN, attention, or other architecture terms from the paper title alone; use the actual figure's labels and topology.
+
+
+## Cases 41–44: mandatory source selection, semantic density and delivered-render gate
+
+See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-specific corrections.
+
+- **Source suitability comes first.** Judge the actual reference figure's hierarchy, meaningful organization, scientific visual encodings, readable typography and essential relationships at intended size. Publication reputation is not evidence of illustration quality. Retain rejected source figures as labelled negative examples and replace unsuitable references; separately approve the replacement source and its actual reproduction. Source-only acceptance never counts as reconstructed-figure acceptance.
+- **Scientific topology and visual grammar before geometry.** Preserve source-native grouping, branch/merge/feedback, individual operators within compound modules, data and scientific object types, relation direction, and source examples. Do not transform a research method into a generic card workflow; a labelled box cannot substitute for a required source-visible internal mechanism.
+- **Reclaim unproductive internal whitespace.** Inspect every panel against the source at matched width. Restore missing meaningful marks or compact oversized containers; preserve intentional separation. Large enclosing boxes and full-canvas extents are not semantic occupancy. Relative edge/sparse-tile diagnostics identify problems only; never add filler or optimize these numbers as a proxy for academic quality.
+- **Use graded editability.** Prefer native scientific components, editable text and connectors; use source-specific vector contours for distinctive artwork when needed. Record localized raster provenance and editability boundaries. Native object count or vector contours alone do not establish semantic editability or fidelity. Keep quantitative plots/data and uncertainty correct and distinct from mechanism drawings.
+- **Actual delivered-render review is mandatory.** For B04 review packets run `python tools/audit_batch04_rendered_quality.py --review-dir path/to/packet` to inspect native text and source-relative density; its SVG preview is diagnostic only. Render the delivered PPTX on a recorded Office-compatible host and inspect real final-size output for clipping, line crossings, default shadow effects, missing glyphs and topology. User or independent reviewer rejection overrides technical PASS. PowerPoint 2016 real-host review remains a separate gate.
+- **Freeze positive and negative evidence.** Store exact accepted revision hashes and rejected versions. Keep source approval, actual reproduction visual approval, independent scientific review and real-host acceptance distinct; do not advance the next four-case reproduction batch until the pending replacement reconstruction has itself been presented and approved.
+
 
 ## Scope
 
