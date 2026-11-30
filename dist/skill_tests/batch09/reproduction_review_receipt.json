@@ -1,0 +1,183 @@
+{
+  "schema_version": "batch09.reproduction_review.v1",
+  "date": "2026-11-30",
+  "status": "RENDERED_REVIEW_CANDIDATES_AWAITING_USER_APPROVAL",
+  "source_intake_run": 46375037034,
+  "source_intake_conclusion": "success",
+  "render_host": "LibreOffice Impress actual PPTX export and pdftoppm 144dpi",
+  "canvas_inches": [
+    13.333,
+    7.5
+  ],
+  "delivery": {
+    "filename": "PPT-Skill_Cases61-64_review.zip",
+    "sha256": "6a4879759ea4d9ffbc09cd26ccaddc6f6591f49d454fc5f8310ec7a6bd405b91",
+    "builder_sha256": "164fe4d1aae092767bab0da3a05bbc94ed7178fee9d7569ccaf75d1a43a4d3cb",
+    "distribution": "conversation only; no source/derivative binaries or builder uploaded to public repository"
+  },
+  "cases": [
+    {
+      "case": 61,
+      "source_url": "https://arxiv.org/pdf/2405.14616v1",
+      "pdf_sha256": "19f44457aa51a2b65859b7e3ea34bcb588247aa34a1e9acb54707f1d838c4ad1",
+      "regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 3,
+          "crop_points": [
+            108,
+            80,
+            505,
+            194
+          ],
+          "sha256": "2ca65242908ecc62fff68b0c61177ed4617abd4e1179af1890560bdc0e040471"
+        },
+        {
+          "figure": "Fig2",
+          "page_index": 4,
+          "crop_points": [
+            108,
+            94,
+            503,
+            192
+          ],
+          "sha256": "60dcbfcaa0c31499c5f8edc84e31c3a420f6370c44d648ab4d3334e3e8806a73"
+        }
+      ],
+      "limits": "Explicit source composite Fig1+2, reflowed to 16:9; schematic signals and linear-layer node counts, not real data.",
+      "revision": "R4",
+      "native_shapes": 1230,
+      "pptx_sha256": "32432bd74012d4dd32337da0ebf53759c722833a535250800bc9ae417ac23632",
+      "png_sha256": "1ddc01254f34f0d61a597178ffbc16f4e858b4edc9981cce0222a6f27eed1cd4",
+      "review_file": "Case61_comparison.jpg",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 62,
+      "source_url": "https://arxiv.org/pdf/2201.08860v1",
+      "pdf_sha256": "d0af012451b2a3bebe1bd0d24d19b28bb3fff7ace56aca08852bf71e66db2a74",
+      "regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 1,
+          "crop_points": [
+            116,
+            83,
+            493,
+            319
+          ],
+          "sha256": "57170b618c318c56a84df8c1594fc16165fecdd39de2fd2f2ddf3e77944d759e"
+        }
+      ],
+      "limits": "Source context example abridged; original relation vocabulary retained, node geometry schematic.",
+      "revision": "R5",
+      "native_shapes": 223,
+      "pptx_sha256": "c0a253913b6434a919b28564588791b1229bcb0b76a9044360cde0359cfab0cf",
+      "png_sha256": "5626feb9710a0dd4a5f9ea4b5f351ff274060e2d2283a6d13ed755632e4e6b5c",
+      "review_file": "Case62_AB.jpg",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 63,
+      "source_url": "https://arxiv.org/pdf/2401.15077v1",
+      "pdf_sha256": "4031c131e5fc677370dac23d2c54b15e8ad8ecdbed1f44964b94c3d18b5fbcc8",
+      "regions": [
+        {
+          "figure": "Fig7",
+          "page_index": 4,
+          "crop_points": [
+            307,
+            69,
+            541,
+            351
+          ],
+          "sha256": "b42d97a76a7df63886c5c66e983d3fb0102f1b004c56aaaaee7bc2781102aafa"
+        }
+      ],
+      "limits": "Figure 6 is comparative, changed to verified Figure 7. Tree reflowed horizontally; independent route/notation review pending.",
+      "revision": "R4",
+      "native_shapes": 216,
+      "pptx_sha256": "ecb0b85611028f155865a23cbd6aa53ed7090068dcd8f2a1547ae076fb162e0b",
+      "png_sha256": "aa5d6dd48384d80d5da6ed1b6ded8e0ed7e77f27360ac4bd49ed368a527850ab",
+      "review_file": "Case63_AB.jpg",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 64,
+      "source_url": "https://arxiv.org/pdf/2004.13145",
+      "pdf_sha256": "21bb03f3d0724a0820b95f525d3d021523e98b1ab9afa2bfc929792144104307",
+      "regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 12,
+          "crop_points": [
+            117,
+            69,
+            496,
+            268
+          ],
+          "sha256": "af2b8c046e6552b33772ac3a9729dbbc0ab0c2bf96a8f29a6d5394279537c3bc"
+        },
+        {
+          "figure": "Fig3",
+          "page_index": 15,
+          "crop_points": [
+            116,
+            68,
+            496,
+            202
+          ],
+          "sha256": "6f64ac687954ee79250269cccba870e0d8f0f0b609f00e478443d8e5c1089a06"
+        },
+        {
+          "figure": "Fig4",
+          "page_index": 16,
+          "crop_points": [
+            69,
+            68,
+            543,
+            308
+          ],
+          "sha256": "a28012211c8dd170c1931a89aec82ab2456272ea54150a29a6bfcec4a4931008"
+        }
+      ],
+      "limits": "Explicit composite Figures 2–4; illustrative curved coordinate grid and feature maps, not numerical simulation.",
+      "revision": "R4",
+      "native_shapes": 994,
+      "pptx_sha256": "6460ce5a4c5d633a7c1069030ad629a479aa9c05b3d477a7bccba3fcb3e96e2f",
+      "png_sha256": "ae4ce15d14e4c05e84b0351e3586c3d681031d21033da08109d99d02f293256d",
+      "review_file": "Case64_comparison.jpg",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    }
+  ],
+  "limits": [
+    "User approval, independent scientific review, final-size projection and Office 2016 actual host verification pending",
+    "61 and 64 multi-figure composites rather than pixel-exact single-figure reproductions",
+    "Source graphics and native-object counts do not demonstrate automatic semantic correctness or transferable architecture-level generation",
+    "Historical case42 remains separate; do not merge main"
+  ]
+}
