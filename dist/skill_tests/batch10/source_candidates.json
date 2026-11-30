@@ -1,0 +1,133 @@
+{
+  "schema_version": "batch10.intake.v1",
+  "date": "2026-11-30",
+  "status": "source_selected_pending_download_and_crop_review",
+  "parent": "64b9de3e7fcddc3c017175e5ad4aa56fb9f2fd71",
+  "selection": "Selected from inspected publisher/preprint pages (67 figure 2 still requires crop confirmation). Complete mechanisms and source-derived expansions rather than photographs; avoid generic workflow. Source-only approval and actual visual approval separate.",
+  "carryover": "Case42 historical replacement reconstruction remains open.",
+  "cases": [
+    {
+      "case": 65,
+      "theme": "neural_network",
+      "title": "MSGNet: Learning Multi-Scale Inter-Series Correlations for Multivariate Time Series Forecasting",
+      "venue": "AAAI 2024",
+      "urls": [
+        "https://ojs.aaai.org/index.php/AAAI/article/download/28991/29883",
+        "https://arxiv.org/pdf/2401.00423"
+      ],
+      "figures": [
+        {
+          "figure": "Figure 2",
+          "page": 2,
+          "region": [
+            0.088,
+            0.065,
+            0.91,
+            0.263
+          ]
+        }
+      ],
+      "claims": [
+        "residual ScaleGraph blocks",
+        "FFT scale identification",
+        "adaptive graph learning per scale",
+        "reshape and intra-series attention",
+        "amplitude-weighted SoftMax aggregation"
+      ],
+      "training": "Preserve paired scale/time graph geometries and state lineage; expand adaptive adjacency only using paper equations."
+    },
+    {
+      "case": 66,
+      "theme": "knowledge_graph",
+      "title": "ReasoningLM: Enabling Structural Subgraph Reasoning in Pre-trained Language Models for Question Answering over Knowledge Graph",
+      "venue": "EMNLP 2023",
+      "urls": [
+        "https://aclanthology.org/2023.emnlp-main.228.pdf"
+      ],
+      "figures": [
+        {
+          "figure": "Figure 1",
+          "page": 3,
+          "region": [
+            0.119,
+            0.082,
+            0.87,
+            0.307
+          ]
+        }
+      ],
+      "claims": [
+        "BFS subgraph serialization",
+        "entity and relation tokens",
+        "four attention mask regions",
+        "predicted entity scores"
+      ],
+      "training": "Derive the typed adjacency mask from the source example; preserve asymmetric question/subgraph visibility."
+    },
+    {
+      "case": 67,
+      "theme": "llm",
+      "title": "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention",
+      "venue": "arXiv 2024",
+      "urls": [
+        "https://arxiv.org/pdf/2404.07143v2",
+        "https://arxiv.org/pdf/2404.07143"
+      ],
+      "figures": [
+        {
+          "figure": "Figure 1",
+          "page": 0,
+          "region": [
+            0.563,
+            0.578,
+            0.817,
+            0.764
+          ]
+        },
+        {
+          "figure": "Figure 2",
+          "page": 2,
+          "region": null
+        }
+      ],
+      "claims": [
+        "shared Q/K/V",
+        "local causal attention and positional encoding",
+        "fixed-size memory read and update",
+        "gated aggregation and projection",
+        "segment-level recurrent memory"
+      ],
+      "training": "Combine Figs. 1–2 and source equations; preserve memory state identities and distinguish reading, writing, and local attention."
+    },
+    {
+      "case": 68,
+      "theme": "mathematical_physics_fusion",
+      "title": "GNOT: A General Neural Operator Transformer for Operator Learning",
+      "venue": "ICML 2023",
+      "urls": [
+        "https://proceedings.mlr.press/v202/hao23c/hao23c.pdf",
+        "https://arxiv.org/pdf/2302.14376"
+      ],
+      "figures": [
+        {
+          "figure": "Figure 2",
+          "page": 3,
+          "region": [
+            0.095,
+            0.081,
+            0.889,
+            0.296
+          ]
+        }
+      ],
+      "claims": [
+        "geometric query coordinates",
+        "independent MLP encoders for vector, shape, function, edge",
+        "heterogeneous normalized cross-attention",
+        "normalized self-attention",
+        "coordinate gate and weighted expert FFNs"
+      ],
+      "training": "Typed geometric and mathematical objects, distinct conditional interfaces, geometric gate shared across branches; no fabricated simulation data."
+    }
+  ]
+}
