@@ -1,0 +1,11 @@
+# Cases 57–60: mechanism fidelity and local revision
+
+User approved R3 of 57, 58, 60 and previously R2 of 59. Freeze exact PPTX/PNG hashes in R3 receipt. These are visual approvals, not independent scientific or Office 2016 certification.
+
+- 57: encode time-indexed graph signals as aligned instances with shared adjacency identity, explicit time order and a source-grounded learning path. Do not invent evolving adjacency when the model learns a shared graph. Separate schematic from measured values.
+- 58: represent both state streams, previous/current state identities, interaction directions, Q/K/V and source-specific gate/FFN/skip paths. A named joint-reasoning box is not evidence of joint reasoning. Track every cross-stream interface and output separately.
+- 59: use the source's visual grammar to differentiate expert selection, weighting, aggregation, low-rank latent projections and positional branches; align equations and state labels with actual paths. Keep the accepted file immutable.
+- 60: a temporal bundle is one decoder evaluation producing multiple indexed future states, not repeated recurrent layers. Make the shared origin, time ordering and each state's loss/physical-residual destination explicit. Do not depict schematic physical fields as calculated observations; source version boundaries must remain explicit.
+- For a targeted edit, freeze the base file and shape IDs/order. Identify the requested region plus only necessary interface connectors; retain all other XML, verify after save/reload, compare real rendered pixels outside the declared region at the same dimensions and host. Nonzero changes outside scope need justification or rework. Preserve font floors and scientific interfaces. Keep independent render, topology and user acceptance distinct.
+
+Next cohort 61–64: architecture-level mechanisms, no photo-dominated references; ordinary labels >=12 pt at reference width, main labels 14–16 pt where feasible, check actual intended placement. Apply state lineage, interaction, time/scale indexing and local boundaries before drawing, not just during repair. Preserve the unresolved historical case 42 carryover; no main merge. These instructions are manual gates, not claims of automated scientific understanding.

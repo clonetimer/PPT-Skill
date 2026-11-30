@@ -1,6 +1,6 @@
 {
   "schema_version": "batch08.targeted_revision.v1",
-  "status": "R3_RENDERED_AWAITING_USER_REVIEW",
+  "status": "USER_VISUAL_ACCEPTED_ALL_FOUR",
   "parent_commit": "b2d8e4a7096abf2fb7aa805473053d6242e8a8b2",
   "delivery": {
     "filename": "PPT-Skill_Cases57-60_R3_review.zip",
@@ -37,7 +37,8 @@
       "picture_objects": 0,
       "explicit_shadow_count": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 58,
@@ -67,7 +68,8 @@
       "picture_objects": 0,
       "explicit_shadow_count": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 60,
@@ -97,7 +99,8 @@
       "picture_objects": 0,
       "explicit_shadow_count": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     }
   ],
   "frozen_case59": {
@@ -111,5 +114,18 @@
     "Case60 source-version limitation inherited; mesh and graph representations are schematic",
     "Case42 carryover remains open",
     "Local binaries and scripts not added to repository; receipt records hashes and evidence boundaries"
-  ]
+  ],
+  "latest_user_feedback": {
+    "date": "2026-11-30",
+    "quote": "审批通过57,58,60。积累插图经验，继续下一批",
+    "scope": "57/58/60 R3 accepted; 59 R2 already accepted. Freeze exact files. Independent scientific, projection-size, and Office2016 gates remain separate."
+  },
+  "next_batch_allowed": true,
+  "accepted_revisions": {
+    "57": "R3",
+    "58": "R3",
+    "59": "R2",
+    "60": "R3"
+  },
+  "lessons_document": "docs/CASE57_60_FIGURE_TRIAL_LESSONS_20261130.md"
 }

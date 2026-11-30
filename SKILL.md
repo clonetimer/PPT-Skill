@@ -139,6 +139,13 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Scientific value is independent of similarity, primitive counts, number of branches, and raster-free status. Preserve core scientific inputs, intermediate transformations, meaningful output quantities and the mechanism by which they are obtained. A source-grounded mechanism review must precede final visual review. Never invent scientific details for density. Avoid copied quantitative results: schematic visualizations must be visibly identified when exact data are unavailable.
 - See `docs/CASE53_56_FIGURE_TRIAL_LESSONS_20261130.md`. User accepts reproduction and still requests higher scientific value; retain both assessments separately.
 
+## Cases 57–60: state lineage, scientific interaction and local revision gate
+
+- For repeated time/scale or layer states, record state identities, sharing versus changing parameters/topology, ordering, and actual input/output boundaries. A temporal bundle may be multiple predictions from one decode, not a recurrent chain; do not conflate them.
+- For cross-modal mechanisms, explicitly map the source-supported interaction operators, directions, gate/attention inputs, updated states and residual return. For expert routing and latent compression, preserve selection, weighted aggregation, positional and latent paths with matching notation.
+- For targeted revisions, freeze the baseline PPTX and non-target shape IDs/XML/order. Declare the local review region and interfaces before patching. Render before and after with the same host and dimensions and compare outside-region pixels. Any unexpected difference blocks local acceptance. Preserve font size and editability; keep accepted versions immutable.
+- Review source-dependent schematic data and source-version differences explicitly. The mechanisms and localized revision evidence from cases 57–60 are in `docs/CASE57_60_FIGURE_TRIAL_LESSONS_20261130.md`. Continue to separate visual approval, independent science review and Office 2016 host verification.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
