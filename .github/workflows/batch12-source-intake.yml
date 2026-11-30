@@ -1,0 +1,29 @@
+name: B12 complex architecture source intake
+on:
+  push:
+    branches: [feature/batch12-complex-architecture-20261130]
+    paths:
+      - 'dist/skill_tests/batch12/source_candidates.json'
+      - 'tools/fetch_batch12_sources.py'
+      - '.github/workflows/batch12-source-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymupdf
+      - run: python tools/fetch_batch12_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B12-source-review
+          path: artifacts/batch12/
+          retention-days: 1
+          if-no-files-found: error

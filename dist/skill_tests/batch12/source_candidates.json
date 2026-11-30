@@ -1,0 +1,93 @@
+{
+  "schema_version": "batch12.source_intake.v1",
+  "date": "2026-11-30",
+  "status": "source_pdf_intake_pending",
+  "selection": "Four complete complex method architectures, one per theme. Inspect exact figure captions and source pages before freezing crop scopes. No photos as mechanism substitutes; source-native scientific plots may be retained only where semantically necessary.",
+  "cases": [
+    {
+      "case": 73,
+      "theme": "neural_network",
+      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "urls": [
+        "https://arxiv.org/pdf/2111.09881v2",
+        "https://arxiv.org/pdf/2111.09881"
+      ],
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "target": "Figure 2 full multi-scale encoder-decoder; Figure 3 MDTA/GDFN details",
+      "training": [
+        "multi-scale encoder-decoder and skip paths",
+        "MDTA channel transposition and cross-covariance",
+        "GDFN gated depth-wise convolution",
+        "overlap patch embedding and refinement stages"
+      ]
+    },
+    {
+      "case": 74,
+      "theme": "knowledge_graph",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "urls": [
+        "https://arxiv.org/pdf/2404.16130v1",
+        "https://arxiv.org/pdf/2404.16130"
+      ],
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "target": "Figure 1 indexing and query-time global search architecture",
+      "training": [
+        "text units and entity/relation extraction",
+        "graph construction and community hierarchy",
+        "community summaries and report levels",
+        "map-reduce global query and partial response aggregation"
+      ]
+    },
+    {
+      "case": 75,
+      "theme": "llm",
+      "title": "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks",
+      "urls": [
+        "https://arxiv.org/pdf/2411.04468v1",
+        "https://arxiv.org/pdf/2411.04468"
+      ],
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "target": "Figure 1 complete system architecture and orchestrator/ledger mechanism",
+      "training": [
+        "Orchestrator planning and task ledger",
+        "WebSurfer, FileSurfer, Coder, ComputerTerminal specialist agents",
+        "message routing and shared task state",
+        "progress ledger and replanning loop"
+      ]
+    },
+    {
+      "case": 76,
+      "theme": "mathematical_physics_fusion",
+      "title": "Physics-Informed Neural Operator for Learning Partial Differential Equations",
+      "urls": [
+        "https://arxiv.org/pdf/2111.03794v1",
+        "https://arxiv.org/pdf/2111.03794"
+      ],
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "target": "Figure 1 PINO architecture and data/physics-loss computation flow",
+      "training": [
+        "input function and neural operator lifting",
+        "Fourier layers and function-space mapping",
+        "data mismatch and PDE residual paths",
+        "multi-resolution physics loss and gradient feedback"
+      ]
+    }
+  ],
+  "carryover": "Historical case42 replacement reproduction remains independent and open."
+}
