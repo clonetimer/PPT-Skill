@@ -1,6 +1,6 @@
 {
   "schema_version": "batch09.targeted_revision.v1",
-  "status": "RENDERED_TARGETED_REVISION_AWAITING_USER_APPROVAL",
+  "status": "USER_VISUAL_ACCEPTED_ALL_FOUR",
   "parent_commit": "26792c9f162051335f78f96911c87fac6d0bc47d",
   "delivery": {
     "filename": "PPT-Skill_Cases61-64_targeted_review.zip",
@@ -39,7 +39,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 62,
@@ -72,7 +73,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 63,
@@ -117,7 +119,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     }
   ],
   "frozen_case64": {
@@ -132,5 +135,18 @@
     "Independent scientific review, final projection review and Office 2016 actual host not performed.",
     "Recreated editable revision from frozen baseline and previous preview; exact previous unsaved patch bytes unavailable.",
     "Historical case42 remains separate. No main merge."
-  ]
+  ],
+  "latest_user_feedback": {
+    "date": "2026-11-30",
+    "quote": "审批通过。积累经验，然后下一批",
+    "scope": "61 R5, 62 R6, 63 R5 and previously accepted 64 R4 visually accepted. Independent scientific and Office 2016 host review not implied."
+  },
+  "next_batch_allowed": true,
+  "accepted_revisions": {
+    "61": "R5",
+    "62": "R6",
+    "63": "R5",
+    "64": "R4"
+  },
+  "lessons_document": "docs/CASE61_64_FIGURE_TRIAL_LESSONS_20261130.md"
 }

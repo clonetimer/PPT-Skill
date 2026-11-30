@@ -146,6 +146,14 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - For targeted revisions, freeze the baseline PPTX and non-target shape IDs/XML/order. Declare the local review region and interfaces before patching. Render before and after with the same host and dimensions and compare outside-region pixels. Any unexpected difference blocks local acceptance. Preserve font size and editability; keep accepted versions immutable.
 - Review source-dependent schematic data and source-version differences explicitly. The mechanisms and localized revision evidence from cases 57–60 are in `docs/CASE57_60_FIGURE_TRIAL_LESSONS_20261130.md`. Continue to separate visual approval, independent science review and Office 2016 host verification.
 
+## Cases 61–64: scientific correspondence and hierarchy gate
+
+- Treat paired curves, signals, tensors, state graphs and output trees as semantic units, not decorative content. Map each input and output representation to its operator, state identity and transformation direction. Preserve source-supported temporal/scale correspondence; clearly mark qualitative curves as schematic.
+- Distinguish interaction/interface nodes from domain entities. Encode incidence, relation, data and control links with distinct source-grounded line grammar and endpoints. Show the handoff to the relevant cross-modal computation.
+- For staged computations and generated trees, map each operator stage to the corresponding output-depth band. Reserve hierarchy bands and vertical space before drawing; separate embeddings, predictions, heads and sampling where required. Check hierarchy and relation semantics at actual placement.
+- For source-derived composites, identify every figure/region, preserve scientific interfaces, and label the output as a composite adaptation. Do not claim pixel-exact single-source reproduction.
+- Freeze actual editable files, scripts, hashes and render evidence before declaring a revision complete. For local edits protect non-target XML/order and compare actual rendered pixels outside declared regions. See `docs/CASE61_64_FIGURE_TRIAL_LESSONS_20261130.md`.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
