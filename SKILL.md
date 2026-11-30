@@ -132,6 +132,13 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Prioritize no-photo/no-screenshot mechanism regions for training; do not strip essential evidence or ban necessary imagery from normal scientific figures. A high-quality reference with low training value belongs in the foundation library, not the complex architecture cohort. See `docs/CASE49_52_FIGURE_TRIAL_LESSONS_20261130.md`.
 
 
+## Cases 53–56: scientific value and final-size type gate
+
+- Freeze 53–56 as visually accepted reproductions, not academic-quality exemplars. Select each new reference for its distinct scientific claim and actual computational transformation. Record claim, mechanism-to-visual mapping, source-specific operators, data type distinctions, and what would be lost if the internal mechanism were replaced by a labelled box.
+- A 10.5 pt minimum at 13.333-inch reference width did not satisfy user visual review. For the next architecture cohort use 12 pt minimum for normal labels, target 14–16 pt for principal scientific labels, and stronger module headings. At intended placement verify effective size; no assumption that these are universal print standards. Where dense scientific notation needs an exception, record it and provide an enlarged detail, rather than uniformly shrinking the figure. Resize containers/re-route scientific relationships before reducing typography. Inspect actual rendered PPTX, not only declared font sizes.
+- Scientific value is independent of similarity, primitive counts, number of branches, and raster-free status. Preserve core scientific inputs, intermediate transformations, meaningful output quantities and the mechanism by which they are obtained. A source-grounded mechanism review must precede final visual review. Never invent scientific details for density. Avoid copied quantitative results: schematic visualizations must be visibly identified when exact data are unavailable.
+- See `docs/CASE53_56_FIGURE_TRIAL_LESSONS_20261130.md`. User accepts reproduction and still requests higher scientific value; retain both assessments separately.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
