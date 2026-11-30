@@ -35,9 +35,10 @@
       "case_number": 46,
       "theme": "knowledge_graph",
       "title": "A*Net: A Scalable Path-based Reasoning Approach for Knowledge Graphs",
-      "venue": "NeurIPS 2023",
+      "venue": "NeurIPS 2023 (arXiv v5 fallback, same Figure 2 verified)",
       "figure": "Figure 2",
       "urls": [
+        "https://arxiv.org/pdf/2206.04798v5",
         "https://proceedings.neurips.cc/paper_files/paper/2023/file/b9e98316cb72fee82cc1160da5810abc-Paper-Conference.pdf"
       ],
       "page": 1,
