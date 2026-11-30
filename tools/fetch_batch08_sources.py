@@ -16,6 +16,9 @@ def get(c):
             pdf=d/"source.pdf";pdf.write_bytes(b)
             with fitz.open(pdf) as doc:
                 p=doc[c["page"]];text=p.get_text();print(c["n"],text[:100]);p.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(d/"page.png")
+                if c['n']==60 and 'arxiv.org' in u:
+                    for ix in range(min(12,len(doc))):
+                        doc[ix].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(d/f'fallback_page_{ix}.png')
                 res.update(pdf_sha256=sha(pdf),url=u,primary=crop(doc,c["page"],c["crop"],d/"source.png"))
                 if "detail_page" in c:res["detail"]=crop(doc,c["detail_page"],c["detail_crop"],d/"detail.png")
                 res["status"]="retrieved_pending_crop_confirmation"

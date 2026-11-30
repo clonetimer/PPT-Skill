@@ -88,7 +88,10 @@
         0.324
       ],
       "urls": [
-        "https://publikationen.bibliothek.kit.edu/1000171666/156010686"
+        "https://publikationen.bibliothek.kit.edu/1000171666/156010686",
+        "https://arxiv.org/pdf/2402.10681v2",
+        "https://arxiv.org/pdf/2402.10681v1",
+        "https://arxiv.org/pdf/2402.10681"
       ],
       "claim": "Graph message passing and element/test-function finite element residual training",
       "map": [
@@ -96,7 +99,7 @@
         "temporal bundles and mesh-based element errors",
         "FEM loss and backpropagation"
       ],
-      "caveat": "separate source regions; illustrative field glyphs labelled schematic, not real simulation data"
+      "caveat": "separate source regions; illustrative field glyphs labelled schematic, not real simulation data On arXiv fallback, inspect actual figure caption and re-crop after retrieval; not assumed identical page coordinates."
     }
   ],
   "selection": "actual paper figure pages inspected; no image-dominated source; case 60 explicit two-figure source composite; scientific meaning and actual final-size typography independent of visual similarity"
