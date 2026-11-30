@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-30",
+  "status": "candidate_intake",
+  "cases": [
+    {
+      "case": 61,
+      "theme": "neural network",
+      "title": "TimeMixer",
+      "url": "https://arxiv.org/pdf/2405.14616v1",
+      "figure": "Figure 1",
+      "page": 3,
+      "scope": "full architecture; opposite scale mixing directions and forecast aggregation",
+      "claims": [
+        "downsampling and embedding",
+        "seasonal fine-to-coarse and trend coarse-to-fine",
+        "per-scale residual and feed-forward",
+        "sum of scale predictors"
+      ]
+    },
+    {
+      "case": 62,
+      "theme": "knowledge graph",
+      "title": "GreaseLM",
+      "url": "https://arxiv.org/pdf/2201.08860v1",
+      "figure": "Figure 1",
+      "page": 1,
+      "scope": "complete architecture and repeated modality-interaction detail",
+      "claims": [
+        "local graph and interaction node",
+        "unimodal LM layers then joint layers",
+        "MInt interaction token and node update",
+        "pooling and answer selection"
+      ]
+    },
+    {
+      "case": 63,
+      "theme": "LLM",
+      "title": "EAGLE",
+      "url": "https://arxiv.org/pdf/2401.15077v1",
+      "fallback": "https://arxiv.org/pdf/2401.15077",
+      "figure": "Figure 6",
+      "page": 3,
+      "scope": "draft computation and corresponding token tree; re-crop after version check",
+      "claims": [
+        "shifted tokens and feature sequences",
+        "target frozen embedding and LM head",
+        "autoregressive feature prediction",
+        "tree branches per forward pass"
+      ]
+    },
+    {
+      "case": 64,
+      "theme": "mathematical physics fusion",
+      "title": "PhyGeoNet",
+      "url": "https://arxiv.org/pdf/2004.13145",
+      "figure": "architecture figure pending exact caption inspection",
+      "page": null,
+      "scope": "geometry mapping and PDE-constrained CNN training architecture",
+      "claims": [
+        "irregular physical domain to regular reference domain",
+        "coordinate transformation and PDE derivatives",
+        "CNN prediction and physics loss",
+        "boundary constraints"
+      ]
+    }
+  ],
+  "source_selection": "first three PDF artwork inspected or page/caption confirmed; fourth candidate requires actual figure inspection before freeze",
+  "rules": "complexity and scientific value separate from visual similarity; no copied pictures for mechanisms; final-size labels; preserve source-supported state identities"
+}
