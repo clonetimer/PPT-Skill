@@ -1,0 +1,92 @@
+{
+  "schema_version": "batch11.intake.v1",
+  "date": "2026-11-30",
+  "status": "candidate_source_intake",
+  "cases": [
+    {
+      "case": 69,
+      "theme": "neural_network",
+      "title": "Connecting the Dots: Multivariate Time Series Forecasting with Graph Neural Networks (MTGNN)",
+      "urls": [
+        "https://arxiv.org/pdf/2005.11650",
+        "https://trust-agi.github.io/publication/kdd-2020-wu/kdd-2020-wu.pdf"
+      ],
+      "pages": [
+        3,
+        4
+      ],
+      "scope": "Figures 2–5, source-derived architecture composite",
+      "claims": [
+        "shared learned directed adjacency",
+        "interleaved dilated temporal and graph convolution",
+        "inflow/outflow mix-hop propagation",
+        "multisize inception, filter/gate multiplication",
+        "residual and skip aggregation"
+      ]
+    },
+    {
+      "case": 70,
+      "theme": "knowledge_graph",
+      "title": "KG-FIT: Knowledge Graph Fine-Tuning Upon Open-World Knowledge",
+      "urls": [
+        "https://arxiv.org/pdf/2405.16412v3",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/file/f606d45ae7b991988b6eea2af38b7057-Paper-Conference.pdf"
+      ],
+      "pages": [
+        2
+      ],
+      "scope": "Figure 2",
+      "claims": [
+        "entity text embedding initialization",
+        "seed hierarchical clustering and silhouette selection",
+        "four hierarchy editing actions",
+        "hierarchy-guided relational embedding space"
+      ]
+    },
+    {
+      "case": 71,
+      "theme": "llm",
+      "title": "Improving Language Models by Retrieving from Trillions of Tokens (RETRO)",
+      "urls": [
+        "https://arxiv.org/pdf/2112.04426"
+      ],
+      "pages": [
+        2
+      ],
+      "scope": "Figure 2, architecture and causal chunked cross-attention",
+      "claims": [
+        "12 tokens, 3 chunks of 4",
+        "frozen BERT kNN retriever and differentiable neighbor encoder",
+        "two retrieved neighbors per illustrated chunk",
+        "shifted attending chunks and causal correspondence"
+      ]
+    },
+    {
+      "case": 72,
+      "theme": "mathematical_physics_fusion",
+      "title": "PDEformer-2: A Versatile Foundation Model for Two-Dimensional Partial Differential Equations",
+      "urls": [
+        "https://arxiv.org/pdf/2507.15409v1",
+        "https://arxiv.org/pdf/2507.15409"
+      ],
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scope": "Figure 1 architecture / boundary-condition mechanisms only; exact preprint figure and crop pending actual PDF inspection",
+      "claims": [
+        "symbolic computational graph",
+        "scalar and function encoders",
+        "graph Transformer",
+        "coordinate-query implicit neural representation",
+        "signed-distance boundary representation"
+      ]
+    }
+  ],
+  "selection": "69–71 actual paper figure pages inspected; case72 article method and figure caption checked but PDF artwork pending byte retrieval. Zero copied images for core mechanisms, preserve meaningful visual grammars and accurate source scopes.",
+  "carryover": "Case42 replacement editable reconstruction pending."
+}
