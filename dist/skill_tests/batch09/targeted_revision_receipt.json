@@ -1,0 +1,136 @@
+{
+  "schema_version": "batch09.targeted_revision.v1",
+  "status": "RENDERED_TARGETED_REVISION_AWAITING_USER_APPROVAL",
+  "parent_commit": "26792c9f162051335f78f96911c87fac6d0bc47d",
+  "delivery": {
+    "filename": "PPT-Skill_Cases61-64_targeted_review.zip",
+    "sha256": "c1d76756b01cc0af39940eb04972b0e85e4896470cac15f603b94cef6446d071",
+    "distribution": "Conversation only; archive contains original PPTX and helper, patch and audit scripts, revised native PPTX, renders and local comparison images."
+  },
+  "cases": [
+    {
+      "case": 61,
+      "revision": "R5",
+      "baseline_shapes": 1230,
+      "removed": 241,
+      "retained": 989,
+      "new_shapes": 1103,
+      "added": 114,
+      "baseline_sha256": "32432bd74012d4dd32337da0ebf53759c722833a535250800bc9ae417ac23632",
+      "pptx_sha256": "dff82a6bae80f1eab001475097dfb3c4ce713bc6d22ecb3674598adaef47a16c",
+      "png_sha256": "c098cd03f60cbb6cfe460273c7f69686e1402f8394f72c05770bbdc978c3a022",
+      "pdf_sha256": "bd3233d1e12412a7c4cad0a001823ada2a33f38c352b9adb38171e9b370c12c3",
+      "changed_pixels": 97131,
+      "review_regions_inches": [
+        [
+          0.32,
+          5.73,
+          13,
+          7.1
+        ]
+      ],
+      "mechanism": "Three temporal linear maps with six editable qualitative waveform paths; fine/coarse direction and source-supported node pairing; not numerical traces.",
+      "non_target_xml_and_order_unchanged": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
+      "user_review": "pending"
+    },
+    {
+      "case": 62,
+      "revision": "R6",
+      "baseline_shapes": 223,
+      "removed": 11,
+      "retained": 212,
+      "new_shapes": 233,
+      "added": 21,
+      "baseline_sha256": "c0a253913b6434a919b28564588791b1229bcb0b76a9044360cde0359cfab0cf",
+      "pptx_sha256": "2c9cf184e0eef5fdb0b8b4038299fa2928b9ae0cfd1d4b41e43213a64da81925",
+      "png_sha256": "c481dbad7418ded6146cd46d3805216d0b97b7b6999916930e22906ab6395d9f",
+      "pdf_sha256": "584ec35076292102b03d3e048744fa97790b24942c5342a467025d1a2fc84b20",
+      "changed_pixels": 17357,
+      "review_regions_inches": [
+        [
+          1.32,
+          5.12,
+          5.34,
+          6.94
+        ]
+      ],
+      "mechanism": "Explicit Interaction Node, question/choice entity incidence (dashed) versus KG relation edges (solid), state path to cross-modal fuser. Right interaction layers unchanged.",
+      "non_target_xml_and_order_unchanged": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
+      "user_review": "pending"
+    },
+    {
+      "case": 63,
+      "revision": "R5",
+      "baseline_shapes": 216,
+      "removed": 178,
+      "retained": 38,
+      "new_shapes": 242,
+      "added": 204,
+      "baseline_sha256": "ecb0b85611028f155865a23cbd6aa53ed7090068dcd8f2a1547ae076fb162e0b",
+      "pptx_sha256": "03bdb3fd8bbec1999b0ee916022b2c9922ec67f316807f3465e39a53b94bab2a",
+      "png_sha256": "dea94ccf3b00f436154968aad827a8e6f29c79d421904a3e4c66488dd97cce37",
+      "pdf_sha256": "2fe516d8a8afdf89569db791ad23d45cf2002226c4d35df064a1f096998d04e4",
+      "changed_pixels": 683646,
+      "review_regions_inches": [
+        [
+          2.2,
+          0.92,
+          13.04,
+          4.98
+        ],
+        [
+          0.28,
+          5.22,
+          13.04,
+          7.45
+        ],
+        [
+          0.84,
+          1.02,
+          2.76,
+          2.25
+        ]
+      ],
+      "mechanism": "Reflow drafting lanes; separate frozen embedding, autoregression, frozen head and sampling; explicit feature/token lineage and five generation depth columns.",
+      "non_target_xml_and_order_unchanged": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "render_host": "LibreOffice PPTX-to-PDF, pdftoppm 144dpi",
+      "user_review": "pending"
+    }
+  ],
+  "frozen_case64": {
+    "revision": "R4",
+    "pptx_sha256": "6460ce5a4c5d633a7c1069030ad629a479aa9c05b3d477a7bccba3fcb3e96e2f",
+    "png_sha256": "ae4ce15d14e4c05e84b0351e3586c3d681031d21033da08109d99d02f293256d",
+    "byte_identical": true,
+    "user_review": "accepted"
+  },
+  "limitations": [
+    "Source waveform forms are schematic, not measured data.",
+    "Independent scientific review, final projection review and Office 2016 actual host not performed.",
+    "Recreated editable revision from frozen baseline and previous preview; exact previous unsaved patch bytes unavailable.",
+    "Historical case42 remains separate. No main merge."
+  ]
+}

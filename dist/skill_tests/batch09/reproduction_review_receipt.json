@@ -1,7 +1,7 @@
 {
   "schema_version": "batch09.reproduction_review.v1",
   "date": "2026-11-30",
-  "status": "RENDERED_REVIEW_CANDIDATES_AWAITING_USER_APPROVAL",
+  "status": "USER_REVIEW_64_ACCEPTED_61_62_63_TARGETED_REVISION_REQUESTED",
   "source_intake_run": 46375037034,
   "source_intake_conclusion": "success",
   "render_host": "LibreOffice Impress actual PPTX export and pdftoppm 144dpi",
@@ -56,7 +56,8 @@
       "media_files": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     },
     {
       "case": 62,
@@ -87,7 +88,8 @@
       "media_files": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     },
     {
       "case": 63,
@@ -118,7 +120,8 @@
       "media_files": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     },
     {
       "case": 64,
@@ -171,7 +174,8 @@
       "media_files": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "accepted_frozen",
+      "freeze": true
     }
   ],
   "limits": [
@@ -179,5 +183,10 @@
     "61 and 64 multi-figure composites rather than pixel-exact single-figure reproductions",
     "Source graphics and native-object counts do not demonstrate automatic semantic correctness or transferable architecture-level generation",
     "Historical case42 remains separate; do not merge main"
-  ]
+  ],
+  "user_feedback": {
+    "date": "2026-11-30",
+    "quote": "61例的Temporal linear layer缺少了曲线，两段曲线的对应关系就确实了，需要调整；62例的Interaction Node需要调整；63例的右上部分，上下太挤了，下面丢失了层次信息，需要调整；64例，通过",
+    "scope": "Freeze 64 R4; revise only 61 temporal linear mechanism, 62 interaction node and its interfaces, 63 drafting region and generation tree."
+  }
 }
