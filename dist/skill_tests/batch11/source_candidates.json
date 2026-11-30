@@ -1,7 +1,7 @@
 {
   "schema_version": "batch11.intake.v1",
   "date": "2026-11-30",
-  "status": "candidate_source_intake",
+  "status": "source_regions_retrieved_review_candidates_rendered",
   "cases": [
     {
       "case": 69,
@@ -15,13 +15,61 @@
         3,
         4
       ],
-      "scope": "Figures 2–5, source-derived architecture composite",
+      "scope": "Figs. 2–5 source-guided composite; tensor and adjacency glyphs schematic; local operator insets condensed.",
       "claims": [
         "shared learned directed adjacency",
         "interleaved dilated temporal and graph convolution",
         "inflow/outflow mix-hop propagation",
         "multisize inception, filter/gate multiplication",
         "residual and skip aggregation"
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2005.11650",
+      "source_pdf_sha256": "c64fa5b79bed0ac3a35515ced04fbaf9e3c1e90a757f84e68273f8a1e7ae4e67",
+      "verified_regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 3,
+          "crop_points": [
+            104.04,
+            82.368,
+            509.796,
+            236.016
+          ],
+          "sha256": "83d5e112ffc610f8c1bca46cccf9f6896004e7023ff4dd6997da7ab45514571e"
+        },
+        {
+          "figure": "Fig3",
+          "page_index": 3,
+          "crop_points": [
+            77.112,
+            324.72,
+            273.564,
+            407.88
+          ],
+          "sha256": "a5659af03655cb9efedb3da77c96ca7e57dc868e1f0cb572d49325249da6a00c"
+        },
+        {
+          "figure": "Fig4",
+          "page_index": 3,
+          "crop_points": [
+            315.18,
+            323.928,
+            559.368,
+            423.72
+          ],
+          "sha256": "eec1e0ea4ebc06f15f713b2908d3a6f40efc3c72d74610dff9f93603536d0e0d"
+        },
+        {
+          "figure": "Fig5",
+          "page_index": 4,
+          "crop_points": [
+            315.792,
+            82.368,
+            559.368,
+            180.576
+          ],
+          "sha256": "65cf508a5935747639fe9d0a9391f3132d36ca8443e9b789d2b6bbc313217dd7"
+        }
       ]
     },
     {
@@ -35,12 +83,27 @@
       "pages": [
         2
       ],
-      "scope": "Figure 2",
+      "scope": "Fig.2 reflow; hierarchy editing glyphs and embedding positions/distances schematic and simplified.",
       "claims": [
         "entity text embedding initialization",
         "seed hierarchical clustering and silhouette selection",
         "four hierarchy editing actions",
         "hierarchy-guided relational embedding space"
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2405.16412v3",
+      "source_pdf_sha256": "040d9388acedc23452645b496bdb1c2ca35f75447cb032496c784893a098f4e5",
+      "verified_regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            108.324,
+            71.28,
+            504.288,
+            281.16
+          ],
+          "sha256": "a06cccc951b772dd1fce9267fc54a3e66b4487dc9b528664e7616bf8e5508813"
+        }
       ]
     },
     {
@@ -53,12 +116,27 @@
       "pages": [
         2
       ],
-      "scope": "Figure 2, architecture and causal chunked cross-attention",
+      "scope": "Fig.2 and §2.4 reflow; initial 3 positions identity, final E3 attention annotated as omitted from source figure; token values not inferred.",
       "claims": [
         "12 tokens, 3 chunks of 4",
         "frozen BERT kNN retriever and differentiable neighbor encoder",
         "two retrieved neighbors per illustrated chunk",
         "shifted attending chunks and causal correspondence"
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2112.04426",
+      "source_pdf_sha256": "1b3e89b589b73d51ca76cb7d98f22fa5438f8b13e05363613bc6b3199f9777f4",
+      "verified_regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            62.50398010253906,
+            88.39845153808594,
+            532.7720208740235,
+            271.0885847167969
+          ],
+          "sha256": "6eb634118327ac48f5ca9814b43db9211daa110ae33aa03ff4ca055e8ce4bd36"
+        }
       ]
     },
     {
@@ -77,13 +155,50 @@
         4,
         5
       ],
-      "scope": "Figure 1 architecture / boundary-condition mechanisms only; exact preprint figure and crop pending actual PDF inspection",
+      "scope": "Preprint v1 Figs.1,15,16 composite; auxiliary boundary features and hypernet internals condensed; fields illustrative, not numerical results.",
       "claims": [
         "symbolic computational graph",
         "scalar and function encoders",
         "graph Transformer",
         "coordinate-query implicit neural representation",
         "signed-distance boundary representation"
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2507.15409v1",
+      "source_pdf_sha256": "cf1f1b42def7902ccb360acecca176d5cb39032dff0906963f753beb192a3cda",
+      "verified_regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 5,
+          "crop_points": [
+            124.41268420410155,
+            73.24443127441405,
+            494.0790808105468,
+            197.0022634277344
+          ],
+          "sha256": "154bb7d119ffc2a11ac749ee37471bcd4824b8afa144016b8615b92a81d53adf"
+        },
+        {
+          "figure": "Fig15",
+          "page_index": 24,
+          "crop_points": [
+            103.57802416992187,
+            75.77010131835937,
+            466.1011087646485,
+            212.9981737060547
+          ],
+          "sha256": "9b20a19ea5d6bd53500afefa51392de8b66cef0d392179776a01dbf271c3a01c"
+        },
+        {
+          "figure": "Fig16",
+          "page_index": 32,
+          "crop_points": [
+            100.00636816406251,
+            73.24443127441405,
+            472.64914477539065,
+            227.31030395507813
+          ],
+          "sha256": "e0a45dcdc6f043b1bf6181798888d53912312101c0da3ebc2100ed4263ebad3b"
+        }
       ]
     }
   ],
