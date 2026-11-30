@@ -1,0 +1,92 @@
+{
+  "schema_version": "batch06.reproduction_evidence.v1",
+  "status": "LOCAL_R2_RENDERED_USER_REVIEW_PENDING",
+  "render_host": "LibreOffice Impress 25.2.3.2",
+  "source_intake_runs": [
+    46348905803,
+    46349069119
+  ],
+  "source_intake_conclusion": "failure: Crossformer PDF 403; author figure retrieved, other three PDFs retrieved on retry",
+  "training_goal": "zero picture objects, native scientific geometry",
+  "archive": {
+    "filename": "PPT-Skill_Cases49-52_R2_review.zip",
+    "sha256": "4d61d9195c6fe93693bf6f66c102265d03f93aff9e0268462b3968a8c393493d",
+    "location": "conversation-only; not uploaded to public GitHub; includes local builder and actual renders"
+  },
+  "cases": [
+    {
+      "case_number": 49,
+      "native_objects": 398,
+      "min_font_pt": 10.5,
+      "pptx_sha256": "3d3c30a67e0cb5189733cfcbc681e6904babd3e5e75488abecb42992a7322627",
+      "png_sha256": "23881afb7bf312f99f60754f3f24a798e98dd821fc1180e20fc42fee68044178",
+      "source_visual_sha256": "b1fec308b11004afc59430e7ee82e47614ad20eed77a3e4fd19c161507a8ec02",
+      "source_pdf_sha256": null,
+      "source_scope": "Crossformer author TSA.PNG; OpenReview PDF HTTP 403",
+      "picture_objects": 0,
+      "embedded_media_files": 0,
+      "bbox_violations": 0,
+      "explicit_shadow_elements": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 50,
+      "native_objects": 134,
+      "min_font_pt": 10.5,
+      "pptx_sha256": "1e2f334f56a3902980a4c4f9245ac397dbb84f3320a1c635ce914f7b1d37b4f1",
+      "png_sha256": "07feb70ccde67a559943a7b35fdd63abe14475be32081652eaafe1f8fd78f3ed",
+      "source_visual_sha256": "aa5650d38c8b69f52987e698014838d0b6ec3393eb9f165a470e1aaf1af0ab58",
+      "source_pdf_sha256": "ab5a7bf7df375a8cd84b4ed51656f0fc43f4ab2009e0841a5181545eee8ad63c",
+      "source_scope": "RED-GNN Figure 1(b,c), explicitly selected subfigures",
+      "picture_objects": 0,
+      "embedded_media_files": 0,
+      "bbox_violations": 0,
+      "explicit_shadow_elements": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 51,
+      "native_objects": 165,
+      "min_font_pt": 12,
+      "pptx_sha256": "792e19a8b5dfdb3415ed0ef3cc24179ec8886a3feb9d56564e477246361761d1",
+      "png_sha256": "f666365fd0f32449fe06c4cee86f99f6759215bd2c114b1e97f9494c543f807a",
+      "source_visual_sha256": "3a5bf3d7535e270e4c0c4c24242d8ac2ae29ed84464649626a5eb0e21ed62662",
+      "source_pdf_sha256": "93d98f2e858c87ee04be440ee81ab8ad93700652ed759227d25fcf75cfdd5ef0",
+      "source_scope": "MEDUSA Figure 2",
+      "picture_objects": 0,
+      "embedded_media_files": 0,
+      "bbox_violations": 0,
+      "explicit_shadow_elements": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 52,
+      "native_objects": 139,
+      "min_font_pt": 12,
+      "pptx_sha256": "e5d858a40addf3a221f324094b23ce85ce848774b8262828570a4311114e417e",
+      "png_sha256": "3e3cc1658ab9199973b5bafe5270f2e316e7deb92a9ee03ede7e8e47f191eb1c",
+      "source_visual_sha256": "00fd7f3800e51e3a2f445002f3b90567dc60b73b5c4f4f481d596251879c8a6b",
+      "source_pdf_sha256": "b1b761dafea4864ef99c7700c4a4fe310e19b0a78746f05e9b3bc1f63f6428f2",
+      "source_scope": "PDE-Net 2.0 Figures 1 and 3; composite of two explicit source regions",
+      "picture_objects": 0,
+      "embedded_media_files": 0,
+      "bbox_violations": 0,
+      "explicit_shadow_elements": 0,
+      "rendered": true,
+      "user_review": "pending"
+    }
+  ],
+  "semantic_variations": {
+    "tree_mask_3x2": "local bounded test passed",
+    "relation_target_change": "local bounded test passed"
+  },
+  "limitations": [
+    "Case49 publisher PDF bytes unavailable; source reference is author figure, cannot claim source PDF gate passed",
+    "Independent source-critical-edge audit and Office 2016 host verification pending",
+    "Native editable geometry count is not semantic correctness or generalization",
+    "Case42 remains an independent carryover"
+  ]
+}
