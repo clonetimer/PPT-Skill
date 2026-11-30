@@ -1,0 +1,28 @@
+name: B08 academic architecture source intake
+on:
+  push:
+    branches: [feature/batch08-academic-architecture-20261130]
+    paths:
+      - 'dist/skill_tests/batch08/source_candidates.json'
+      - 'tools/fetch_batch08_sources.py'
+      - '.github/workflows/batch08-source-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymupdf
+      - run: python tools/fetch_batch08_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B08-source-review
+          path: artifacts/batch08/
+          retention-days: 1

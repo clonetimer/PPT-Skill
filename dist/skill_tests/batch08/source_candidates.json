@@ -1,0 +1,103 @@
+{
+  "status": "source_intake",
+  "cases": [
+    {
+      "n": 57,
+      "title": "Spectral Temporal Graph Neural Network for Multivariate Time-series Forecasting",
+      "figure": "Figure 1",
+      "page": 2,
+      "crop": [
+        0.173,
+        0.09,
+        0.825,
+        0.37
+      ],
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2020/file/cdf6581cb7aca4b7e19ef136c6e601a5-Paper.pdf",
+        "https://arxiv.org/pdf/2103.07719"
+      ],
+      "claim": "Joint graph and temporal spectral learning with residual forecast/backcast blocks",
+      "map": [
+        "latent correlation graph",
+        "GFT → DFT → 1DConv → GLU → IDFT → GConv → IGFT",
+        "forecast/backcast basis expansion and residual handoff"
+      ],
+      "caveat": "waveforms are architectural schematic; avoid inventing quantitative traces"
+    },
+    {
+      "n": 58,
+      "title": "KG-Adapter: Enabling Knowledge Graph Integration in Large Language Models through Parameter-Efficient Fine-Tuning",
+      "figure": "Figure 2",
+      "page": 3,
+      "crop": [
+        0.118,
+        0.082,
+        0.884,
+        0.397
+      ],
+      "urls": [
+        "https://aclanthology.org/2024.findings-acl.229.pdf"
+      ],
+      "claim": "Parameter-level KG integration with hybrid initialization and node/relation-centered joint reasoning",
+      "map": [
+        "entity/subword representations, gate, MLP",
+        "repeated KG-Adapter layers",
+        "GNN, triplet projection, bidirectional cross-attention, residuals"
+      ],
+      "caveat": "use native KG labels rather than copied logos"
+    },
+    {
+      "n": 59,
+      "title": "DeepSeek-V3 Technical Report",
+      "figure": "Figure 2",
+      "page": 6,
+      "crop": [
+        0.119,
+        0.099,
+        0.886,
+        0.536
+      ],
+      "urls": [
+        "https://arxiv.org/pdf/2412.19437v2",
+        "https://arxiv.org/pdf/2412.19437"
+      ],
+      "claim": "Latent compression for attention cache and shared/routed experts",
+      "map": [
+        "RMSNorm residual structure",
+        "Top-K expert routing and gated summation",
+        "Q/KV low-rank latents, content and RoPE components, cache distinction"
+      ],
+      "caveat": "symbolic architecture only; no fabricated dimensions or expert count"
+    },
+    {
+      "n": 60,
+      "title": "Physics-informed MeshGraphNets",
+      "figure": "Figures 1 and 2",
+      "page": 3,
+      "crop": [
+        0.195,
+        0.068,
+        0.807,
+        0.248
+      ],
+      "detail_page": 4,
+      "detail_crop": [
+        0.195,
+        0.07,
+        0.802,
+        0.324
+      ],
+      "urls": [
+        "https://publikationen.bibliothek.kit.edu/1000171666/156010686"
+      ],
+      "claim": "Graph message passing and element/test-function finite element residual training",
+      "map": [
+        "node edge global encoding and updates",
+        "temporal bundles and mesh-based element errors",
+        "FEM loss and backpropagation"
+      ],
+      "caveat": "separate source regions; illustrative field glyphs labelled schematic, not real simulation data"
+    }
+  ],
+  "selection": "actual paper figure pages inspected; no image-dominated source; case 60 explicit two-figure source composite; scientific meaning and actual final-size typography independent of visual similarity"
+}
