@@ -1,0 +1,115 @@
+{
+  "status": "R2_REVIEW_CANDIDATES_AWAITING_USER_APPROVAL",
+  "date": "2026-11-30",
+  "source_intake_runs": [
+    46363931549,
+    46364737708
+  ],
+  "delivery": {
+    "filename": "PPT-Skill_Cases57-60_R2_review.zip",
+    "sha256": "b6029ccf72d27abea23c7995a22956493876869f514492adef49a4a50efe1f68",
+    "distribution": "conversation attachment only; source images and binary drawings not committed to public repository"
+  },
+  "render_host": "LibreOffice actual PPTX-to-PDF export; PDF-to-PNG via pdftoppm",
+  "cases": [
+    {
+      "case": 57,
+      "reference": "StemGNN Figure 1",
+      "native_objects": 791,
+      "pptx_sha256": "9129713d4578f2955f5b63a2d753aaf47bb6abcde36117e604db017b681f839b",
+      "png_sha256": "c71d4e95e95d59a13af360a583111a8cb287dab067d809e29e44ff6b12518ee0",
+      "source_pdf_sha256": "9e8588ef4151302afb2f27716b384768b136760fc8fdf9bb27dafba10a8ddfd9",
+      "source_crop_sha256": "ebce07a483a595ac2106753fb108691a55417e3ad115bc922f015ee1d2b2a92f",
+      "source_url": "https://arxiv.org/pdf/2103.07719",
+      "canvas_inches": [
+        13.333,
+        7.85
+      ],
+      "limits": "signal and frequency glyphs are schematic, not recovered observations",
+      "min_explicit_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.99,
+      "font_runs_below12": 0,
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 58,
+      "reference": "KG-Adapter Figure 2",
+      "native_objects": 315,
+      "pptx_sha256": "fdddd15dfa3f8d4a50deb07657f0abfad4eee6ea73a1e5abe2a96bdb219ae0e5",
+      "png_sha256": "199912ded1fd586a0c6153e3392e5197f759a332cd13a4257a70eb5b9b50ca8c",
+      "source_pdf_sha256": "c68e0ffb8d899ef22d64ee20e688d883d9dc8d0b288a108bcc33d1e54dc5b2af",
+      "source_crop_sha256": "4c5172a035b2e7d9d716ebc99339bd29b98874ca4c275a20d13a3f1636993579",
+      "source_url": "https://aclanthology.org/2024.findings-acl.229.pdf",
+      "canvas_inches": [
+        13.333,
+        8.6
+      ],
+      "limits": "source-derived teaching simplification, full state-transfer audit pending",
+      "min_explicit_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.99,
+      "font_runs_below12": 0,
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 59,
+      "reference": "DeepSeek-V3 Figure 2",
+      "native_objects": 306,
+      "pptx_sha256": "0a87fc2bc4f8f4be22f7a3b27dd731efdbd41193f881c666b3d96dc76f28f303",
+      "png_sha256": "41f16b7883ca536595d0a7052a0acc0ec4360406e7df65da3c4171057ed929c0",
+      "source_pdf_sha256": "812a3fd645c80725354de9d831a6785503007a60681461407f64e97305fa9330",
+      "source_crop_sha256": "773fa717c74be9a03d67d9aa79babc3289771569ab7474a4434b32a6a6493638",
+      "source_url": "https://arxiv.org/pdf/2412.19437v2",
+      "canvas_inches": [
+        13.333,
+        9.3
+      ],
+      "limits": "schematic expert routing example",
+      "min_explicit_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.99,
+      "font_runs_below12": 0,
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 60,
+      "reference": "PI-MGN published Figs. 1–2, arXiv v1 Fig. 1 training comparison only",
+      "native_objects": 422,
+      "pptx_sha256": "7088cedcf389627eb498a466ad49718810f5232a5636ce6e05a11978fe3ef208",
+      "png_sha256": "d7e51650f5dae1203f749ebddde99ec4bb37a038a8a4c3bf1dab8a70f73eee02",
+      "source_pdf_sha256": "e3fb692285f56c731cb7c9b567951563eb4fe558f5f44b3d02760d5887fbdc85",
+      "source_crop_sha256": "42ba92971ba10d78a020a3baa8f38628933dd3c4029758c70a3d60b20ddbf861",
+      "source_url": "https://arxiv.org/pdf/2402.10681v1",
+      "published_reference_url": "https://publikationen.bibliothek.kit.edu/1000171666/156010686",
+      "canvas_inches": [
+        13.333,
+        10.15
+      ],
+      "limits": "publisher screenshots inspected but published PDF bytes unavailable; locally hashed preprint training figure only; mesh and residual colors schematic; no full blind A/B",
+      "min_explicit_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.99,
+      "font_runs_below12": 0,
+      "picture_objects": 0,
+      "embedded_media": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    }
+  ],
+  "limitations": [
+    "Independent scientific topology/notation checks and academic acceptance pending",
+    "Actual projection/readability at final placement and Office 2016 host pending; larger canvases reduce type size when fit to 16:9",
+    "Case 60 is a source-grounded composite adaptation, not strict pixel reproduction",
+    "Case42 historical replacement source reproduction remains open"
+  ]
+}
