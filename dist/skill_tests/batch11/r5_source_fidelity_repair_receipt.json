@@ -1,7 +1,7 @@
 {
   "schema_version": "batch11.r5_source_fidelity_repair.v1",
   "date": "2026-11-30",
-  "status": "R5_RENDERED_PENDING_USER_REVIEW",
+  "status": "USER_VISUAL_ACCEPTED_ALL_FOUR_R5",
   "parent_commit": "157edbfdc2c61d11cf97157a851efca2526f159d",
   "method": "Source PDF vector geometry converted to native DrawingML path shapes; selected safe ordinary spans reconstituted as editable text; math/fragmented labels as editable vector outlines; original raster-only elements retained locally. Not original semantic reconstruction or pixel-perfect duplication.",
   "delivery": {
@@ -24,7 +24,8 @@
       "mechanism": "Source Figs.2–5 separated, black/white main architecture and original path/arrow geometry.",
       "out_of_bounds": [],
       "actual_compatible_render": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 70,
@@ -40,7 +41,8 @@
       "mechanism": "Fig.2 full source panel and Step1–4 detail panels. Source palette, hierarchy operations and geometric embedding constraints restored from native vector geometry. Original raster-only pictograms retained; repeated instances counted.",
       "out_of_bounds": [],
       "actual_compatible_render": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 71,
@@ -56,7 +58,8 @@
       "mechanism": "Fig.2 complete overview and panels (a),(b); source path directions, neighbor conditioning and shifted windows.",
       "out_of_bounds": [],
       "actual_compatible_render": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case": 72,
@@ -72,7 +75,8 @@
       "mechanism": "Figs.1,15,16 full source regions with Fig.1 details; retain original raster-only field thumbnails and gradient elements, including repetitions across detail pages, not generated data.",
       "out_of_bounds": [],
       "actual_compatible_render": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     }
   ],
   "limitations": [
@@ -81,5 +85,11 @@
     "Original raster-only elements retained for cases 70 and 72; no full-figure bitmap. Counts include repeated instances in details. Not all graphics are native vectors.",
     "Three full-source crossing-boundary paths (69 Fig3,70 Fig2,71 Fig2) were skipped by the containment filter; no independent completeness proof. Detailed boundary omissions are recorded in the local geometry audit.",
     "No projection/print actual-size test, Office 2016 native-host verification, or independent scientific review. Case42 separate carryover. No main merge."
-  ]
+  ],
+  "user_feedback": {
+    "date": "2026-11-30",
+    "quote": "审批通过。积累经验，然后下一批",
+    "scope": "69–72 R5 accepted visually. This does not assert Office 2016 or independent scientific review."
+  },
+  "next_batch_allowed": true
 }

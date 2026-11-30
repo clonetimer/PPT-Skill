@@ -161,6 +161,14 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Treat ellipses, repeated-family notation and generic first/last indices as scientific content. Preserve open cardinality throughout typed encoders, K/V paths, repeated layers and merges. Never silently turn a generic family into a fixed count.
 - For memory/cross-modal mechanisms, maintain independent state identities and directions. Freeze exact approved files and verify local changes with same-host render comparison. See `docs/CASE65_68_FIGURE_TRIAL_LESSONS_20261130.md`.
 
+## Cases 69–72: source-specific visual grammar and fidelity gate
+
+- Preserve source palette semantics, line styles, arrow endpoints/directions, branch/merge topology, repeated objects, and source-specific scientific glyphs. Never impose the default pastel palette on a monochrome or saturated source. Do not simplify away operators, tree-edit actions, subgraphs, typed nodes, equations or constraints merely to make the drawing cleaner.
+- For complex mechanisms, use an overview plus one or more source-linked detail views. Keep module identity, zoom leaders, interfaces and data lineage explicit. Avoid crowding by distributing scientific content across slides rather than shrinking fonts or deleting semantics.
+- Source PDF vector geometry can serve as a fidelity scaffold when semantic redraw loses source grammar. Prefer native DrawingML paths and recover safe text spans as editable text. Clearly disclose outlined math/text and source-native raster exceptions. Vector tracing is source-faithful reproduction, not proof of original scientific understanding or independent illustration generation.
+- Review each arrow and connector against the source, including start/end/direction and causal/visibility rules. Render the actual PPTX, inspect source palette and critical edge topology, and provide provenance and editability boundaries. Keep visual acceptance, scientific review and Office-host verification distinct.
+- See `docs/CASE69_72_FIGURE_TRIAL_LESSONS_20261130.md` for case-specific evidence and transfer lessons.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
