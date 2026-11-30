@@ -123,6 +123,15 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Audit actual PPTX picture objects and actual rendered content, including source-derived picture area and role, typography, arrow endpoints and shadows. Keep source-selection, user visual acceptance, scientific correctness and Office-host acceptance distinct. See `docs/CASE45_48_FIGURE_TRIAL_LESSONS_20261130.md`.
 
 
+## Cases 49–52: architecture-level composition training gate
+
+- Retain basic tensor, graph, tree/mask and numerical-symbolic primitives as foundation references, but do not select further standalone basic mechanisms as complex training examples. Zero raster assets, native-object counts and local parameter variation do not establish architecture-level composition ability.
+- For cases 53–56 and subsequent training cohorts, prefer complete complex scientific workflows or organizational/method architectures over isolated operator figures. Require substantive source-visible evidence of scientific scope, hierarchy, dependency, varied visual grammar, nontrivial composition, and transferable architectural capability. Review the real source artwork and caption before selection, document rejection reasons, and use `dist/skill_tests/batch06/complex_architecture_selection_rubric.json` for the manual intake review.
+- Use source-supported multi-stage, multi-branch and cross-level organization where the science warrants it. Preserve nested computation, real merge/branch points, interfaces, interaction and feedback; never invent complexity merely to meet a visual criterion. Avoid generic rectangular workflows or decorative detail. Keep scientific mechanism density, typography and actual final-size rendered review as separate requirements.
+- Require an independently source-derived hierarchy and critical-edge checklist, whole-figure composition review, editable semantic reconstruction, and at least one bounded architecture-level adaptation or reusable component/layout test. A technically correct local operator does not substitute for a complete architecture.
+- Prioritize no-photo/no-screenshot mechanism regions for training; do not strip essential evidence or ban necessary imagery from normal scientific figures. A high-quality reference with low training value belongs in the foundation library, not the complex architecture cohort. See `docs/CASE49_52_FIGURE_TRIAL_LESSONS_20261130.md`.
+
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.

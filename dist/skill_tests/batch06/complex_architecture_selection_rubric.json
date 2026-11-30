@@ -1,0 +1,46 @@
+{
+  "schema_version": "ppt-skill.complex-architecture-selection-rubric.v1",
+  "applies_to": "future skill-training cohorts beginning at cases 53–56",
+  "basis": "User feedback after cases 49–52; proposed operational screening rules, not calibrated journal standards.",
+  "hard_reject": [
+    "Standalone basic operator, small local mechanism, or isolated graph/tree/matrix with no substantive architecture context",
+    "Dominant scientific information copied as photos/screenshots/whole image assets",
+    "Many repeated boxes/arrows but insufficient distinct scientific transformations, relations, or hierarchy",
+    "Source figure/caption unavailable or critical meaning cannot be verified",
+    "Poor original composition despite topic novelty or venue prestige"
+  ],
+  "required_evidence": [
+    {
+      "id": "scope",
+      "question": "Does the selected figure depict a complete method/system or substantial multi-mechanism scientific subarchitecture rather than a standalone operator?",
+      "evidence": "Source figure number, caption, exact crop, list of source-supported scientific mechanisms."
+    },
+    {
+      "id": "hierarchy",
+      "question": "Are there meaningful architectural levels and compound modules with internal computations?",
+      "evidence": "Identify whole-system regions, submodules, and key internal scientific visual units."
+    },
+    {
+      "id": "dependency",
+      "question": "Does the figure require nontrivial scientific dependency organization?",
+      "evidence": "Source-grounded parallel branches, aggregation, cross-level handoffs, interactions or feedback; do not require or invent a relation absent from the source."
+    },
+    {
+      "id": "grammar",
+      "question": "Does the science require varied visual grammars rather than repeated generic boxes?",
+      "evidence": "Record source-specific tensors, graph/state structures, operators, distributions, geometric primitives, formulas or physical representations where present."
+    },
+    {
+      "id": "composition",
+      "question": "Does the source require genuine compositional decisions while remaining readable and well organized?",
+      "evidence": "Reading order, meaningful spatial grouping, hierarchy, routing, internal density, title/annotation placement, final-size legibility."
+    },
+    {
+      "id": "transfer",
+      "question": "Will reproducing the figure improve a capability not already demonstrated by isolated primitives?",
+      "evidence": "At least one new architecture-level skill, corresponding reusable component or layout rule, and a future source-grounded variation test."
+    }
+  ],
+  "decision_policy": "All required dimensions must have substantive source evidence, not just asserted scores or primitive counts. Review the actual image and caption before admission. Retain rejected candidates and reasons. No universal shape count, branch count, or complexity score. Do not add artificial complexity or invent edges to satisfy this rubric. A photo-free architecture is preferred for this cohort; essential scientific images remain valid in normal research figures.",
+  "cohort": "Four cases, neural networks, knowledge graphs, LLMs, mathematical/physics fusion. Prefer full architectures over isolated local diagrams. User review remains required."
+}
