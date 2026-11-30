@@ -115,5 +115,14 @@
     "Source-guided reflow/expansion is not pixel-identical reproduction; case74 and case76 include paper-method explanatory expansions.",
     "Case73 uses editable tensor grids instead of source photographs; case76 uses schematic functional symbols instead of source field thumbnails. No fabricated numerical data.",
     "Case42 historical replacement reproduction remains separate; no main merge."
-  ]
+  ],
+  "github": {
+    "branch": "feature/batch12-complex-architecture-20261130",
+    "latest_evidence_commit": "278b6111e0773b236547ee925cf6e85a74022fb8",
+    "source_intake_workflow_run": 46452565883,
+    "source_intake_conclusion": "success",
+    "vector_asset_validation_run": 46452565395,
+    "vector_asset_validation_conclusion": "success",
+    "main_unchanged": true
+  }
 }
