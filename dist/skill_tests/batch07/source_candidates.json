@@ -1,0 +1,120 @@
+{
+  "schema_version": "batch07.complex_architecture_intake.v1",
+  "date": "2026-11-30",
+  "status": "candidate_selected_from_visual_source_review",
+  "training_policy": "Full methods with nested computation, source-grounded branches, no photos; original composition is a reference, not a generic layout template. Avoid claiming full automatic semantic fidelity.",
+  "rejected": [
+    {
+      "name": "LATS Figure 2",
+      "reason": "isolated search stage comparisons repeat simple trees"
+    },
+    {
+      "name": "MAP Figure 1",
+      "reason": "generic module boxes despite feedback loops"
+    },
+    {
+      "name": "PDEformer Figure 1 (2024)",
+      "reason": "compact but too few architectural levels for this cohort"
+    },
+    {
+      "name": "ReST-MCTS Figure 1",
+      "reason": "single tree plus two training heads, overlaps existing tree examples"
+    }
+  ],
+  "cases": [
+    {
+      "case": 53,
+      "theme": "neural_network",
+      "title": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting",
+      "figure": "Figure 2",
+      "urls": [
+        "https://arxiv.org/pdf/1912.09363v3"
+      ],
+      "page": 5,
+      "crop": [
+        0.218,
+        0.232,
+        0.781,
+        0.473
+      ],
+      "scope": "Entire architecture, GRN and variable selection insets",
+      "training": [
+        "three input families and static conditioning",
+        "temporal encoder-decoder, shared attention, quantile heads",
+        "nested GRN and variable selection operator structure",
+        "long skip and context routes"
+      ]
+    },
+    {
+      "case": 54,
+      "theme": "knowledge_graph",
+      "title": "JointLK: Joint Reasoning with Language Models and Knowledge Graphs for Commonsense Question Answering",
+      "figure": "Figure 2",
+      "urls": [
+        "https://aclanthology.org/2022.naacl-main.372.pdf",
+        "https://aclanthology.org/anthology-files/pdf/naacl/2022.naacl-main.372.pdf"
+      ],
+      "page": 2,
+      "crop": [
+        0.155,
+        0.082,
+        0.846,
+        0.34
+      ],
+      "scope": "Entire architecture and both scientific insets",
+      "training": [
+        "parallel LM/KG streams",
+        "stacked joint reasoning and dynamic pruning",
+        "affinity and bidirectional attention matrices",
+        "source graph-to-pruned graph state evolution"
+      ]
+    },
+    {
+      "case": 55,
+      "theme": "llm",
+      "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+      "figure": "Figure 3",
+      "urls": [
+        "https://arxiv.org/pdf/2402.07630"
+      ],
+      "page": 5,
+      "crop": [
+        0.175,
+        0.09,
+        0.825,
+        0.263
+      ],
+      "scope": "Entire four-stage framework",
+      "training": [
+        "offline graph indexing and online query retrieval",
+        "node/edge ranking and PCST",
+        "graph soft prompt and textualized graph fusion",
+        "frozen/trainable module boundaries"
+      ]
+    },
+    {
+      "case": 56,
+      "theme": "mathematical_physics_fusion",
+      "title": "PhyICNet: Physics-informed interactive learning convolutional recurrent network for spatiotemporal dynamics",
+      "figure": "Figure 1",
+      "urls": [
+        "https://www.aimspress.com/aimspress-data/era/2024/12/PDF/era-32-12-310.pdf"
+      ],
+      "page": 3,
+      "crop": [
+        0.126,
+        0.272,
+        0.867,
+        0.631
+      ],
+      "scope": "Entire a–d panel architecture",
+      "training": [
+        "multi-time-step residual recurrence",
+        "alternating hidden/input interactions",
+        "grid boundary padding and physical constraints",
+        "discretized differential residual"
+      ]
+    }
+  ],
+  "carryover": "Case 42 replacement reconstruction remains separate; no main merge."
+}
