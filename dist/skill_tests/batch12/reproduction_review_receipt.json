@@ -1,7 +1,7 @@
 {
   "schema_version": "batch12.review.v1",
   "date": "2026-11-30",
-  "status": "R3_RENDERED_AWAITING_USER_REVIEW",
+  "status": "USER_REVIEW_74_ACCEPTED_73_75_76_REVISED",
   "source_intake": {
     "workflow_run": 46445352201,
     "artifact": 15390439283,
@@ -37,7 +37,9 @@
         "46ffd6b1ae58171ad19e839af89f12992f266da8177bbe6a500b3f32f572814e",
         "b2f499f9e49bfc2283b277891aa4fc09309bec03c4cb714caff157439514fa3c",
         "9ba03d14a46912a1f5f8d3b87181c0c0af19538ac502d09a177ff4bed2079e8f"
-      ]
+      ],
+      "user_review": "revision_requested",
+      "freeze": false
     },
     {
       "case": 74,
@@ -56,7 +58,9 @@
         "6e35048ed6d2ce1c8eaaaf43a3819be724cd92cb72683b8aedb94ba8bc19915c",
         "ed78b526689f27ef21e75672d7f7cbf34fec4516ec59400bdecfd4eb3f2f20fc",
         "77488c241cd89975972cc81238ce29db3fccc54b940d38d9243e55ad22f0f071"
-      ]
+      ],
+      "user_review": "accepted_frozen",
+      "freeze": true
     },
     {
       "case": 75,
@@ -75,7 +79,9 @@
         "9f0eab3a6ce56b9db34d83336e0bd61c0725ebabc5c390e0d16671922e5a8030",
         "d132931e01a39311ba49006919f7e1c5338fd154392d8e461b4b7d3435608363",
         "c777ce665eb9e5054ae43f77aa50c95e92a425bf9cca4ea1fef8cdee306f7ee1"
-      ]
+      ],
+      "user_review": "revision_requested",
+      "freeze": false
     },
     {
       "case": 76,
@@ -95,7 +101,9 @@
         "212f87fa3d08ce21509a6dc7026ec20d574e000462ca4b42519b1c3b3475271c",
         "4e58534c044926ceb085c34febf41a6c577f13afad7cd211cd61f55811930244",
         "61728ef75272a5f0e865c382cbc8d2c3c68cab5b82448abc5e355e7edaf52594"
-      ]
+      ],
+      "user_review": "revision_requested",
+      "freeze": false
     }
   ],
   "aggregate": {
@@ -124,5 +132,10 @@
     "vector_asset_validation_run": 46452565395,
     "vector_asset_validation_conclusion": "success",
     "main_unchanged": true
+  },
+  "user_feedback": {
+    "date": "2026-11-30",
+    "quote": "73例遗漏细节；74例通过；75例布局调整；76例，图片遗漏了",
+    "scope": "74 R3 accepted and frozen. 73/75/76 require R4 review."
   }
 }

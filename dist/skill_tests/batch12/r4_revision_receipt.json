@@ -1,0 +1,137 @@
+{
+  "schema_version": "batch12.r4.review.v1",
+  "date": "2026-11-30",
+  "status": "R4_RENDERED_PENDING_USER_REVIEW_73_75_76_74_FROZEN",
+  "parent_commit": "2a506892f9da1acffcf27b81b75423ba0d297db3",
+  "delivery": {
+    "filename": "PPT-Skill_Cases73-76_R4_review.zip",
+    "sha256": "87f9d08129430877a2fa335f2bb69a172613376870820d123bc2be4c3f22a012",
+    "builder_sha256": "40891ad7bafd1450c073a23e6623f428f785d0feea4b759025834c8603d3ada4",
+    "audit_sha256": "91e3f4c204c1dc0e79c69f7b23d019d0de90b585f62d6000d8be46509c135102",
+    "distribution": "Conversation package; repository retains evidence metadata, not artwork/source PDFs."
+  },
+  "render_host": "LibreOffice PPTX -> PDF, pdftoppm 115dpi",
+  "cases": [
+    {
+      "case": 73,
+      "revision": "R4",
+      "slides": 3,
+      "native_editable_objects": 205,
+      "source_picture_objects": 2,
+      "media_files": 2,
+      "native_text_runs": 122,
+      "slide_xml_identical_to_R3": [],
+      "pptx_sha256": "f92da98426636d65ee7eb6a46d57d8b86006786d1e9a99da158cdc88f67023d5",
+      "pdf_sha256": "f2bc6e58dcd2fa0241cd558f06d43b887ed1f0c3b83656a7de675c2ff7c21e21",
+      "png_sha256": [
+        "f03cdf73d78bdf223cf392828dc462c66132093d63189729b5bd507e4e580b91",
+        "20ee22247a81c1d2dbae1aa2b49a52359b34813aafa7b8d44efbc5bed46c8fd0",
+        "a3700684d94e7fdac799ea643e1eb4cea252b68f9c3874455d3ab32e6a34348f"
+      ],
+      "repair": "Source Fig2 scale transitions, three concat operators, two channel projections, input residual, original degraded/restored image pair, native MDTA/GDFN branches, attention matrix, operators and dimensions.",
+      "minimum_native_font_pt": 12,
+      "minimum_rendered_pdf_font_pt": 11.991,
+      "out_of_bounds": [],
+      "explicit_outer_shadows": 0,
+      "rendered": true,
+      "byte_identical_baseline": false,
+      "user_review": "pending"
+    },
+    {
+      "case": 74,
+      "revision": "R3",
+      "slides": 3,
+      "native_editable_objects": 106,
+      "source_picture_objects": 0,
+      "media_files": 0,
+      "native_text_runs": 87,
+      "slide_xml_identical_to_R3": [
+        1,
+        2,
+        3
+      ],
+      "pptx_sha256": "caf4f2ee13a4bd81edc9f1431916328d3b56f400e2cf3b7bc2ff85042553d1e0",
+      "pdf_sha256": "a9ca02de647e4db19bfb311912d4eda86351c79d2f5f05e9ea3db4662a50f4c6",
+      "png_sha256": [
+        "9338a073dbb721ed3b283087c8687cf9a4a6f19372383390005db888f77897aa",
+        "452bb01625e21367ddb4ef12e8e8a7bca9a030adaec561126dcba16fb47eed21",
+        "fbcbd17ad8b6dac3035c488e4533c1a066d3167166f39bfa934b2c45933d2839"
+      ],
+      "repair": "No change to approved PPTX; byte identical to R3. Fresh render only.",
+      "minimum_native_font_pt": 12,
+      "minimum_rendered_pdf_font_pt": 11.991,
+      "out_of_bounds": [],
+      "explicit_outer_shadows": 0,
+      "rendered": true,
+      "byte_identical_baseline": true,
+      "user_review": "accepted_frozen"
+    },
+    {
+      "case": 75,
+      "revision": "R4",
+      "slides": 3,
+      "native_editable_objects": 162,
+      "source_picture_objects": 0,
+      "media_files": 0,
+      "native_text_runs": 90,
+      "slide_xml_identical_to_R3": [
+        2,
+        3
+      ],
+      "pptx_sha256": "a39df30cac5c1516103690c36f2b257dfcbde34a33ac1fb60fde50bbe11b3c8a",
+      "pdf_sha256": "5e7872f9badf972f8d344f4a86fe0d9530c1dd28d8ce415c594b7e197d2f3d80",
+      "png_sha256": [
+        "c321afd405bd53f17ab07d68d72f4cc6d1f2517c244bf90c0d1ab84fc0daec52",
+        "333ecb6e6ad60b5eda790037b85d3c52507dc76227789ed4a9bca54fcfefae2d",
+        "9ad7b8006ff265eea52f05a7b71def39b6fb383c9007db8bec586172b12b4775"
+      ],
+      "repair": "Redraw overview with top task/completion, central task/progress ledger and nested inner loop, separate yes/no decision routes, bottom common agent dispatch/response. Retain slides 2–3 XML.",
+      "minimum_native_font_pt": 12,
+      "minimum_rendered_pdf_font_pt": 11.991,
+      "out_of_bounds": [],
+      "explicit_outer_shadows": 0,
+      "rendered": true,
+      "byte_identical_baseline": false,
+      "user_review": "pending"
+    },
+    {
+      "case": 76,
+      "revision": "R4",
+      "slides": 4,
+      "native_editable_objects": 121,
+      "source_picture_objects": 4,
+      "media_files": 4,
+      "native_text_runs": 77,
+      "slide_xml_identical_to_R3": [
+        2,
+        3,
+        4
+      ],
+      "pptx_sha256": "791e717d160bb43b4c93a6b35a54001729bd05c060b53dd76fea9a4bc5d75ed1",
+      "pdf_sha256": "dc0d90ff171f71ee08cd42224de413abc8a284ab76eb456af5d41804b18d2bd0",
+      "repair": "Restore four original coefficient/solution field image groups with native operator symbols and arrows; distinguish operator learning versus instance optimization; preserve slides 2–4 XML.",
+      "minimum_native_font_pt": 12,
+      "minimum_rendered_pdf_font_pt": 11.991,
+      "out_of_bounds": [],
+      "explicit_outer_shadows": 0,
+      "rendered": true,
+      "byte_identical_baseline": false,
+      "user_review": "pending"
+    }
+  ],
+  "aggregate": {
+    "slides": 13,
+    "native_editable_objects": 594,
+    "source_picture_objects": 6,
+    "min_native_font_pt": 12,
+    "out_of_bounds": 0
+  },
+  "source_picture_policy": "Six source-native image regions retained by explicit review need; no full diagram raster embedding. Editable native connectors and computational shapes distinct from image pixels.",
+  "limitations": [
+    "73,75,76 user approval pending; 74 only accepted/frozen.",
+    "73 all three slides revised; 75/76 only overview revised, unchanged slide XML verified. No claim of local pixel identity.",
+    "Independent scientific review and native Office 2016 verification not performed.",
+    "73 attention matrix schematic. 76 source field images are original crops, not new simulation results.",
+    "Historical case42 separate; no main merge."
+  ]
+}
