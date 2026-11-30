@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "R2_TECHNICAL_CANDIDATE_USER_REVIEW_PENDING",
+  "source_intake_run": 46339321088,
+  "render_host": "LibreOffice 25.2.3.2, actual PPTX->PDF->PNG",
+  "reference_width_inches": 13.333,
+  "local_delivery": {
+    "file": "PPT-Skill_Cases45-48_R2_review.zip",
+    "sha256": "0853ec40e42a82404dc8ef41ae5b59027d012959f5d4b2a6681f3e4363ce49a3",
+    "storage": "conversation delivery only, not uploaded to public repository",
+    "contents": "R1 and R2 editable PPTX, rendered images, A/B pairs, builder and asset/source receipts"
+  },
+  "carryover": "Case42 replacement source approved; editable reproduction pending",
+  "limitations": [
+    "No independent human scientific acceptance",
+    "Office 2016 and final projection-size validation pending",
+    "Source images in cases 45 and 48 are locally retained picture objects, not fully editable inner geometry",
+    "Case 46 source-derived vector geometry is distinct from semantic redraw",
+    "Source and derivative assets not publicly redistributed pending permissions"
+  ],
+  "cases": [
+    {
+      "case_number": 45,
+      "pptx_sha256": "ccfacabe30f7f8ec647581d73e6ef2a36376aaf40dea282da3b927b0b585dd88",
+      "png_sha256": "0040887c1520a9e9a3713ec1fc5bc902c65663adb73d4eedf3fcd9840ab36826",
+      "native_objects": 172,
+      "picture_objects": 5,
+      "min_nominal_font_pt": 10.62,
+      "source_pdf_sha256": "b7222c2e01beca1baf38faba582e74fc31b867694d3100f8316bcdd1c924b5f7",
+      "source_crop_sha256": "7cab24e79997b55edf290ecff627cfda7cf82fc3ef9089126516affca89e3e1a",
+      "bounding_box_violations": 0,
+      "theme_shadow_count": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 46,
+      "pptx_sha256": "1c8281bb614f3b79cd3222cdc6f8d62aa6a905b34fd64c0c49fd480fa510d1b9",
+      "png_sha256": "819280f146f9868fd7e6b22854bdc5b20e7a88e760ec2918bb82336f9a178afe",
+      "native_objects": 208,
+      "picture_objects": 0,
+      "min_nominal_font_pt": 16.24,
+      "source_pdf_sha256": "f1c56101cf7cb3c5fab880ebba8d94c234654d5f91e5bcf233284b5ade4c42f3",
+      "source_crop_sha256": "abff39e015a9da9990771ace52140364f13eaed7591960d29ec19b4cfed6a3f5",
+      "bounding_box_violations": 0,
+      "theme_shadow_count": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 47,
+      "pptx_sha256": "514a7d96bb464105b229a2dc944269a610f0853a5d63a07e87ee0c3ac3271cf8",
+      "png_sha256": "55f29018e252209b91738cc49e264ab1ce7725eb6f6914023d77517352b5d8f8",
+      "native_objects": 116,
+      "picture_objects": 0,
+      "min_nominal_font_pt": 10,
+      "source_pdf_sha256": "7864fce392f65f76ece3c9d3254c9c77d21d4b6ea08a37d79dcdc69c794d3b62",
+      "source_crop_sha256": "83854a583f9f35f9296226e91404f45be7cd824e9f95f47acfa8ff80642ef121",
+      "bounding_box_violations": 0,
+      "theme_shadow_count": 0,
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case_number": 48,
+      "pptx_sha256": "89d1063abef0572dd80d4204e63d444cbea8dbf3856d85d65d09f9dccf7ef559",
+      "png_sha256": "b4b9dec6daab0491837729daf3e1bf8887fc875f18d376d121cefd9428611fde",
+      "native_objects": 121,
+      "picture_objects": 38,
+      "min_nominal_font_pt": 10.49,
+      "source_pdf_sha256": "27a786703544531c7464265d351f89afaf9c7d41bcab29b3c522841b09d47180",
+      "source_crop_sha256": "3189ba6596530322a9702d9f43bc36b8b3449849b13521e15eb4386d0f5851ac",
+      "bounding_box_violations": 0,
+      "theme_shadow_count": 0,
+      "rendered": true,
+      "user_review": "pending"
+    }
+  ]
+}
