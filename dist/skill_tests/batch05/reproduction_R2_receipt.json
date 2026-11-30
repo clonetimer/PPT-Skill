@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "R2_TECHNICAL_CANDIDATE_USER_REVIEW_PENDING",
+  "status": "USER_VISUAL_ACCEPTED_TRAINING_VALUE_LIMITED",
   "source_intake_run": 46339321088,
   "render_host": "LibreOffice 25.2.3.2, actual PPTX->PDF->PNG",
   "reference_width_inches": 13.333,
@@ -31,7 +31,8 @@
       "bounding_box_violations": 0,
       "theme_shadow_count": 0,
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case_number": 46,
@@ -45,7 +46,8 @@
       "bounding_box_violations": 0,
       "theme_shadow_count": 0,
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case_number": 47,
@@ -59,7 +61,8 @@
       "bounding_box_violations": 0,
       "theme_shadow_count": 0,
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     },
     {
       "case_number": 48,
@@ -73,7 +76,11 @@
       "bounding_box_violations": 0,
       "theme_shadow_count": 0,
       "rendered": true,
-      "user_review": "pending"
+      "user_review": "accepted_visual",
+      "freeze": true
     }
-  ]
+  ],
+  "user_feedback": "第二批通过，但是这四张图中照片和图片较多，不能增强我们的插图能力。为PPT-Skill积累插图经验，然后下一批",
+  "user_review_date": "2026-11-30",
+  "training_value": "Separate from visual approval. 45 and 48 mixed-source images limited training value; 46 vector-path reconstruction is not equivalent to semantic synthesis; 47 mechanism and formulas positive. No promotion of case 42 carryover."
 }

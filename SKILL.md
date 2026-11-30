@@ -115,6 +115,14 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - **Freeze positive and negative evidence.** Store exact accepted revision hashes and rejected versions. Keep source approval, actual reproduction visual approval, independent scientific review and real-host acceptance distinct; do not advance the next four-case reproduction batch until the pending replacement reconstruction has itself been presented and approved.
 
 
+## Cases 45–48: illustration-learning value gate for training cohorts
+
+- For skill-training reproduction batches, reject photo/screenshot-dominated figures and generic workflow charts even when the originals look polished. Select complex source-visible scientific structures that require actual construction: typed tensors, matrices, graph edges, geometric/physical primitives, mathematical operations, nested operators and computation dependencies.
+- For B06 cases 49–52, select photo-free mechanisms and target zero raster/picture objects in delivered PPTX. Never replace an essential observation with invented graphics or omit source content silently: instead select a different source or explicitly freeze the eligible subfigure. Normal research figures may use scientifically necessary imagery with provenance.
+- Distinguish editable source-vector contour recovery from semantic reconstruction. Require parameterized scientific primitives, stable component identities and source-derived topology; demonstrate transfer with a valid independent parameter or topology variation. Shape counts, raster area and source similarity are diagnostics only.
+- Audit actual PPTX picture objects and actual rendered content, including source-derived picture area and role, typography, arrow endpoints and shadows. Keep source-selection, user visual acceptance, scientific correctness and Office-host acceptance distinct. See `docs/CASE45_48_FIGURE_TRIAL_LESSONS_20261130.md`.
+
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
