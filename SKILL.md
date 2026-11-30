@@ -154,6 +154,13 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - For source-derived composites, identify every figure/region, preserve scientific interfaces, and label the output as a composite adaptation. Do not claim pixel-exact single-source reproduction.
 - Freeze actual editable files, scripts, hashes and render evidence before declaring a revision complete. For local edits protect non-target XML/order and compare actual rendered pixels outside declared regions. See `docs/CASE61_64_FIGURE_TRIAL_LESSONS_20261130.md`.
 
+## Cases 65–68: enlargement, color identity, interpretive views and open cardinality
+
+- A local enlarged view must have a source module identity and explicit zoom relationship. Reconstruct source-specific internal arrangement and scientific curve/arrow grammar; distinguish ordered time states from attention links.
+- Maintain color/mark identity between graph entities, natural-language descriptions and symbolic computational views. Keep symbolic IDs where needed for computation, but omit redundant indices from interpretation views when the source does not require them. Give relationship arrows readable heads and clear label clearance at actual placement.
+- Treat ellipses, repeated-family notation and generic first/last indices as scientific content. Preserve open cardinality throughout typed encoders, K/V paths, repeated layers and merges. Never silently turn a generic family into a fixed count.
+- For memory/cross-modal mechanisms, maintain independent state identities and directions. Freeze exact approved files and verify local changes with same-host render comparison. See `docs/CASE65_68_FIGURE_TRIAL_LESSONS_20261130.md`.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.
