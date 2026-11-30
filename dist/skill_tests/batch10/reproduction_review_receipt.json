@@ -1,7 +1,7 @@
 {
   "schema_version": "batch10.visual_review.v1",
   "date": "2026-11-30",
-  "status": "RENDERED_CANDIDATES_AWAITING_USER_REVIEW",
+  "status": "USER_REVIEW_67_ACCEPTED_65_66_68_TARGETED_REVISION_REQUESTED",
   "source_intake_run": 46403501672,
   "source_intake_conclusion": "success_with_MSGNet_preprint_fallback",
   "source_intake_artifact": 15370537683,
@@ -47,7 +47,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "limits": "Schematic frequency amplitudes and graph/time-state glyphs; source-guided reflow.",
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     },
     {
       "case": 66,
@@ -79,7 +80,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "limits": "Example scores transcribed from paper; mask derived from transcribed triples and rule, not model output.",
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     },
     {
       "case": 67,
@@ -122,7 +124,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "limits": "Explicit composite adaptation of Fig1+2 and equations 7–11; linear memory update case.",
-      "user_review": "pending"
+      "user_review": "accepted_frozen",
+      "freeze": true
     },
     {
       "case": 68,
@@ -154,7 +157,8 @@
       "explicit_shadows": 0,
       "out_of_bounds": [],
       "limits": "Schematic geometry/function glyphs, not numerical simulation; source-guided reflow.",
-      "user_review": "pending"
+      "user_review": "targeted_revision_requested",
+      "freeze": false
     }
   ],
   "bounded_mechanism_test": {
@@ -168,5 +172,10 @@
     "Source-guided reflows; 67 is an explicit source composite, not pixel-identical reproduction.",
     "Native shape counts and zero bitmaps do not establish academic quality.",
     "Historical Case42 remains separate; no main merge."
-  ]
+  ],
+  "user_feedback": {
+    "date": "2026-11-30",
+    "quote": "65例，原图的左上角是放大的ScaleGraph Block，而我们复现的图使用文本表示的，展示效果差了点，影响不大。但图(c)的intra-series attention需要调整; 66例左下角的颜色需要调整，最下面的Subgraph没有原图便于理解，因为额外加了e_0,r_1等文本导致字体还偏小看不清，箭头也太小了，需要调整；67例审批通过；68例，原图不是只有四种类型，还有省略号表示多种，但复现图中没有了，需要调整",
+    "scope": "67 R3 visually accepted and frozen. Targeted revisions requested for 65, 66, 68."
+  }
 }

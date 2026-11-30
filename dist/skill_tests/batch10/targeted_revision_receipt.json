@@ -1,0 +1,153 @@
+{
+  "schema_version": "batch10.targeted_revision.v1",
+  "date": "2026-11-30",
+  "status": "TARGETED_R4_RENDERED_PENDING_USER_REVIEW",
+  "parent_commit": "335f3a46050dd24de8fc7fddc4162b16643e5c87",
+  "delivery": {
+    "filename": "PPT-Skill_Cases65-68_R4_targeted_review.zip",
+    "sha256": "eed9c746f99574323adaeb848a0fce1d489a0798881c5e8a658237b63aa318d2",
+    "distribution": "Conversation artifact only; includes base PPTX, source crops, original builder primitives, patch.py, audit.py, editable revised files, rendered files, and before/after comparisons."
+  },
+  "cases": [
+    {
+      "case": 65,
+      "revision": "R4",
+      "baseline_shapes": 186,
+      "retained_shapes": 170,
+      "removed_shapes": 16,
+      "revised_shapes": 194,
+      "new_shapes": 24,
+      "regions_inches": [
+        [
+          1.89,
+          0.72,
+          2.44,
+          3.97
+        ],
+        [
+          9.55,
+          4.65,
+          12.67,
+          6.88
+        ]
+      ],
+      "mechanism": "Source-specific vertical three-time-point intra-series structure, offset states, red editable attention arcs and time direction; two zoom leaders indicate (b) expands (a). Qualitative, no numerical weights.",
+      "pptx_sha256": "3ed4994d46ae5d931632792bc33bb60e244011f06f81d23ad9dbf706cf9e99dc",
+      "baseline_sha256": "b11daa760326bbd2d8f965f441c32ef69606e98aed02bc330dd2b9d4bc2d1982",
+      "changed_pixels": 21999,
+      "png_sha256": "3f29229c240dd917cbc635bd1b82e969114f56c955e4cc1ee3c53a75a1e28689",
+      "pdf_sha256": "5b7f6a28fc382305a75932816969d84fb244978fb8a3872d48c02931bad72308",
+      "unchanged_xml": true,
+      "unchanged_relative_order": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case": 66,
+      "revision": "R4",
+      "baseline_shapes": 374,
+      "retained_shapes": 316,
+      "removed_shapes": 58,
+      "revised_shapes": 349,
+      "new_shapes": 33,
+      "regions_inches": [
+        [
+          0.37,
+          4.4,
+          13,
+          7.05
+        ],
+        [
+          0.37,
+          4.14,
+          0.65,
+          4.45
+        ],
+        [
+          7.7,
+          4.14,
+          8.06,
+          4.45
+        ]
+      ],
+      "mechanism": "Natural source-order entity/relation sequence with source-orange Justin and blue Jaxon, neutral relation text and no repeated e/r indices; enlarged graph and mapping arrows; mask untouched.",
+      "pptx_sha256": "5a0dc9aa72a109ed79cdecd51461283fccbf360463a83bcb0d8b121b0ca33a5a",
+      "baseline_sha256": "7042c9b5a9cd8c2ad29672c0cc56e23f555e4de0434f6c746c264cada06f7a94",
+      "changed_pixels": 247929,
+      "png_sha256": "83f57e0bca2b7bbfe76d2b67050c6a38ad7bd7947aaeca145fb0aa1c1f59913d",
+      "pdf_sha256": "a5a2869051c6e8d7c7c7a287881990e9a508b685077ceca05595b98dae6cc7fa",
+      "unchanged_xml": true,
+      "unchanged_relative_order": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "rendered": true,
+      "user_review": "pending"
+    },
+    {
+      "case": 68,
+      "revision": "R4",
+      "baseline_shapes": 245,
+      "retained_shapes": 136,
+      "removed_shapes": 109,
+      "revised_shapes": 242,
+      "new_shapes": 106,
+      "regions_inches": [
+        [
+          3.38,
+          4.08,
+          6.78,
+          4.45
+        ],
+        [
+          0.48,
+          4.95,
+          12.88,
+          6.75
+        ]
+      ],
+      "mechanism": "Restore explicit open-ended heterogeneous conditional inputs: first three displayed types, ellipsis, final example indexed m with K_m,V_m; matching main bus notation.",
+      "pptx_sha256": "b417d9353ff75de248e1c23361c49866d3902a1b520e78aca66932d485b95ab6",
+      "baseline_sha256": "8b1f6aed33960fdaacc070a064f460eb4255daa8f90026d3f804646448e54d02",
+      "changed_pixels": 113880,
+      "png_sha256": "78dd6e1bd7cee69140cf49e3102dc5234a80e5f7ab01232a0b66b0f4ddef9bac",
+      "pdf_sha256": "462f235d00a0bf2ab23892fa6e7f08d8733ce8c6072ac5a22bb328d7c194879e",
+      "unchanged_xml": true,
+      "unchanged_relative_order": true,
+      "changed_pixels_outside_review_regions": 0,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "embedded_media_count": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "rendered": true,
+      "user_review": "pending"
+    }
+  ],
+  "frozen_case67": {
+    "revision": "R3",
+    "user_review": "accepted",
+    "pptx_sha256": "b9339f4c8733289a0408396ad964524703a7740cc6d45875a724a7eee05f3a13",
+    "byte_identical": true
+  },
+  "render_host": "LibreOffice actual PPTX export; pdftoppm 144dpi; identical host/settings for before and after",
+  "limits": [
+    "User visual approval of 65/66/68 pending",
+    "Source graphs and attention arcs qualitative, not learned attention weights",
+    "Office 2016 host and independent scientific review pending",
+    "Case42 remains separate",
+    "Do not merge main"
+  ]
+}
