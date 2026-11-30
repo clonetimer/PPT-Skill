@@ -1,0 +1,106 @@
+{
+  "schema_version": "batch05.intake.v1",
+  "date": "2026-11-30",
+  "parent": "37ef8c1b377ef26b1f45926ccde32db3a3d65c6f",
+  "numbering": "45-48",
+  "selection": "Each candidate's actual PDF page was visually inspected before selection. Page indices zero-based; normalized crop bounds are initial estimates, require visual verification after byte retrieval. Source selection is not final reproduction acceptance.",
+  "previous_batch": {
+    "case42": "Replacement reference approved; editable reproduction remains open as an independent carryover. User explicitly directed next four; do not promote 42 to reproduction PASS."
+  },
+  "cases": [
+    {
+      "case_number": 45,
+      "theme": "neural_network",
+      "title": "CaMuViD: Calibration-Free Multi-View Detection",
+      "venue": "CVPR 2025",
+      "figure": "Figure 2",
+      "urls": [
+        "https://openaccess.thecvf.com/content/CVPR2025/papers/Daryani_CaMuViD_Calibration-Free_Multi-View_Detection_CVPR_2025_paper.pdf"
+      ],
+      "page": 3,
+      "crop": [
+        0.096,
+        0.089,
+        0.908,
+        0.326
+      ],
+      "anchors": [
+        "projection",
+        "back projection"
+      ],
+      "why": "Source-native tensor geometry, channel-wise projection, matrix multiplication, concatenation, feature fusion and reverse projection; lower reverse reading path connects per-view heads.",
+      "rights": "CVF open-access proceedings; rights retained by copyright holders. Research-review candidate only; verify reuse permission before redistribution."
+    },
+    {
+      "case_number": 46,
+      "theme": "knowledge_graph",
+      "title": "A*Net: A Scalable Path-based Reasoning Approach for Knowledge Graphs",
+      "venue": "NeurIPS 2023",
+      "figure": "Figure 2",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/b9e98316cb72fee82cc1160da5810abc-Paper-Conference.pdf"
+      ],
+      "page": 1,
+      "crop": [
+        0.174,
+        0.089,
+        0.82,
+        0.214
+      ],
+      "anchors": [
+        "Bellman-Ford",
+        "Exhaustive search"
+      ],
+      "why": "Four explicit graph-search mechanisms, edge direction, red critical paths and pruned nodes; comparative topology rather than a workflow of prose.",
+      "rights": "Public proceedings; verify figure reuse rights before redistribution."
+    },
+    {
+      "case_number": 47,
+      "theme": "llm",
+      "title": "Ensembling Large Language Models with Process Reward-Guided Tree Search for Better Complex Reasoning",
+      "venue": "NAACL 2025",
+      "figure": "Figure 2",
+      "urls": [
+        "https://aclanthology.org/2025.naacl-long.515.pdf",
+        "https://aclanthology.org/anthology-files/anthology-files/pdf/naacl/2025.naacl-long.515.pdf"
+      ],
+      "page": 2,
+      "crop": [
+        0.115,
+        0.079,
+        0.883,
+        0.241
+      ],
+      "anchors": [
+        "Expansion",
+        "Backpropagation"
+      ],
+      "why": "Four MCTS stages, model-specific expansion, PRM reward and value update formulas; a clear computational mechanism instead of software modules.",
+      "rights": "ACL Anthology, verify per-paper licence and attribution."
+    },
+    {
+      "case_number": 48,
+      "theme": "mathematical_physics_fusion",
+      "title": "UniPhy: Learning a Unified Constitutive Model for Inverse Physics Simulation",
+      "venue": "CVPR 2025 (arXiv v1 source)",
+      "figure": "Figure 2",
+      "urls": [
+        "https://arxiv.org/pdf/2505.16971v1",
+        "https://openaccess.thecvf.com/content/CVPR2025/papers/Mittal_UniPhy_Learning_a_Unified_Constitutive_Model_for_Inverse_Physics_Simulation_CVPR_2025_paper.pdf"
+      ],
+      "page": 2,
+      "crop": [
+        0.142,
+        0.092,
+        0.889,
+        0.308
+      ],
+      "anchors": [
+        "MPM Simulator",
+        "Training Dataset"
+      ],
+      "why": "Particle/grid physics, deformation gradient and stress, shared latent-conditioned training, source trajectory imagery and separate loss paths.",
+      "rights": "Public preprint/proceedings; verify licence and figure reuse rights before redistribution."
+    }
+  ]
+}
