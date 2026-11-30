@@ -1,0 +1,115 @@
+{
+  "schema_version": "batch08.targeted_revision.v1",
+  "status": "R3_RENDERED_AWAITING_USER_REVIEW",
+  "parent_commit": "b2d8e4a7096abf2fb7aa805473053d6242e8a8b2",
+  "delivery": {
+    "filename": "PPT-Skill_Cases57-60_R3_review.zip",
+    "sha256": "70d081ab674e9c1e735fb70d409310c7ef0067ab229fbe1e3ebf325b1a30d277",
+    "location": "conversation artifact only; package contains local patch and base builder, R2 inputs, R3 outputs and renders, before/after crops, audit"
+  },
+  "render_host": "LibreOffice actual PPTX-to-PDF and pdftoppm at 144dpi",
+  "cases": [
+    {
+      "case": 57,
+      "region": "Latent Correlation Layer",
+      "baseline_count": 791,
+      "revised_count": 861,
+      "removed": 60,
+      "added": 130,
+      "unchanged": 731,
+      "baseline_sha256": "9129713d4578f2955f5b63a2d753aaf47bb6abcde36117e604db017b681f839b",
+      "pptx_sha256": "c4fe4b0888780f6aec1c3e6425ac578d3ca0eb951b0447896418060e42e5b33d",
+      "png_sha256": "23e24c75c294e7d12ea74e80ce8c1227b5ec0087aba94659632afac8b12305ed",
+      "pdf_sha256": "7f2e43538be7b2c5531cf600ccc4db4d485548c49bec7b4355b890cb72b3afab",
+      "mechanism": "StemGNN Fig.1 and section 4.2: time-indexed graph signals share one learned adjacency, GRU and self-attention, schematic topology",
+      "pixel_changed_count": 25396,
+      "review_crop_inches": [
+        1.93,
+        4.45,
+        3.92,
+        6.73
+      ],
+      "changed_pixels_outside_declared_review_crop": 0,
+      "unchanged_shape_xml_verified": true,
+      "min_explicit_font_pt": 12,
+      "min_rendered_span_pt": 11.99,
+      "embedded_media": 0,
+      "picture_objects": 0,
+      "explicit_shadow_count": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 58,
+      "region": "KG-Adapter layer — joint reasoning",
+      "baseline_count": 315,
+      "revised_count": 287,
+      "removed": 144,
+      "added": 116,
+      "unchanged": 171,
+      "baseline_sha256": "fdddd15dfa3f8d4a50deb07657f0abfad4eee6ea73a1e5abe2a96bdb219ae0e5",
+      "pptx_sha256": "75733d30cf1870db3aec732b0b28f2e96c57d058054646303cbaada6a40e0ff9",
+      "png_sha256": "e7ab600b6c555d4a38e9f210c37b55de0c1fddc5ccf1c29ea0c1b0a4c77478ae",
+      "pdf_sha256": "fffecb087df52a6954582be5b3d2f8f059b5063b7d2247bf6269a828e790c062",
+      "mechanism": "KG-Adapter Fig.2 and section 3.3.3: previous adapter states, current LLM gate, GNN and relation triplet, bidirectional Q/KV exchange, dual FFNs, gated return to LLM residual, updated node and relation states",
+      "pixel_changed_count": 297048,
+      "review_crop_inches": [
+        5.65,
+        3.08,
+        13.21,
+        8.2
+      ],
+      "changed_pixels_outside_declared_review_crop": 0,
+      "unchanged_shape_xml_verified": true,
+      "min_explicit_font_pt": 12,
+      "min_rendered_span_pt": 11.99,
+      "embedded_media": 0,
+      "picture_objects": 0,
+      "explicit_shadow_count": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    },
+    {
+      "case": 60,
+      "region": "Temporal bundle",
+      "baseline_count": 422,
+      "revised_count": 387,
+      "removed": 88,
+      "added": 53,
+      "unchanged": 334,
+      "baseline_sha256": "7088cedcf389627eb498a466ad49718810f5232a5636ce6e05a11978fe3ef208",
+      "pptx_sha256": "4237d75e7db5804e7de06d0985189200e01de205a0fc75a00610766091a79fc4",
+      "png_sha256": "397e4d937da6bf00c6e61cff975fab7e4faecfa6da302e5eaca0070c73446ccf",
+      "pdf_sha256": "f7fbc61636abcab02cb45e9d3c581bf0e23fd9ce17a7c2a2d894d89d7e52e8aa",
+      "mechanism": "PI-MGN arXiv:2402.10681v1 section 2.3/2.4 and Fig.1: one decode yields N_TB future mesh fields; explicit time axis and collective per-time-step FEM error input; schematic colors, not recovered numerical data",
+      "pixel_changed_count": 65996,
+      "review_crop_inches": [
+        7.8,
+        5.35,
+        13.1,
+        7.52
+      ],
+      "changed_pixels_outside_declared_review_crop": 0,
+      "unchanged_shape_xml_verified": true,
+      "min_explicit_font_pt": 12,
+      "min_rendered_span_pt": 11.99,
+      "embedded_media": 0,
+      "picture_objects": 0,
+      "explicit_shadow_count": 0,
+      "out_of_bounds": [],
+      "user_review": "pending"
+    }
+  ],
+  "frozen_case59": {
+    "revision": "R2",
+    "user_review": "accepted",
+    "byte_identical": true,
+    "pptx_sha256": "0a87fc2bc4f8f4be22f7a3b27dd731efdbd41193f881c666b3d96dc76f28f303"
+  },
+  "limits": [
+    "Final-size projection readability and independent scientific review pending; no Office2016 host test",
+    "Case60 source-version limitation inherited; mesh and graph representations are schematic",
+    "Case42 carryover remains open",
+    "Local binaries and scripts not added to repository; receipt records hashes and evidence boundaries"
+  ]
+}

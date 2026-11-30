@@ -1,5 +1,5 @@
 {
-  "status": "R2_REVIEW_CANDIDATES_AWAITING_USER_APPROVAL",
+  "status": "USER_REVIEW_59_ACCEPTED_57_58_60_LOCAL_REVISION_REQUESTED",
   "date": "2026-11-30",
   "source_intake_runs": [
     46363931549,
@@ -33,7 +33,9 @@
       "embedded_media": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "local_revision_requested",
+      "freeze": false,
+      "requested_region": "Latent Correlation Layer"
     },
     {
       "case": 58,
@@ -56,7 +58,9 @@
       "embedded_media": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "local_revision_requested",
+      "freeze": false,
+      "requested_region": "KG-Adapter layer — joint reasoning"
     },
     {
       "case": 59,
@@ -79,7 +83,8 @@
       "embedded_media": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "accepted_frozen",
+      "freeze": true
     },
     {
       "case": 60,
@@ -103,7 +108,9 @@
       "embedded_media": 0,
       "explicit_shadows": 0,
       "out_of_bounds": [],
-      "user_review": "pending"
+      "user_review": "local_revision_requested",
+      "freeze": false,
+      "requested_region": "Temporal bundle"
     }
   ],
   "limitations": [
@@ -111,5 +118,9 @@
     "Actual projection/readability at final placement and Office 2016 host pending; larger canvases reduce type size when fit to 16:9",
     "Case 60 is a source-grounded composite adaptation, not strict pixel reproduction",
     "Case42 historical replacement source reproduction remains open"
-  ]
+  ],
+  "user_feedback": {
+    "quote": "57例的Latent Correlation Layer需要调整；58例的KG-Adapter layer - joint reasoning需要调整；59例通过；60例的Temporal bundle需要调整",
+    "scope": "Case 59 R2 user accepted; targeted local revisions requested for 57/58/60; no overall academic or independent domain acceptance inferred"
+  }
 }
