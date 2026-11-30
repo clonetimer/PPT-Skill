@@ -1,0 +1,172 @@
+{
+  "schema_version": "batch10.visual_review.v1",
+  "date": "2026-11-30",
+  "status": "RENDERED_CANDIDATES_AWAITING_USER_REVIEW",
+  "source_intake_run": 46403501672,
+  "source_intake_conclusion": "success_with_MSGNet_preprint_fallback",
+  "source_intake_artifact": 15370537683,
+  "render_host": "LibreOffice 25.2.3.2, PPTX -> PDF -> pdftoppm at 144dpi",
+  "canvas_inches": [
+    13.333,
+    7.5
+  ],
+  "delivery": {
+    "filename": "PPT-Skill_Cases65-68_R3_review.zip",
+    "sha256": "b11e9170c139665bcc572e176202ad82b7b4f54a4a6b8edb00e030e62abb5fa5",
+    "builder_sha256": "21a5d30ec27e765d716ddf6610ae44211cb463dabcfa0344b9c64c9d9f90dfbd",
+    "distribution": "conversation attachment; contains source crop comparisons, PPTX, actual renders, builder, historical R1/R2 scripts and audit. Binary and builder not committed to public repo."
+  },
+  "cases": [
+    {
+      "case": 65,
+      "source_url": "https://arxiv.org/pdf/2401.00423",
+      "source_pdf_sha256": "7990dd94fbc476c7f126b83950b91426a80e38047ad74c1d9eeecda2588a5e13",
+      "regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            53.856,
+            51.48,
+            556.92,
+            208.296
+          ],
+          "sha256": "74ef7e94003616531ef257da3fd123962e9ccd4e569b9a99372e4dd3f605250d"
+        }
+      ],
+      "revision": "R3",
+      "native_shapes": 186,
+      "pptx_sha256": "b11daa760326bbd2d8f965f441c32ef69606e98aed02bc330dd2b9d4bc2d1982",
+      "pdf_sha256": "156e229d5de5ad2c3af9ac30a186eeb838c487ca678215b3a98c42955de6708a",
+      "png_sha256": "b060de1c221f30f49c401dc8d928d4c124db4b64a0246158a1f43896d4dd18a9",
+      "comparison_sha256": "e71500b3567bc0ed7b2809632b64f9fcdb5682cf85a5a858b507868688e1519d",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "limits": "Schematic frequency amplitudes and graph/time-state glyphs; source-guided reflow.",
+      "user_review": "pending"
+    },
+    {
+      "case": 66,
+      "source_url": "https://aclanthology.org/2023.emnlp-main.228.pdf",
+      "source_pdf_sha256": "4e80cf74d13c0057401a8a7470acc8dc164cecace24c9231dadab106e19da1e4",
+      "regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 3,
+          "crop_points": [
+            70.83784411621093,
+            69.03498120117187,
+            517.8901208496094,
+            258.4602344970703
+          ],
+          "sha256": "a53d20e644c7e75cbd17842cb1ee1e85bc73a92c4a7285a9229af39fb09a7b98"
+        }
+      ],
+      "revision": "R3",
+      "native_shapes": 374,
+      "pptx_sha256": "7042c9b5a9cd8c2ad29672c0cc56e23f555e4de0434f6c746c264cada06f7a94",
+      "pdf_sha256": "ed7038ea434e68162d21ff66217e669b6ad24410e446416c0bfba3a364d00c26",
+      "png_sha256": "fcaf2a003ca306d523a966f2455b8b38d2fed5510194658756cf1cecce2e470c",
+      "comparison_sha256": "43cd1377b6b5717099103a33a098bc8e9fbb01106b99e3f6310be930020f3023",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "limits": "Example scores transcribed from paper; mask derived from transcribed triples and rule, not model output.",
+      "user_review": "pending"
+    },
+    {
+      "case": 67,
+      "source_url": "https://arxiv.org/pdf/2404.07143v2",
+      "source_pdf_sha256": "cb1f8b015192764c859bb25050511307c2d9983e2bedb2fa9ebd8dedbc8f3153",
+      "regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 0,
+          "crop_points": [
+            344.556,
+            457.776,
+            500.004,
+            605.088
+          ],
+          "sha256": "e16c7a0d7992d22683d8ab786531805217d6dc98128de372e8095d3b365758aa"
+        },
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            107.1,
+            83.16,
+            504.9,
+            276.408
+          ],
+          "sha256": "89029fe40213e3fa7d6d430fca281bbaf3d3e124e8911a138952b3f3e36f7126"
+        }
+      ],
+      "revision": "R3",
+      "native_shapes": 239,
+      "pptx_sha256": "b9339f4c8733289a0408396ad964524703a7740cc6d45875a724a7eee05f3a13",
+      "pdf_sha256": "9a1caefb03851273633ee55cfdf647db572fc7b9993cb4ae52c40d77d86f1225",
+      "png_sha256": "ea3892567a206b74d6379a3e3fc1a3d125753f95d957cb412291f4758d9c0e62",
+      "comparison_sha256": "a1c80bf76e8d27214766e340663a31bda8bb007482c2b1db387372df6be71017",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "limits": "Explicit composite adaptation of Fig1+2 and equations 7–11; linear memory update case.",
+      "user_review": "pending"
+    },
+    {
+      "case": 68,
+      "source_url": "https://proceedings.mlr.press/v202/hao23c/hao23c.pdf",
+      "source_pdf_sha256": "0610b9455ecb6cb1276d2eee08596265317be260353e0e23d2b847da38067e58",
+      "regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 3,
+          "crop_points": [
+            58.14,
+            64.152,
+            544.068,
+            234.432
+          ],
+          "sha256": "6aba5ee23cf842a1eb0e640a6760084f2383bae8df10c500b917490d68d72cf7"
+        }
+      ],
+      "revision": "R3",
+      "native_shapes": 245,
+      "pptx_sha256": "8b1f6aed33960fdaacc070a064f460eb4255daa8f90026d3f804646448e54d02",
+      "pdf_sha256": "55a6ef069f3340460cb4764566f6fb1f604e4e78b13c5482064ca8b750783bf7",
+      "png_sha256": "271556fc61eb8219d8b0bb973f1c1716758e55e8641e8356c78cb94d3ca31dd7",
+      "comparison_sha256": "275553e8f3aa14291af2d4aa6eb192a8ea757670c72c1516ead52ee42831e655",
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_span_pt": 11.991,
+      "picture_objects": 0,
+      "media_files": 0,
+      "explicit_shadows": 0,
+      "out_of_bounds": [],
+      "limits": "Schematic geometry/function glyphs, not numerical simulation; source-guided reflow.",
+      "user_review": "pending"
+    }
+  ],
+  "bounded_mechanism_test": {
+    "case": 66,
+    "mask_cells": 196,
+    "status": "PASS",
+    "scope": "Cell shape identifiers agree with manually transcribed mask rules: question-to-KG forbidden, KG-to-question allowed and four triple cliques. Not an independent model or numerical validation."
+  },
+  "limits": [
+    "All user visual approvals, independent scientific review, final-size projection review and Office 2016 actual host review pending.",
+    "Source-guided reflows; 67 is an explicit source composite, not pixel-identical reproduction.",
+    "Native shape counts and zero bitmaps do not establish academic quality.",
+    "Historical Case42 remains separate; no main merge."
+  ]
+}

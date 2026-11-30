@@ -1,7 +1,7 @@
 {
   "schema_version": "batch10.intake.v1",
   "date": "2026-11-30",
-  "status": "source_selected_pending_download_and_crop_review",
+  "status": "source_regions_verified_review_candidates_rendered",
   "parent": "64b9de3e7fcddc3c017175e5ad4aa56fb9f2fd71",
   "selection": "Selected from inspected publisher/preprint pages (67 figure 2 still requires crop confirmation). Complete mechanisms and source-derived expansions rather than photographs; avoid generic workflow. Source-only approval and actual visual approval separate.",
   "carryover": "Case42 historical replacement reconstruction remains open.",
@@ -34,7 +34,23 @@
         "reshape and intra-series attention",
         "amplitude-weighted SoftMax aggregation"
       ],
-      "training": "Preserve paired scale/time graph geometries and state lineage; expand adaptive adjacency only using paper equations."
+      "training": "Preserve paired scale/time graph geometries and state lineage; expand adaptive adjacency only using paper equations.",
+      "verified_source_url": "https://arxiv.org/pdf/2401.00423",
+      "source_pdf_sha256": "7990dd94fbc476c7f126b83950b91426a80e38047ad74c1d9eeecda2588a5e13",
+      "verified_regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            53.856,
+            51.48,
+            556.92,
+            208.296
+          ],
+          "sha256": "74ef7e94003616531ef257da3fd123962e9ccd4e569b9a99372e4dd3f605250d"
+        }
+      ],
+      "scope": "Schematic frequency amplitudes and graph/time-state glyphs; source-guided reflow."
     },
     {
       "case": 66,
@@ -62,7 +78,23 @@
         "four attention mask regions",
         "predicted entity scores"
       ],
-      "training": "Derive the typed adjacency mask from the source example; preserve asymmetric question/subgraph visibility."
+      "training": "Derive the typed adjacency mask from the source example; preserve asymmetric question/subgraph visibility.",
+      "verified_source_url": "https://aclanthology.org/2023.emnlp-main.228.pdf",
+      "source_pdf_sha256": "4e80cf74d13c0057401a8a7470acc8dc164cecace24c9231dadab106e19da1e4",
+      "verified_regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 3,
+          "crop_points": [
+            70.83784411621093,
+            69.03498120117187,
+            517.8901208496094,
+            258.4602344970703
+          ],
+          "sha256": "a53d20e644c7e75cbd17842cb1ee1e85bc73a92c4a7285a9229af39fb09a7b98"
+        }
+      ],
+      "scope": "Example scores transcribed from paper; mask derived from transcribed triples and rule, not model output."
     },
     {
       "case": 67,
@@ -97,7 +129,34 @@
         "gated aggregation and projection",
         "segment-level recurrent memory"
       ],
-      "training": "Combine Figs. 1–2 and source equations; preserve memory state identities and distinguish reading, writing, and local attention."
+      "training": "Combine Figs. 1–2 and source equations; preserve memory state identities and distinguish reading, writing, and local attention.",
+      "verified_source_url": "https://arxiv.org/pdf/2404.07143v2",
+      "source_pdf_sha256": "cb1f8b015192764c859bb25050511307c2d9983e2bedb2fa9ebd8dedbc8f3153",
+      "verified_regions": [
+        {
+          "figure": "Fig1",
+          "page_index": 0,
+          "crop_points": [
+            344.556,
+            457.776,
+            500.004,
+            605.088
+          ],
+          "sha256": "e16c7a0d7992d22683d8ab786531805217d6dc98128de372e8095d3b365758aa"
+        },
+        {
+          "figure": "Fig2",
+          "page_index": 2,
+          "crop_points": [
+            107.1,
+            83.16,
+            504.9,
+            276.408
+          ],
+          "sha256": "89029fe40213e3fa7d6d430fca281bbaf3d3e124e8911a138952b3f3e36f7126"
+        }
+      ],
+      "scope": "Explicit composite adaptation of Fig1+2 and equations 7–11; linear memory update case."
     },
     {
       "case": 68,
@@ -127,7 +186,23 @@
         "normalized self-attention",
         "coordinate gate and weighted expert FFNs"
       ],
-      "training": "Typed geometric and mathematical objects, distinct conditional interfaces, geometric gate shared across branches; no fabricated simulation data."
+      "training": "Typed geometric and mathematical objects, distinct conditional interfaces, geometric gate shared across branches; no fabricated simulation data.",
+      "verified_source_url": "https://proceedings.mlr.press/v202/hao23c/hao23c.pdf",
+      "source_pdf_sha256": "0610b9455ecb6cb1276d2eee08596265317be260353e0e23d2b847da38067e58",
+      "verified_regions": [
+        {
+          "figure": "Fig2",
+          "page_index": 3,
+          "crop_points": [
+            58.14,
+            64.152,
+            544.068,
+            234.432
+          ],
+          "sha256": "6aba5ee23cf842a1eb0e640a6760084f2383bae8df10c500b917490d68d72cf7"
+        }
+      ],
+      "scope": "Schematic geometry/function glyphs, not numerical simulation; source-guided reflow."
     }
   ]
 }
