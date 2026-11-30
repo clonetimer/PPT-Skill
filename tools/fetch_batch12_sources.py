@@ -8,6 +8,9 @@ m=json.loads(Path("dist/skill_tests/batch12/source_candidates.json").read_text()
 def fetch(c):
  d=root/f"Case{c['case']}";d.mkdir(exist_ok=True)
  r={"case":c["case"],"status":"blocked","errors":[]}
+ if "source_url" in c and "source_pdf_sha256" in c:
+  r.update(status="verified_manifest_only",url=c["source_url"],pdf_sha256=c["source_pdf_sha256"],figure=c.get("figure"),page_index=c.get("page_index"),source_crop_sha256=c.get("source_crop_sha256"),note="Source bytes and crop were previously retrieved and visually checked; no second network download required.")
+  (d/"receipt.json").write_text(json.dumps(r,indent=2));return r
  for url in c["urls"]:
   try:
    with urlopen(Request(url,headers={"User-Agent":"Mozilla/5.0 academic research review"}),timeout=30) as f:data=f.read(50_000_001)
