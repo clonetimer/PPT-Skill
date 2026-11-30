@@ -1,0 +1,119 @@
+{
+  "schema_version": "batch12.review.v1",
+  "date": "2026-11-30",
+  "status": "R3_RENDERED_AWAITING_USER_REVIEW",
+  "source_intake": {
+    "workflow_run": 46445352201,
+    "artifact": 15390439283,
+    "conclusion": "success"
+  },
+  "render_host": "LibreOffice Impress -> PDF -> pdftoppm 144dpi",
+  "canvas_inches": [
+    13.333,
+    7.5
+  ],
+  "delivery": {
+    "filename": "PPT-Skill_Cases73-76_R3_review.zip",
+    "sha256": "bcb3f86486a99b3d08def24ce2eadd2478be4f8402e4b1b3a3b9cb3a77f35805",
+    "builder_sha256": "50f7528aa1220a9cfebf5c1b63c9b8239c8f32f0767e87df1e108a38ad82a315",
+    "audit_script_sha256": "8d15a5c0365e3c7efaf2370f11369582ebdcdd0e86d5e9690760bad59eb3cf37",
+    "distribution": "Conversation artifact; public repository contains source/provenance and review receipts only, not PDFs or binary artwork."
+  },
+  "cases": [
+    {
+      "case": 73,
+      "slides": 3,
+      "native_shapes": 124,
+      "text_runs": 119,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_font_pt": 11.991000175476074,
+      "picture_objects": 0,
+      "media_files": 0,
+      "outer_shadow_nodes": 0,
+      "out_of_bounds": [],
+      "pptx_sha256": "de94174ff8c1d1ac6768a6aadd52663d3fd1e709ace23e9e0eac12bfa1f95a87",
+      "pdf_sha256": "7d8c631dbd31b61e4044d80b55f68bfb6db8badbefcd0094c1f686552152aaa9",
+      "png_sha256": [
+        "46ffd6b1ae58171ad19e839af89f12992f266da8177bbe6a500b3f32f572814e",
+        "b2f499f9e49bfc2283b277891aa4fc09309bec03c4cb714caff157439514fa3c",
+        "9ba03d14a46912a1f5f8d3b87181c0c0af19538ac502d09a177ff4bed2079e8f"
+      ]
+    },
+    {
+      "case": 74,
+      "slides": 3,
+      "native_shapes": 106,
+      "text_runs": 87,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_font_pt": 11.991000175476074,
+      "picture_objects": 0,
+      "media_files": 0,
+      "outer_shadow_nodes": 0,
+      "out_of_bounds": [],
+      "pptx_sha256": "caf4f2ee13a4bd81edc9f1431916328d3b56f400e2cf3b7bc2ff85042553d1e0",
+      "pdf_sha256": "855e0dd112fa8bce0781f2b0946f125fa763b36d5c0bf6d7c7439c3e70dedc43",
+      "png_sha256": [
+        "6e35048ed6d2ce1c8eaaaf43a3819be724cd92cb72683b8aedb94ba8bc19915c",
+        "ed78b526689f27ef21e75672d7f7cbf34fec4516ec59400bdecfd4eb3f2f20fc",
+        "77488c241cd89975972cc81238ce29db3fccc54b940d38d9243e55ad22f0f071"
+      ]
+    },
+    {
+      "case": 75,
+      "slides": 3,
+      "native_shapes": 122,
+      "text_runs": 77,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_font_pt": 11.991000175476074,
+      "picture_objects": 0,
+      "media_files": 0,
+      "outer_shadow_nodes": 0,
+      "out_of_bounds": [],
+      "pptx_sha256": "2ea775cd792b0a1f376a2559caa7adcbbbb365e574529d142daadba5656cbdac",
+      "pdf_sha256": "925388755c0a7fdf0593969886ba7f52576d95674ca6570e94b9f98b5c39e9b9",
+      "png_sha256": [
+        "9f0eab3a6ce56b9db34d83336e0bd61c0725ebabc5c390e0d16671922e5a8030",
+        "d132931e01a39311ba49006919f7e1c5338fd154392d8e461b4b7d3435608363",
+        "c777ce665eb9e5054ae43f77aa50c95e92a425bf9cca4ea1fef8cdee306f7ee1"
+      ]
+    },
+    {
+      "case": 76,
+      "slides": 4,
+      "native_shapes": 121,
+      "text_runs": 100,
+      "min_native_font_pt": 12,
+      "min_rendered_pdf_font_pt": 11.991000175476074,
+      "picture_objects": 0,
+      "media_files": 0,
+      "outer_shadow_nodes": 0,
+      "out_of_bounds": [],
+      "pptx_sha256": "a601e7340eb11a8f79184792b309f205bccbbad28641311efddb874d84150b89",
+      "pdf_sha256": "d093a4893d6d61bb82c563da6d53d87f24f3f83a574a79c1b3c0539f78af79cb",
+      "png_sha256": [
+        "198aa9f80baa95ccce775f94eaa7b5c8ba2695c01ee65e78cf7ef461722157fc",
+        "212f87fa3d08ce21509a6dc7026ec20d574e000462ca4b42519b1c3b3475271c",
+        "4e58534c044926ceb085f9fdd9bbfa??",
+        "61728ef75272a5f0e865c382cbc8d2c3c68cab5b82448abc5e355e7edaf52594"
+      ]
+    }
+  ],
+  "aggregate": {
+    "slides": 13,
+    "native_shapes": 473,
+    "minimum_native_font_pt": 12,
+    "minimum_rendered_pdf_font_pt": 11.991000175476074,
+    "picture_objects": 0,
+    "media_files": 0,
+    "outer_shadow_nodes": 0,
+    "out_of_bounds": 0
+  },
+  "limitations": [
+    "All four candidates await user visual/academic approval.",
+    "LibreOffice host rendering completed; Office 2016 native-host validation not performed.",
+    "Independent scientific topology/formula review and final print/projection-size review remain pending.",
+    "Source-guided reflow/expansion is not pixel-identical reproduction; case74 and case76 include paper-method explanatory expansions.",
+    "Case73 uses editable tensor grids instead of source photographs; case76 uses schematic functional symbols instead of source field thumbnails. No fabricated numerical data.",
+    "Case42 historical replacement reproduction remains separate; no main merge."
+  ]
+}

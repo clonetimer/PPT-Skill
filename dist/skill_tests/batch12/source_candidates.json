@@ -1,92 +1,80 @@
 {
   "schema_version": "batch12.source_intake.v1",
   "date": "2026-11-30",
-  "status": "source_pdf_intake_pending",
-  "selection": "Four complete complex method architectures, one per theme. Inspect exact figure captions and source pages before freezing crop scopes. No photos as mechanism substitutes; source-native scientific plots may be retained only where semantically necessary.",
+  "status": "source_verified_and_r3_rendered",
+  "selection": "Complex method architectures selected and actual figure crops visually inspected; each one source figure per theme with source-derived detail expansion.",
   "cases": [
     {
       "case": 73,
       "theme": "neural_network",
-      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
-      "urls": [
-        "https://arxiv.org/pdf/2111.09881v2",
-        "https://arxiv.org/pdf/2111.09881"
+      "paper": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "source_url": "https://arxiv.org/pdf/2111.09881v2",
+      "figure": "Figure 2",
+      "page_index": 2,
+      "crop_pdf_points": [
+        45,
+        42,
+        565,
+        263
       ],
-      "pages": [
-        3,
-        4,
-        5
-      ],
-      "target": "Figure 2 full multi-scale encoder-decoder; Figure 3 MDTA/GDFN details",
-      "training": [
-        "multi-scale encoder-decoder and skip paths",
-        "MDTA channel transposition and cross-covariance",
-        "GDFN gated depth-wise convolution",
-        "overlap patch embedding and refinement stages"
-      ]
+      "source_pdf_sha256": "fed6eabacf50fb5f4159ed49ff8f0da1632e3fbc9ef0ff0c19c995e0b50c185d",
+      "source_crop_sha256": "82a63ddc1fc988acee86956f156046d359d0711b5ba2f16cf955178d881c77b4",
+      "scope": "Full four-level encoder-decoder with MDTA and GDFN insets; detail slides expand the two inner mechanisms.",
+      "adaptation": "Source degraded/restored photographs replaced with editable tensor-grid glyphs; native shapes and text, not photos."
     },
     {
       "case": 74,
       "theme": "knowledge_graph",
-      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
-      "urls": [
-        "https://arxiv.org/pdf/2404.16130v1",
-        "https://arxiv.org/pdf/2404.16130"
+      "paper": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "source_url": "https://arxiv.org/pdf/2404.16130v1",
+      "figure": "Figure 1",
+      "page_index": 1,
+      "crop_pdf_points": [
+        104,
+        45,
+        508,
+        284
       ],
-      "pages": [
-        2,
-        3,
-        4
-      ],
-      "target": "Figure 1 indexing and query-time global search architecture",
-      "training": [
-        "text units and entity/relation extraction",
-        "graph construction and community hierarchy",
-        "community summaries and report levels",
-        "map-reduce global query and partial response aggregation"
-      ]
+      "source_pdf_sha256": "33524b3b56910c513affdad8dbf67d14e68edf0572e4debdb09a9f1916463b06",
+      "source_crop_sha256": "fbf48c7deb086db42979697367384bdcad70dcb6b559b7bb4e02d1d90d4448b6",
+      "scope": "Indexing and query-time global search; detail slides expand typed graph extraction, gleaning, Leiden hierarchy and Map-Reduce using §§2–3.",
+      "adaptation": "Source-guided explanatory expansion beyond the overview figure; no image content embedded."
     },
     {
       "case": 75,
       "theme": "llm",
-      "title": "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks",
-      "urls": [
-        "https://arxiv.org/pdf/2411.04468v1",
-        "https://arxiv.org/pdf/2411.04468"
+      "paper": "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks",
+      "source_url": "https://arxiv.org/pdf/2411.04468v1",
+      "figure": "Figure 2",
+      "page_index": 4,
+      "crop_pdf_points": [
+        68,
+        42,
+        528,
+        468
       ],
-      "pages": [
-        2,
-        3,
-        4
-      ],
-      "target": "Figure 1 complete system architecture and orchestrator/ledger mechanism",
-      "training": [
-        "Orchestrator planning and task ledger",
-        "WebSurfer, FileSurfer, Coder, ComputerTerminal specialist agents",
-        "message routing and shared task state",
-        "progress ledger and replanning loop"
-      ]
+      "source_pdf_sha256": "e6620f66ce54a7460c90c854ac5b4dc26200f6f8d9c3b3f969e26ab8774338e9",
+      "source_crop_sha256": "70899525e9a82c826eb20400320f7e0d4144de96cb1b617289418fc69cfb8a84",
+      "scope": "Orchestrator, task/progress ledgers, outer/inner loops and specialist agents.",
+      "adaptation": "Selected architecture Figure 2; screenshot-heavy task demonstration figure intentionally excluded."
     },
     {
       "case": 76,
       "theme": "mathematical_physics_fusion",
-      "title": "Physics-Informed Neural Operator for Learning Partial Differential Equations",
-      "urls": [
-        "https://arxiv.org/pdf/2111.03794v1",
-        "https://arxiv.org/pdf/2111.03794"
+      "paper": "Physics-Informed Neural Operator for Learning Partial Differential Equations",
+      "source_url": "https://arxiv.org/pdf/2111.03794v1",
+      "figure": "Figure 1",
+      "page_index": 1,
+      "crop_pdf_points": [
+        78,
+        38,
+        535,
+        144
       ],
-      "pages": [
-        2,
-        3,
-        4
-      ],
-      "target": "Figure 1 PINO architecture and data/physics-loss computation flow",
-      "training": [
-        "input function and neural operator lifting",
-        "Fourier layers and function-space mapping",
-        "data mismatch and PDE residual paths",
-        "multi-resolution physics loss and gradient feedback"
-      ]
+      "source_pdf_sha256": "47acdfc72c86705fddf9be37909b64d9a4b7b906b5539671fb85208c7fd52772",
+      "source_crop_sha256": "1f8395362426c0eb9c0f53170342771493dfa2519b62d2f490c2f11750fe07ca",
+      "scope": "Operator pre-training and test-time optimization; detail slides expand Fourier layers, PDE residual, boundary and initial-condition equations.",
+      "adaptation": "Source field thumbnails replaced with editable symbolic/functional diagrams; all fields explicitly schematic, not numerical outputs."
     }
   ],
   "carryover": "Historical case42 replacement reproduction remains independent and open."
