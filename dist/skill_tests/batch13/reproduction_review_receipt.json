@@ -86,5 +86,14 @@
     "Source-native scientific image insets are retained where meaningful; not editable pixel-by-pixel. Core architecture diagrams are editable.",
     "Case 80 main pipeline is reconstructed from method description; original Figs.1–2 preserve physical slice visualizations and Fig.3 layer mechanism.",
     "Historical case42 replacement reconstruction remains separate and open. No main merge."
-  ]
+  ],
+  "github": {
+    "branch": "feature/batch13-complex-architecture-20261201",
+    "latest_commit": "62ea2dacba150ee5ce78e16c04b037cb179ba3a3",
+    "vector_asset_validation_run": 46589196122,
+    "vector_asset_validation_conclusion": "success",
+    "source_intake_run": 46586182070,
+    "source_intake_conclusion": "success",
+    "main_unchanged": true
+  }
 }
