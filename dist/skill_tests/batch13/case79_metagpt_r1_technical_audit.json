@@ -1,0 +1,14 @@
+{
+  "revision": "Case79_R1",
+  "slides": 6,
+  "rendered_pages": 6,
+  "native_shapes": 237,
+  "connectors": 76,
+  "picture_objects": 0,
+  "min_diagram_font_pt": 14,
+  "metadata_font_pt": 12,
+  "out_of_bounds": 0,
+  "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi",
+  "sha256_pptx": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+  "sha256_pdf": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275"
+}
