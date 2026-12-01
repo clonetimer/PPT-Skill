@@ -92,3 +92,45 @@ The original source PDF was retrieved from the verified B13 source-intake artifa
 - User review/approval remains pending.
 - Case 80 remains queued until Case 79's user review and revision disposition are complete.
 - No main merge.
+
+
+## R2 implementation result — 2026-12-01
+
+**Status: R2 rendered and technically audited; internal QA candidate; user visual approval pending.**
+
+The targeted R2 restoration has been built as a separate immutable artifact. R1 remains unchanged as the first-pass baseline.
+
+### R2 deliverables and integrity
+
+- Editable deck: `Case79_MetaGPT_R2_editable.pptx`
+- Rendered PDF: `Case79_MetaGPT_R2_editable.pdf`
+- Review package: `PPT-Skill_Case79_MetaGPT_R2_review.zip`
+- PPTX SHA-256: `15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60`
+- PDF SHA-256: `1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3`
+- Package SHA-256: `e2a7951df339e3436e1c2b908a921b0470a39f4afe4ae8acc3fe04c7b0d46da7`
+- Source PDF SHA-256 verified against frozen intake: `17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac`
+
+### R2 coverage
+
+- Figure 1: restores the three-part human SOP / MetaGPT agent collaboration / human interaction composition. Seven human SOP activities remain distinct from five MetaGPT programming phases.
+- Figure 2(A): restores msgA–msgD, all five message fields, role publishers, Engineer subscription, publish/subscribe directionality, and tool affordances. Cross-figure role examples are explicitly distinguished from literal Figure 2 arrows.
+- Figure 2(B): restores Engineer profile, Memory bar, PRD/System Design/Code history messages, code artifact, executable test decision, feedback, debugging and memory retrieval. The maximum-three-retry bound is attributed to §3.3, not falsely claimed as a label visible in Figure 2(B).
+- Figure 3: restores the concrete 2048 game request, Pygame/Python design context, exact Main/Game/GUI/Database call sequence, game loop and game-over branch, class attributes/methods, PRD, competitive analysis, task package, code, QA and source gameplay snapshot.
+
+### Technical audit
+
+- 10/10 pages rendered through LibreOffice PPTX→PDF→PNG at 120 dpi.
+- 483 native PowerPoint shapes; 97 connectors; 0 picture objects.
+- 384 non-empty text runs; minimum explicit font 7.8 pt; maximum 21 pt.
+- Out-of-bounds objects: 0.
+- All reproduced diagram objects are native editable shapes, text or connectors.
+- The source gameplay board is redrawn from the visible Figure 3 snapshot; it is not a newly executed game or benchmark result.
+
+### Remaining gates
+
+- User visual approval remains pending.
+- Independent scientific/domain review remains pending.
+- PowerPoint 2016 native-host open/save/export round-trip remains pending.
+- The R2 deck is source-guided editable reconstruction, not pixel-perfect duplication.
+- Case 80 remains queued until Case 79 R2 receives user disposition.
+- No main merge.
