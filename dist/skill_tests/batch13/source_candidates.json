@@ -82,7 +82,21 @@
       ],
       "verified_source_url": "https://arxiv.org/pdf/2308.00352v7",
       "source_pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
-      "verified_figure_scope": "Figs. 1–3: role hierarchy, message pool, software development process"
+      "verified_figure_scope": "Figs. 1–3: role hierarchy, message pool, software development process",
+      "review_status": "R1_RENDERED_AWAITING_USER_REVIEW",
+      "r1_artifact": {
+        "revision": "R1",
+        "filename": "Case79_MetaGPT_R1_editable.pptx",
+        "package_filename": "PPT-Skill_Case79_MetaGPT_R1_review.zip",
+        "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+        "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+        "slides": 6,
+        "native_shapes": 237,
+        "connectors": 76,
+        "picture_objects": 0,
+        "min_diagram_font_pt": 14,
+        "rendered_pages": 6
+      }
     },
     {
       "case": 80,
