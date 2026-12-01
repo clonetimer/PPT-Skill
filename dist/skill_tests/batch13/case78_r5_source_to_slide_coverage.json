@@ -1,0 +1,42 @@
+[
+  {
+    "slide": 11,
+    "source": "Figure 1(A–B)",
+    "editable": "Natural-language logical query, Win/Citizen predicates, query expression tree, anchor leaves, relation projections, intersection, co-author projection and answer root."
+  },
+  {
+    "slide": 12,
+    "source": "Figure 1(C)",
+    "editable": "Grounded KG entities, directed Win/Citizen/Co-author links, positive/missing answer sets, candidate entities and dotted missing links."
+  },
+  {
+    "slide": 13,
+    "source": "Figure 2(A–B)",
+    "editable": "Abstract query structure, grounded query example, entity/relation labels and root-to-leaves instantiation."
+  },
+  {
+    "slide": 14,
+    "source": "Figure 2(C–E)",
+    "editable": "Forward caching, node cut, backward verification, overlap rejection and traversal-based sampling baseline."
+  },
+  {
+    "slide": 15,
+    "source": "Figure 3 first seven topologies",
+    "editable": "1p,2p,3p,2i,3i,ip,pi with node roles, relation labels, branch merges, intersection operators and node-cut hatching."
+  },
+  {
+    "slide": 16,
+    "source": "Figure 3 remaining seven topologies",
+    "editable": "2u-A,2u-B,2in,3in,inp,pni,pin; distinct operator order for intersection, negation and projection."
+  },
+  {
+    "slide": 17,
+    "source": "Figure 4",
+    "editable": "Two workers, samplers, shared CPU theta_E, local GPU theta_D, asynchronous sparse reads/writes, local gradients and AllReduce."
+  },
+  {
+    "slide": 18,
+    "source": "Figure 5",
+    "editable": "Four concurrent meta-threads, batch-indexed events, CPU/pinned/GPU transfers, CUDA stream, dense and sparse update events."
+  }
+]

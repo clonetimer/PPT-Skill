@@ -1,0 +1,74 @@
+{
+  "schema_version": "ppt-skill.case78-r5-editable-figure-reconstruction.v1",
+  "date": "2026-12-01",
+  "status": "R5_RENDERED_AWAITING_USER_REVIEW",
+  "base": "Case78 R2 12-page detailed deck; R3 slide-11 crop correction superseded by R5",
+  "user_feedback": "78例的11和12页只是图片，不是复现，请调整",
+  "repair": "Replaced source-only figure-image reference pages with eight native editable PowerPoint reconstructions of source Figures 1–5. Source figure crops are not embedded in slides 11–18.",
+  "artifact": {
+    "filename": "PPT-Skill_Case78_R5_figures11-18_editable.zip",
+    "sha256": "2353b3e347a2520bfef484cd9f7a533415ee63f3a28be4d52d2dc0d253bbae64",
+    "pptx_sha256": "92007e2931a4ee707635e388e1651455371a941dbe9ab271642bc4895d1b2dd6",
+    "pdf_sha256": "ff0f24a039e99cb0c429ae49128fd57104d7311f4c8b248ea3adfcd8685faf57",
+    "distribution": "Conversation artifact; public repository stores receipt and coverage metadata, not binaries."
+  },
+  "coverage": [
+    {
+      "slide": 11,
+      "source": "Figure 1(A–B)",
+      "editable": "Natural-language logical query, Win/Citizen predicates, query expression tree, anchor leaves, relation projections, intersection, co-author projection and answer root."
+    },
+    {
+      "slide": 12,
+      "source": "Figure 1(C)",
+      "editable": "Grounded KG entities, directed Win/Citizen/Co-author links, positive/missing answer sets, candidate entities and dotted missing links."
+    },
+    {
+      "slide": 13,
+      "source": "Figure 2(A–B)",
+      "editable": "Abstract query structure, grounded query example, entity/relation labels and root-to-leaves instantiation."
+    },
+    {
+      "slide": 14,
+      "source": "Figure 2(C–E)",
+      "editable": "Forward caching, node cut, backward verification, overlap rejection and traversal-based sampling baseline."
+    },
+    {
+      "slide": 15,
+      "source": "Figure 3 first seven topologies",
+      "editable": "1p,2p,3p,2i,3i,ip,pi with node roles, relation labels, branch merges, intersection operators and node-cut hatching."
+    },
+    {
+      "slide": 16,
+      "source": "Figure 3 remaining seven topologies",
+      "editable": "2u-A,2u-B,2in,3in,inp,pni,pin; distinct operator order for intersection, negation and projection."
+    },
+    {
+      "slide": 17,
+      "source": "Figure 4",
+      "editable": "Two workers, samplers, shared CPU theta_E, local GPU theta_D, asynchronous sparse reads/writes, local gradients and AllReduce."
+    },
+    {
+      "slide": 18,
+      "source": "Figure 5",
+      "editable": "Four concurrent meta-threads, batch-indexed events, CPU/pinned/GPU transfers, CUDA stream, dense and sparse update events."
+    }
+  ],
+  "technical": {
+    "slides": 18,
+    "native_shapes": 1149,
+    "connectors": 398,
+    "picture_objects_all_slides": 0,
+    "picture_objects_slides_11_18": 0,
+    "min_explicit_font_pt": 12,
+    "out_of_bounds": 0,
+    "rendered_pages": 18,
+    "render_host": "LibreOffice PPTX→PDF→PNG 120dpi"
+  },
+  "limitations": [
+    "Awaiting user visual and scientific-semantic approval.",
+    "Source-guided vector reconstruction is not pixel-exact reproduction; operator semantics and source topology should be visually reviewed.",
+    "LibreOffice rendering completed; Office 2016 native-host verification and independent scientific review not completed.",
+    "No changes to cases79–80; sequential workflow continues only after case78 approval. Case42 carryover separate."
+  ]
+}
