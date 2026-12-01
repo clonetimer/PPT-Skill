@@ -1,0 +1,5 @@
+# Case 73 R5: restore missing lower-right source subfigures
+
+User identified that the lower-right part of Restormer Figure 2 was missing in the R4 overview. R5 removes the text-only expanded-block placeholder and restores the complete source (b) GDFN and (a) MDTA subfigures at the lower-right of overview slide 1. The existing detailed native editable reconstructions remain on slides 2 and 3. The two overview insets are source-image crops, not individually editable. The original degraded/restored example image pair remains. The footer is normalized to 12 pt and all slide revision badges read R5.
+
+Actual LibreOffice 25.2.3.2 PPTX→PDF→PNG render checked. Three slides; 195 non-picture native shapes, four picture objects, minimum explicit native font 12 pt, zero out-of-bounds objects. Slides 2–3 rendered identically to R4 outside the revision badge. Package and hashes in `dist/skill_tests/batch12/case73_r5_lower_right_repair_receipt.json`. Case73 R5 awaits user approval. Case74 remains accepted; cases75/76 have not been approved in this review. No main merge.

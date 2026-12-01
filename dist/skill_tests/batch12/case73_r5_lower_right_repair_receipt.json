@@ -1,0 +1,53 @@
+{
+  "schema_version": "batch12.case73_r5_followup.v1",
+  "date": "2026-12-01",
+  "status": "RENDERED_PENDING_USER_REVIEW",
+  "base_revision": "Case73_R4",
+  "revision": "Case73_R5",
+  "source": {
+    "paper": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+    "figure": "Figure 2(a),(b)",
+    "source_crop_sha256": "82a63ddc1fc988acee86956f156046d359d0711b5ba2f16cf955178d881c77b4",
+    "panel_b": {
+      "crop_pixels": [
+        1185,
+        255,
+        2080,
+        515
+      ],
+      "sha256": "459d15a6d59dc86ce38c7d506669cbe1c360ce16e1ca72b78771c9a2c542c608"
+    },
+    "panel_a": {
+      "crop_pixels": [
+        1080,
+        510,
+        2080,
+        860
+      ],
+      "sha256": "0336da5523fcf72da2614853ecc4dedf14ffa2f204ff19965e1a868254b367ab"
+    }
+  },
+  "repair": "The R4 overview's lower-right text-only MDTA/GDFN placeholder was removed. The complete source subfigures (b) GDFN and (a) MDTA were inserted in the lower-right in original order. The existing editable native-shape detail reconstructions remain on slides 2 and 3. Header revision label updated to R5; overview footer corrected to 12 pt.",
+  "artifact": {
+    "filename": "PPT-Skill_Case73_R5_lower_right_repair.zip",
+    "sha256": "60113aca32d25e3245cbb183fdae2667580cc1a1d06fe75fbd8101818e677801",
+    "pptx_sha256": "50b38438549f47199fec5daa87273398dc59b3db49c402298678d76a24958034",
+    "pdf_sha256": "434f20049e915e8f8d38a7e7afa104227e6b758e9f81c00ba06a72cdbf717277",
+    "distribution": "Conversation artifact; not uploaded to repository."
+  },
+  "technical": {
+    "slides": 3,
+    "render_host": "LibreOffice 25.2.3.2 PPTX->PDF->PNG",
+    "native_shape_count": 195,
+    "picture_objects": 4,
+    "min_explicit_font_pt": 12,
+    "out_of_bounds": 0,
+    "slide2_3_render_diff_outside_revision_badge": 0,
+    "source_insets": "Two source-native mechanism subfigures in slide 1; degraded/restored example image pair retained. The mechanism detail slides remain editable native shapes."
+  },
+  "limitations": [
+    "The two overview insets are original source image crops, not individually editable; slides 2–3 provide native editable mechanism reconstructions.",
+    "Office 2016 actual-host verification and independent scientific review not performed.",
+    "Case 73 R5 awaits user visual approval; Case 74 remains accepted/frozen; 75/76 R4 remain pending."
+  ]
+}

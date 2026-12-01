@@ -1,7 +1,7 @@
 {
   "schema_version": "batch12.r4.review.v1",
   "date": "2026-11-30",
-  "status": "R4_RENDERED_PENDING_USER_REVIEW_73_75_76_74_FROZEN",
+  "status": "CASE73_R5_PATCH_RENDERED_PENDING_USER_REVIEW",
   "parent_commit": "2a506892f9da1acffcf27b81b75423ba0d297db3",
   "delivery": {
     "filename": "PPT-Skill_Cases73-76_R4_review.zip",
@@ -133,5 +133,10 @@
     "Independent scientific review and native Office 2016 verification not performed.",
     "73 attention matrix schematic. 76 source field images are original crops, not new simulation results.",
     "Historical case42 separate; no main merge."
-  ]
+  ],
+  "latest_followup": {
+    "date": "2026-12-01",
+    "user_request": "73例，原图右下角的部分，复现图似乎缺失了，需要调整",
+    "action": "Restored original Figure 2 subfigures (b) GDFN and (a) MDTA as separate source insets in the lower-right of slide 1. Retained editable native MDTA/GDFN mechanism detail slides 2 and 3."
+  }
 }
