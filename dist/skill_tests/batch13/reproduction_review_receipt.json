@@ -53,10 +53,10 @@
       "focus": "Natural-language logical query and grounded KG; bidirectional sampling; 12 query topologies; CPU/GPU pipeline; original Fig.3 taxonomy.",
       "revision": "R2",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "R2_pending",
+      "user_review": "pending",
       "freeze": false,
-      "package_sha256": "9f7e0fa026a6eb88acebffa33c24734c3b9af7ed6683f66abc20a8a6163151ab",
-      "coverage": "Figures 1–5, Equation 2, Table 1 and Sections 3.1–4.3; 12-slide source-to-slide matrix"
+      "package_sha256": "dd5e02dd353bdbe28eb138e9f51026105cb40240525481628829945792238b12",
+      "coverage": "Figures 1–5, Eq.2, Table 1 and §§3.1–4.3; 12-slide source coverage matrix"
     },
     {
       "case": 79,

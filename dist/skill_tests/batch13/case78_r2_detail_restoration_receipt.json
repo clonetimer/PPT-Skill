@@ -36,7 +36,7 @@
   ],
   "artifact": {
     "filename": "PPT-Skill_Case78_R2_detail_restoration_review.zip",
-    "sha256": "9f7e0fa026a6eb88acebffa33c24734c3b9af7ed6683f66abc20a8a6163151ab",
+    "sha256": "dd5e02dd353bdbe28eb138e9f51026105cb40240525481628829945792238b12",
     "pptx_sha256": "b505eb705505e8066321d775684f34a71d9537ab252e7dd889316bacf27eea36",
     "pdf_sha256": "1770b280e1f15d867fbf5f138de455ad05446eb240e04d504fd886ed906128c1",
     "distribution": "Conversation artifact; includes R1 baseline, editable R2, actual PDF/PNG, source figure crops, R1/R2 comparison, source coverage and builder."
