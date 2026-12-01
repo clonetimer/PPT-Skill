@@ -1,7 +1,7 @@
 {
   "schema_version": "batch13.source_intake.v1",
   "date": "2026-12-01",
-  "status": "source_pages_retrieved_figure1_confirmation_required",
+  "status": "source_verified_and_r1_rendered",
   "selection": "Four complex scientific architectures with explicit multi-panel/detail scope. Inspect actual PDF captions and source visuals before freezing crop regions. Prefer mechanism-heavy diagrams, preserve original palette, arrows and scientific images where semantically essential.",
   "cases": [
     {
@@ -25,7 +25,10 @@
         "patch merging and hierarchical VSS stages",
         "SS2D inner selective-scan path",
         "VSS residual, normalization and MLP branches"
-      ]
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2401.10166v4",
+      "source_pdf_sha256": "a003346525c77909e2a9c096b7d5bc8e4d7e2049deb1b597618b76f9e144a015",
+      "verified_figure_scope": "Figs. 1–3: hierarchical backbone, four-route SS2D and VSS block variants"
     },
     {
       "case": 78,
@@ -50,7 +53,10 @@
         "bidirectional rejection sampling with node cuts",
         "query and answer embedding transformations",
         "CPU sampling/GPU embedding/IO overlap and worker synchronization"
-      ]
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2110.14890v2",
+      "source_pdf_sha256": "67362de98d2f476b544a9a2f31671041011536477e4ca7992822683f98174d66",
+      "verified_figure_scope": "Figs. 1–5: logical query, bidirectional rejection sampling, query structures, distributed and worker pipelines"
     },
     {
       "case": 79,
@@ -73,7 +79,10 @@
         "SOP prompt and intermediate artifact handoff",
         "message routing and dependency graph",
         "review/feedback and quality gates"
-      ]
+      ],
+      "verified_source_url": "https://arxiv.org/pdf/2308.00352v7",
+      "source_pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+      "verified_figure_scope": "Figs. 1–3: role hierarchy, message pool, software development process"
     },
     {
       "case": 80,
@@ -97,7 +106,10 @@
         "physics-aware token aggregation and broadcast",
         "attention over physical tokens",
         "deslicing to mesh points, residual and decoder"
-      ]
+      ],
+      "verified_source_url": "https://proceedings.mlr.press/v235/wu24r.pdf",
+      "source_pdf_sha256": "7284600b4666e35c53d649ad5ec8f13153ef5737b316f9f1c6348f51e93161c5",
+      "verified_figure_scope": "Figs. 1–3: learned physical slices, tokenization, Physics-Attention layer"
     }
   ],
   "carryover": "Historical case42 replacement reconstruction remains separate."
