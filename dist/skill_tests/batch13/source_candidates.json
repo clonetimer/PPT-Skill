@@ -1,0 +1,100 @@
+{
+  "schema_version": "batch13.source_intake.v1",
+  "date": "2026-12-01",
+  "status": "source_intake_pending",
+  "selection": "Four complex scientific architectures with explicit multi-panel/detail scope. Inspect actual PDF captions and source visuals before freezing crop regions. Prefer mechanism-heavy diagrams, preserve original palette, arrows and scientific images where semantically essential.",
+  "cases": [
+    {
+      "case": 77,
+      "theme": "neural_network",
+      "title": "VMamba: Visual State Space Model",
+      "urls": [
+        "https://arxiv.org/pdf/2401.10166v4",
+        "https://arxiv.org/pdf/2401.10166"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": "Figure 1 full multi-stage backbone; Figure 2 SS2D four-route scan/merge; Figure 3 VSS block",
+      "training": [
+        "four scan directions and inverse merge",
+        "patch merging and hierarchical VSS stages",
+        "SS2D inner selective-scan path",
+        "VSS residual, normalization and MLP branches"
+      ]
+    },
+    {
+      "case": 78,
+      "theme": "knowledge_graph",
+      "title": "SMORE: Knowledge Graph Completion and Multi-hop Reasoning in Massive Knowledge Graphs",
+      "urls": [
+        "https://arxiv.org/pdf/2110.14890v2",
+        "https://arxiv.org/pdf/2110.14890",
+        "https://www-cs.stanford.edu/~jure/pubs/smore-kdd22.pdf"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "target": "Figures 1–4: logical query plans, bidirectional rejection sampling, query embedding and asynchronous CPU/GPU training pipeline",
+      "training": [
+        "typed logical operators and graph query computation plan",
+        "bidirectional rejection sampling with node cuts",
+        "query and answer embedding transformations",
+        "CPU sampling/GPU embedding/IO overlap and worker synchronization"
+      ]
+    },
+    {
+      "case": 79,
+      "theme": "llm",
+      "title": "MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework",
+      "urls": [
+        "https://arxiv.org/pdf/2308.00352v7",
+        "https://arxiv.org/pdf/2308.00352"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": "Figure 1 system architecture; Figure 2 SOP assembly-line workflow; role-specific message and artifact flow",
+      "training": [
+        "product manager/architect/project manager/engineer/tester role hierarchy",
+        "SOP prompt and intermediate artifact handoff",
+        "message routing and dependency graph",
+        "review/feedback and quality gates"
+      ]
+    },
+    {
+      "case": 80,
+      "theme": "mathematical_physics_fusion",
+      "title": "Transolver: A Fast Transformer Solver for PDEs on General Geometries",
+      "urls": [
+        "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wu24r/wu24r.pdf",
+        "https://arxiv.org/pdf/2402.02366",
+        "https://proceedings.mlr.press/v235/wu24r.pdf"
+      ],
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": "Figure 1 full operator overview; Figure 3 Physics-Attention layer; Figure 5 learned slice weights/attention where source-supported",
+      "training": [
+        "irregular mesh points and learnable slice weights",
+        "physics-aware token aggregation and broadcast",
+        "attention over physical tokens",
+        "deslicing to mesh points, residual and decoder"
+      ]
+    }
+  ],
+  "carryover": "Historical case42 replacement reconstruction remains separate."
+}
