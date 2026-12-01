@@ -177,6 +177,15 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Retain source-native scientific images when they carry actual field, coefficient, observation or solution information. Record provenance and image editability boundaries; do not replace them with invented or merely symbolic fields. Keep computational operators, arrows and labels editable where possible.
 - See `docs/CASE73_76_FIGURE_TRIAL_LESSONS_20261201.md` for the accepted 73–76 examples and review evidence.
 
+## Case 77 VMamba: full mechanism and panel coverage gate
+
+- For state-space vision models, preserve the four distinct 2D traversal orders, independent scan paths, inverse reorder and shared merge. Do not flatten cross-scan to a single token sequence.
+- Expand continuous SSM, discretization, input-dependent Delta/B/C, recurrent state and associative scan. A generic state-space box is insufficient.
+- Differentiate Mamba/VSS variants by their true branch topology, gates, normalization, residual additions and operator substitutions.
+- Preserve ablation steps, metric values and baseline comparisons as scientific evidence. Use source-to-slide coverage for every panel, legend and inset; no text-only substitute for a missing source figure.
+- When dense, separate overview and detailed mechanism slides while preserving their cross-reference. Keep equations/computation editable and disclose source-native image regions.
+- See `docs/CASE77_VMAMBA_R2_FIGURE_TRIAL_LESSONS_20261201.md` for the accepted R2 evidence and transferable restoration practices.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.

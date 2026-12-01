@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill.case77-r2.v1",
   "date": "2026-12-01",
-  "status": "R2_RENDERED_AWAITING_USER_REVIEW",
+  "status": "USER_VISUAL_ACCEPTED",
   "base_revision": "R1",
   "revision": "R2",
   "source": {
@@ -50,5 +50,11 @@
     "Office 2016 native-host, projection-size and independent scientific review pending.",
     "Original scientific figure panels are images; the core architecture, operators, equations, arrows and ablation table are editable native PowerPoint objects.",
     "Cases78–80 remain untouched R1; next work starts only after sequential Case77 review."
-  ]
+  ],
+  "user_review": {
+    "date": "2026-12-01",
+    "decision": "approved",
+    "accepted_revision": "R2",
+    "scope": "Case77 VMamba detailed restoration accepted. Freeze R2 exact artifact hashes. Independent scientific and Office 2016 verification remain separate."
+  }
 }
