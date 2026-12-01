@@ -7,7 +7,7 @@
   "repair": "Replaced source-only figure-image reference pages with eight native editable PowerPoint reconstructions of source Figures 1–5. Source figure crops are not embedded in slides 11–18.",
   "artifact": {
     "filename": "PPT-Skill_Case78_R5_figures11-18_editable.zip",
-    "sha256": "2353b3e347a2520bfef484cd9f7a533415ee63f3a28be4d52d2dc0d253bbae64",
+    "sha256": "5730078fc61dd1485d7e40c6aacffecd9126d28327da335e3ef248ebbe73f4ed",
     "pptx_sha256": "92007e2931a4ee707635e388e1651455371a941dbe9ab271642bc4895d1b2dd6",
     "pdf_sha256": "ff0f24a039e99cb0c429ae49128fd57104d7311f4c8b248ea3adfcd8685faf57",
     "distribution": "Conversation artifact; public repository stores receipt and coverage metadata, not binaries."
