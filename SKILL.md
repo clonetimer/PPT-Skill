@@ -169,6 +169,14 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - Review each arrow and connector against the source, including start/end/direction and causal/visibility rules. Render the actual PPTX, inspect source palette and critical edge topology, and provide provenance and editability boundaries. Keep visual acceptance, scientific review and Office-host verification distinct.
 - See `docs/CASE69_72_FIGURE_TRIAL_LESSONS_20261130.md` for case-specific evidence and transfer lessons.
 
+## Cases 73–76: source-panel completeness and overview/detail correspondence
+
+- Before drawing, inventory every source panel, subpanel, inset, legend, image region, and mechanism. Map each to an overview or detail slide in a source-to-slide coverage matrix. Do not replace a missing scientific panel with a text-only placeholder. Use linked zoom insets or matching identifiers so the overview and detail views correspond.
+- Inspect all slide edges and corners, especially lower/right regions, after rendering. Bounds and font checks do not prove source-content completeness. Compare every source panel with its assigned reproduction region.
+- Keep complex high-level organization intact on the overview; move internal detail to dedicated slides when needed, preserving module identity and interface mapping. Avoid compressing a multi-agent control hierarchy into a generic pipeline.
+- Retain source-native scientific images when they carry actual field, coefficient, observation or solution information. Record provenance and image editability boundaries; do not replace them with invented or merely symbolic fields. Keep computational operators, arrows and labels editable where possible.
+- See `docs/CASE73_76_FIGURE_TRIAL_LESSONS_20261201.md` for the accepted 73–76 examples and review evidence.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.

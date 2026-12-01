@@ -1,7 +1,7 @@
 {
   "schema_version": "batch12.case73_r5_followup.v1",
   "date": "2026-12-01",
-  "status": "RENDERED_PENDING_USER_REVIEW",
+  "status": "USER_VISUAL_ACCEPTED",
   "base_revision": "Case73_R4",
   "revision": "Case73_R5",
   "source": {
@@ -49,5 +49,10 @@
     "The two overview insets are original source image crops, not individually editable; slides 2–3 provide native editable mechanism reconstructions.",
     "Office 2016 actual-host verification and independent scientific review not performed.",
     "Case 73 R5 awaits user visual approval; Case 74 remains accepted/frozen; 75/76 R4 remain pending."
-  ]
+  ],
+  "user_review": {
+    "date": "2026-12-01",
+    "decision": "accepted",
+    "accepted_revision": "R5"
+  }
 }
