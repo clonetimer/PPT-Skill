@@ -1,0 +1,42 @@
+{
+  "schema_version": "ppt-skill.case79-metagpt-r1.v1",
+  "date": "2026-12-01",
+  "status": "R1_RENDERED_AWAITING_USER_REVIEW",
+  "revision": "R1",
+  "source": {
+    "paper": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+    "version": "arXiv:2308.00352v7",
+    "url": "https://arxiv.org/html/2308.00352v7",
+    "source_pdf_sha256_recorded": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+    "figures": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3"
+    ]
+  },
+  "artifact": {
+    "filename": "Case79_MetaGPT_R1_editable.pptx",
+    "package": "PPT-Skill_Case79_MetaGPT_R1_review.zip",
+    "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+    "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+    "distribution": "Conversation artifact; repository stores evidence metadata, not binary package."
+  },
+  "technical": {
+    "slides": 6,
+    "rendered_pages": 6,
+    "native_shapes": 237,
+    "connectors": 76,
+    "picture_objects": 0,
+    "min_diagram_font_pt": 14,
+    "metadata_font_pt": 12,
+    "out_of_bounds": 0,
+    "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi"
+  },
+  "limits": [
+    "R1 is a first-pass editable reconstruction and is not user-approved.",
+    "All six diagram pages use editable native PowerPoint shapes and text; no source-only image panels are embedded.",
+    "The source PDF hash is carried over from the verified source-intake record; this session inspected the arXiv v7 HTML text and figure captions but did not download the full PDF locally.",
+    "Manual high-resolution side-by-side source review remains pending.",
+    "Office 2016 native-host verification and independent scientific/domain review remain pending."
+  ]
+}
