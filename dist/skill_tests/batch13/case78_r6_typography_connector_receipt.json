@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill.case78-r6.v1",
   "date": "2026-12-01",
-  "status": "R6_RENDERED_AWAITING_USER_REVIEW",
+  "status": "USER_APPROVED_FROZEN",
   "base_revision": "R5",
   "revision": "R6",
   "source": {
@@ -57,7 +57,12 @@
   "limits": [
     "Office 2016 native-host verification remains pending.",
     "Independent scientific correctness review remains pending.",
-    "User visual approval of R6 is pending; do not freeze Case78 or start Case79 before approval.",
-    "No main merge."
-  ]
+    "Case 78 R6 is user-approved and frozen for the current batch; no main merge."
+  ],
+  "review": {
+    "user_approval": "APPROVED",
+    "approval_date": "2026-12-01",
+    "approved_revision": "R6",
+    "note": "User approved Case 78 R6 after typography and connector-routing repairs."
+  }
 }
