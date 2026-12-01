@@ -40,5 +40,10 @@ Detailed findings and the R2 acceptance checklist are recorded in [CASE79_METAGP
 - R1 is an immutable first-pass baseline; it is **not user-approved** and is not accepted as source-faithful final reproduction.
 - Technical validity, editable-object counts and zero-overflow checks do not establish source fidelity or scientific completeness.
 - Office 2016 native-host verification and independent scientific/domain review remain pending.
-- Case 80 remains queued until Case 79 user review and revision disposition are complete.
+- Case 80 remains queued until Case 79 R2 receives user disposition.
 - No main merge.
+
+
+## Follow-up
+
+R2 is now available as a separate 10-slide artifact. R1 remains immutable. See [CASE79_METAGPT_R2_REPRODUCTION.md](CASE79_METAGPT_R2_REPRODUCTION.md) and the R2 audit/receipt under `dist/skill_tests/batch13/`. R2 is awaiting user visual review; no approval is inferred.
