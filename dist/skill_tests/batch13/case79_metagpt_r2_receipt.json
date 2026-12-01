@@ -1,0 +1,95 @@
+{
+  "schema_version": "ppt-skill.case79-r2.v1",
+  "date": "2026-12-01",
+  "case": 79,
+  "paper": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+  "source": {
+    "url": "https://arxiv.org/pdf/2308.00352v7",
+    "version": "arXiv:2308.00352v7",
+    "pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+    "figures": {
+      "figure1_pdf_page": 2,
+      "figure2_pdf_page": 4,
+      "figure3_pdf_page": 5
+    },
+    "figure_sha256": {
+      "Figure1_source_png": "fafc944458fffa4150a60d686254cdf9117be6fed52d7ae8b41289cd63d66133",
+      "Figure2_source_jpg": "f89f40ffec4c62dea5e6411f96e7d264c1af9341004e920abcfb1fa56fcc0334",
+      "Figure3_source_jpg": "9ffdf003205ce4e2e7846a1862dfc8ab59e8ec6f5296fd9ef3eae72c68f07c1c"
+    }
+  },
+  "r1_baseline": {
+    "revision": "R1",
+    "immutable": true,
+    "user_approval": "not_approved",
+    "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+    "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+    "package_sha256": "e54c5d361f852e2d02e43fb82c9559bc53d9e807cbcf0c0ed4df761272b69b72"
+  },
+  "revision": "R2",
+  "status": "R2_RENDERED_INTERNAL_QA_PENDING_USER_REVIEW",
+  "artifact": {
+    "pptx_filename": "Case79_MetaGPT_R2_editable.pptx",
+    "pptx_sha256": "15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60",
+    "pdf_filename": "Case79_MetaGPT_R2_editable.pdf",
+    "pdf_sha256": "1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3",
+    "package_filename": "PPT-Skill_Case79_MetaGPT_R2_review.zip",
+    "package_sha256": "e2a7951df339e3436e1c2b908a921b0470a39f4afe4ae8acc3fe04c7b0d46da7",
+    "distribution": "Conversation artifact; repository stores audit, coverage and review metadata, not the binary PPTX/PDF package."
+  },
+  "technical": {
+    "slides": 10,
+    "rendered_pages": 10,
+    "canvas_inches": [
+      13.333,
+      7.5
+    ],
+    "native_shapes": 483,
+    "connectors": 97,
+    "picture_objects": 0,
+    "non_empty_text_runs": 384,
+    "minimum_explicit_font_pt": 7.8,
+    "maximum_explicit_font_pt": 21,
+    "out_of_bounds": 0,
+    "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi",
+    "all_redrawn_diagrams_native_editable": true
+  },
+  "coverage": {
+    "Figure 1": [
+      "Slide 1: three-part human SOP / MetaGPT agents / human interaction composition",
+      "Slide 2: seven human SOP activities distinct from five MetaGPT phases and role artifact handoffs"
+    ],
+    "Figure 2(A)": [
+      "Slide 3: shared message pool, msgA–msgD, role agents, publish/subscribe and tool affordances",
+      "Slide 4: five message fields, profile-based subscription and prerequisite activation"
+    ],
+    "Figure 2(B)": [
+      "Slide 5: Engineer profile, Memory bar, PRD/System Design/Code history messages, code generation, execution/test and feedback loop",
+      "Slide 6: source code excerpt, execution evidence and §3.3 maximum-three-retry text-grounded bound"
+    ],
+    "Figure 3": [
+      "Slide 7: concrete 2048 request, Architect design, Product Manager PRD, Project Manager tasks and QA output",
+      "Slide 8: PRD/competitive analysis, design context, code, QA and exact source gameplay snapshot",
+      "Slide 9: exact Main/Game/GUI/Database call sequence, game loop and game-over alternate path",
+      "Slide 10: exact Game/GUI/Database class attributes and methods, relationships and seven-file inventory"
+    ]
+  },
+  "editability_boundary": "All reproduced diagrams and labels are native editable PowerPoint shapes, text and connectors. Original figure crops are retained only as comparison evidence outside the deck. The 2048 board redraws the visible source snapshot; it is not a newly executed game or benchmark result.",
+  "limitations": [
+    "Source-guided editable reconstruction, not pixel-perfect duplication.",
+    "Minimum 7.8 pt dense labels require actual-size projection review.",
+    "Independent scientific/domain review remains pending.",
+    "Office 2016 native-host open/save/export round-trip remains pending.",
+    "User visual approval remains pending."
+  ],
+  "user_review": {
+    "status": "PENDING",
+    "approved_revision": null,
+    "freeze": false
+  },
+  "next_gate": "User visual review and targeted R2 corrections if requested; Case80 remains queued.",
+  "github": {
+    "branch": "feature/batch13-complex-architecture-20261201",
+    "main_unchanged": true
+  }
+}
