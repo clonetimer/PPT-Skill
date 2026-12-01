@@ -186,6 +186,15 @@ See `docs/CASE41_44_FIGURE_TRIAL_LESSONS_20261130.md` for evidence and case-spec
 - When dense, separate overview and detailed mechanism slides while preserving their cross-reference. Keep equations/computation editable and disclose source-native image regions.
 - See `docs/CASE77_VMAMBA_R2_FIGURE_TRIAL_LESSONS_20261201.md` for the accepted R2 evidence and transferable restoration practices.
 
+## Cases 77–78: readable topology and connector-routing gates
+
+- For presentation-sized scientific figures, use at least 14 pt for diagram labels, relation names, operators, topology captions and batch markers. Header descriptors and source/footer metadata may remain 12 pt. Do not treat a 12 pt minimum as sufficient for dense projected diagrams.
+- Connector endpoints must terminate at node/operator boundaries, not pass through their centres or text. Place relation labels in whitespace, not on top of arrows or nodes.
+- Prefer orthogonal routing through gutters between modules for CPU/GPU, memory and gradient buses. Keep dashed route lines outside text boxes and module interiors. Remove vertical separators that cross workflow boxes; use batch IDs or lane annotations instead.
+- When topology cards are crowded, increase card area or split the taxonomy across more pages. Do not shrink labels or collapse distinct operators to preserve a one-page layout.
+- After rendering, inspect each slide at actual presentation size for connector-through-label/module collisions, line direction, text wrapping and lower/right-edge clipping. Shape bounds and object counts alone do not establish visual quality.
+- See `docs/CASE78_SMORE_R6_TYPOGRAPHY_CONNECTOR_REPAIR.md` for the R6 accepted repair pattern and audit evidence.
+
 ## Scope
 
 The presentation profile supports projected defense slides. The publication profile re-lays out the same science for a named journal's final dimensions; its automatic checks are a technical preflight. Evidence status describes how directly a source supports the figure, separately from the output profile. This skill does not certify journal acceptance or make unsupported statistical, biological or engineering claims.

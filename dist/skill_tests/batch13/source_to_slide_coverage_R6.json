@@ -1,0 +1,42 @@
+[
+  {
+    "slide": 11,
+    "source": "Figure 1(A–B)",
+    "editable": "Natural-language logical query; Win/Citizen predicates; anchor leaves; relation projection; intersection; answer root."
+  },
+  {
+    "slide": 12,
+    "source": "Figure 1(C)",
+    "editable": "Grounded KG with lettered entities and a separate name legend; directed Win/Citizen/Co-author links; positive/missing answer groups; candidate entities; routed dotted missing links."
+  },
+  {
+    "slide": 13,
+    "source": "Figure 2(A–B)",
+    "editable": "Abstract query structure, grounded example, root-to-leaves instantiation; expanded relation labels placed clear of nodes."
+  },
+  {
+    "slide": 14,
+    "source": "Figure 2(C–E)",
+    "editable": "Forward caching, node cut, backward verification, overlap rejection, traversal baseline and complexity comparison."
+  },
+  {
+    "slide": 15,
+    "source": "Figure 3 first seven topologies",
+    "editable": "1p,2p,3p,2i,3i,ip,pi; larger 3-column cards with relation labels, branch joins, intersection operators and node-cut marks."
+  },
+  {
+    "slide": 16,
+    "source": "Figure 3 remaining seven topologies",
+    "editable": "2u-A,2u-B,2in,3in,inp,pni,pin; distinct union/negation/projection order and explicit answer nodes."
+  },
+  {
+    "slide": 17,
+    "source": "Figure 4",
+    "editable": "Two workers, shared CPU θE, local GPU θD, asynchronous sparse embedding access, local gradients and AllReduce; buses routed around module boxes."
+  },
+  {
+    "slide": 18,
+    "source": "Figure 5",
+    "editable": "Four concurrent meta-threads with batch-indexed operations; no vertical separator crosses event modules; CPU/pinned/GPU transfer legend."
+  }
+]

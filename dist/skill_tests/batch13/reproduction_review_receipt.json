@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill-b13-review.v1",
   "date": "2026-12-01",
-  "status": "CASE77_R2_ACCEPTED_CASE78_R2_PENDING_CASE79_80_QUEUED",
+  "status": "CASE77_R2_ACCEPTED_CASE78_R6_PENDING_CASE79_80_QUEUED",
   "branch": "feature/batch13-complex-architecture-20261201",
   "source_intake": {
     "workflow_run": 46586182070,
@@ -43,20 +43,27 @@
     {
       "case": 78,
       "paper": "SMORE",
-      "slides": 12,
-      "native_shapes": 617,
-      "connectors": 201,
-      "source_picture_objects": 5,
-      "min_font_pt": 12,
-      "pptx_sha256": "b505eb705505e8066321d775684f34a71d9537ab252e7dd889316bacf27eea36",
-      "pdf_sha256": "1770b280e1f15d867fbf5f138de455ad05446eb240e04d504fd886ed906128c1",
-      "focus": "Natural-language logical query and grounded KG; bidirectional sampling; 12 query topologies; CPU/GPU pipeline; original Fig.3 taxonomy.",
-      "revision": "R2",
+      "slides": 18,
+      "native_shapes": 1146,
+      "connectors": 392,
+      "source_picture_objects": 0,
+      "min_font_pt": 14,
+      "pptx_sha256": "dc01c22e5eee24595dbfd532059897e593062336ca140bf395b92c7c00eafed8",
+      "pdf_sha256": "4ce543aba30715de9080e4b8ddac8ff4f5db719b096f15fa9f9655d165b80a32",
+      "focus": "14pt minimum diagram typography; corrected label wrapping; orthogonal CPU/GPU buses; node-edge connector clipping; 3-column topology layout; no separator lines across workflow modules.",
+      "revision": "R6",
       "r1_status": "rejected_detail_simplification",
       "user_review": "pending",
       "freeze": false,
-      "package_sha256": "dd5e02dd353bdbe28eb138e9f51026105cb40240525481628829945792238b12",
-      "coverage": "Figures 1–5, Eq.2, Table 1 and §§3.1–4.3; 12-slide source coverage matrix"
+      "package_sha256": "2b8ea76f91a9dfb2c11b959cf66a7b1575e4b62ea9beac406f42135414fabd17",
+      "coverage": "Figures 1–5; editable vector reconstructions on slides 11–18; all 14 Figure 3 topologies; 8-slide typography and connector repair coverage",
+      "min_metadata_font_pt": 12,
+      "previous_revision": "R5",
+      "r5_status": "returned_for_typography_and_connector_cleanup",
+      "delivery_filename": "PPT-Skill_Case78_R6_typography_and_connector_repair.zip",
+      "rendered_pages": 18,
+      "out_of_bounds_shapes": 0,
+      "first_10_slides_unchanged": true
     },
     {
       "case": 79,
@@ -92,34 +99,29 @@
     }
   ],
   "aggregate": {
-    "slides": 20,
-    "native_shapes": 662,
-    "connectors": 194,
-    "source_picture_objects": 9,
-    "minimum_native_font_pt": 12,
-    "unknown_size_text_runs": 0,
+    "slides": 26,
+    "native_shapes": 1450,
+    "connectors": 496,
+    "source_picture_objects": 4,
+    "minimum_diagram_font_pt": 14,
+    "minimum_metadata_font_pt": 12,
     "out_of_bounds_shapes": 0,
-    "rendered_pages": 20
+    "rendered_pages": 26
   },
   "limits": [
-    "All four R1 candidates await user visual and academic approval.",
-    "LibreOffice render verified; Office 2016 native host not verified.",
-    "Source-derived reconstruction, not pixel-exact replication or independent scientific/model validation.",
-    "Source-native scientific image insets are retained where meaningful; not editable pixel-by-pixel. Core architecture diagrams are editable.",
-    "Case 80 main pipeline is reconstructed from method description; original Figs.1–2 preserve physical slice visualizations and Fig.3 layer mechanism.",
-    "Historical case42 replacement reconstruction remains separate and open. No main merge."
+    "Case77 R2 user visual approval is frozen; Case78 R6 awaits user visual approval.",
+    "LibreOffice render verified; Office 2016 native-host verification not performed.",
+    "Source-guided editable reconstruction is not pixel-perfect replication or independent scientific validation.",
+    "Case78 R6 diagram text is >=14pt; header descriptors and footer metadata remain 12pt.",
+    "Case42 replacement reconstruction remains separate and open. No main merge."
   ],
   "github": {
     "branch": "feature/batch13-complex-architecture-20261201",
-    "latest_commit": "62ea2dacba150ee5ce78e16c04b037cb179ba3a3",
-    "vector_asset_validation_run": 46589196122,
-    "vector_asset_validation_conclusion": "success",
-    "source_intake_run": 46586182070,
-    "source_intake_conclusion": "success",
+    "latest_commit": "pending_R6_evidence_commit",
     "main_unchanged": true
   },
   "user_feedback": {
     "date": "2026-12-01",
-    "decision": "Case77 R2 approved; proceed sequentially with case78 detailed restoration. R1 cases78–80 were rejected for over-simplification."
+    "decision": "Case77 R2 approved. Case78 R2/R3 were returned for image-only source pages; R5 returned for small text and connector/module overlaps. R6 corrects typography and connector routing. Cases79–80 remain queued."
   }
 }

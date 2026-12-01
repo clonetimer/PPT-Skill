@@ -1,0 +1,63 @@
+{
+  "schema_version": "ppt-skill.case78-r6.v1",
+  "date": "2026-12-01",
+  "status": "R6_RENDERED_AWAITING_USER_REVIEW",
+  "base_revision": "R5",
+  "revision": "R6",
+  "source": {
+    "paper": "SMORE: Knowledge Graph Completion and Multi-hop Reasoning in Massive Knowledge Graphs",
+    "url": "https://arxiv.org/pdf/2110.14890v2",
+    "figures": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3",
+      "Figure 4",
+      "Figure 5"
+    ]
+  },
+  "repairs": [
+    "Diagram labels, operators, topology captions and batch markers raised to at least 14 pt; only header descriptors and footer metadata remain 12 pt.",
+    "Slide 11 answer-set label no longer wraps inside the answer node.",
+    "Slide 12 entity names moved to a dedicated legend; directed edges stop at node boundaries; dashed missing-link paths route around node labels and answer-set modules.",
+    "Slide 13 co-author relation labels widened and moved above arrows.",
+    "Slides 15–16 query taxonomy reflowed into a three-column layout with larger cards and greater node/operator spacing; all 14 query structures retained.",
+    "Slide 16 inp output node restored; pni and pin preserve different operator order.",
+    "Slide 17 shared CPU embedding read/write buses use orthogonal routes in inter-panel gutters; AllReduce paths use lower whitespace.",
+    "Slide 18 vertical event separators removed; batch markers identify concurrent operations without crossing modules."
+  ],
+  "artifact": {
+    "filename": "PPT-Skill_Case78_R6_typography_and_connector_repair.zip",
+    "sha256": "2b8ea76f91a9dfb2c11b959cf66a7b1575e4b62ea9beac406f42135414fabd17",
+    "pptx_sha256": "dc01c22e5eee24595dbfd532059897e593062336ca140bf395b92c7c00eafed8",
+    "pdf_sha256": "4ce543aba30715de9080e4b8ddac8ff4f5db719b096f15fa9f9655d165b80a32",
+    "distribution": "Conversation artifact; repository stores audit and source-coverage evidence, not binary package."
+  },
+  "technical": {
+    "slides": 18,
+    "rendered_pages": 18,
+    "editable_reproduction_slides": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "native_shapes": 1146,
+    "connectors": 392,
+    "picture_objects": 0,
+    "min_diagram_font_pt": 14,
+    "min_metadata_font_pt": 12,
+    "out_of_bounds": 0,
+    "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi",
+    "first_10_slides_unchanged": true
+  },
+  "limits": [
+    "Office 2016 native-host verification remains pending.",
+    "Independent scientific correctness review remains pending.",
+    "User visual approval of R6 is pending; do not freeze Case78 or start Case79 before approval.",
+    "No main merge."
+  ]
+}
