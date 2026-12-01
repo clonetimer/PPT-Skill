@@ -14,7 +14,7 @@
   "repair": "Slide 11's Figure 1 image was tightly cropped to the artwork itself. The previous crop included the figure caption and a portion of the adjacent article body-text column. R3 excludes both. Figure 2 on slide 11 and all other slides remain unchanged.",
   "artifact": {
     "filename": "PPT-Skill_Case78_R3_slide11_crop_repair.zip",
-    "sha256": "",
+    "sha256": "39084c4c7c67be43084f12e2114d288a6389c09f778f893330e4a42be9f82493",
     "pptx_sha256": "be498765a9f902ab38a840a29fcee5f0086f67699bc88280a4619ee06a27a5ba",
     "pdf_sha256": "49ee212ad254357ad9945253d84000210f94316b7123ea10c4486a1a3865a3d5",
     "distribution": "Conversation artifact only; binary not committed to repository."
