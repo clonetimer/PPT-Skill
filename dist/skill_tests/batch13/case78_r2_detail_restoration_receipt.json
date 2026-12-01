@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill.case78-r2.v1",
   "date": "2026-12-01",
-  "status": "R2_RENDERED_AWAITING_USER_REVIEW",
+  "status": "R2_REVISED_TO_R3_AFTER_SOURCE_CROP_FEEDBACK",
   "base_revision": "R1",
   "revision": "R2",
   "source": {
@@ -60,5 +60,10 @@
     "Office 2016 actual-host, independent scientific review and final print/projection-size review remain pending.",
     "Cases79 and80 R1 remain untouched and queued sequentially after case78 approval.",
     "No main merge."
-  ]
+  ],
+  "user_feedback": {
+    "date": "2026-12-01",
+    "quote": "78例的第11页，疑似把插图之外的文本也加上去了，需要调整",
+    "resolution": "R3 replaces only the Figure 1 image asset on slide 11 with a tight crop of the artwork. The caption and adjacent paper body-text column are excluded."
+  }
 }

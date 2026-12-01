@@ -1,0 +1,41 @@
+{
+  "schema_version": "ppt-skill.case78-r3.v1",
+  "date": "2026-12-01",
+  "status": "R3_RENDERED_AWAITING_USER_REVIEW",
+  "base_revision": "R2",
+  "revision": "R3",
+  "source": {
+    "paper": "SMORE: Knowledge Graph Completion and Multi-hop Reasoning in Massive Knowledge Graphs",
+    "url": "https://arxiv.org/pdf/2110.14890v2",
+    "figure": "Figure 1",
+    "source_pdf_sha256": "67362de98d2f476b544a9a2f31671041011536477e4ca7992822683f98174d66",
+    "source_art_crop_sha256": "05d49f387afe441e8ec8134fe94cff7eaa598989ccb22023dd4e7f6f3557230f"
+  },
+  "repair": "Slide 11's Figure 1 image was tightly cropped to the artwork itself. The previous crop included the figure caption and a portion of the adjacent article body-text column. R3 excludes both. Figure 2 on slide 11 and all other slides remain unchanged.",
+  "artifact": {
+    "filename": "PPT-Skill_Case78_R3_slide11_crop_repair.zip",
+    "sha256": "",
+    "pptx_sha256": "be498765a9f902ab38a840a29fcee5f0086f67699bc88280a4619ee06a27a5ba",
+    "pdf_sha256": "49ee212ad254357ad9945253d84000210f94316b7123ea10c4486a1a3865a3d5",
+    "distribution": "Conversation artifact only; binary not committed to repository."
+  },
+  "technical": {
+    "slides": 12,
+    "picture_objects": 5,
+    "min_explicit_font_pt": 12,
+    "out_of_bounds": 0,
+    "rendered_pages": 12,
+    "render_host": "LibreOffice PPTX→PDF→PNG 120dpi",
+    "package_entries_changed_from_R2": [
+      "ppt/media/image1.png"
+    ],
+    "all_slide_xml_and_relationships_byte_identical": true,
+    "other_slide_content_unchanged": true
+  },
+  "limits": [
+    "R3 awaits user visual approval.",
+    "Figure 1 source art remains a source image; its surrounding page text/caption are not included.",
+    "Office 2016 native-host and independent scientific review pending.",
+    "Cases79–80 remain queued; no main merge."
+  ]
+}
