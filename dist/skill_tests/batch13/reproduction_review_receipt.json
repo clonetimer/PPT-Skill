@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill-b13-review.v1",
   "date": "2026-12-01",
-  "status": "CASE77_R2_ACCEPTED_CASE78_R6_PENDING_CASE79_80_QUEUED",
+  "status": "CASE77_R2_ACCEPTED_CASE78_R6_ACCEPTED_CASE79_R1_INTERNAL_REVIEW_R2_REQUIRED_CASE80_QUEUED",
   "branch": "feature/batch13-complex-architecture-20261201",
   "source_intake": {
     "workflow_run": 46586182070,
@@ -26,19 +26,18 @@
       "slides": 8,
       "native_shapes": 304,
       "connectors": 104,
-      "source_picture_objects": 3,
+      "source_picture_objects": 4,
       "min_font_pt": 12,
       "pptx_sha256": "6621b8a7b8e57349941cac74bac43e72c4bc032bc9f94d67f7087e3c98b38ef2",
       "pdf_sha256": "29513a4fecbaa5122bde4aee3492eb41044c911f5a61ea4c45b1f9cbf65bcace",
       "focus": "Four-stage hierarchy; four-route SS2D scan/merge; native Mamba/vanilla/optimized VSS internals; original source comparison panels.",
       "revision": "R2",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "accepted_visual",
-      "picture_objects": 4,
-      "package_sha256": "31e3b8f36eff23ce9df6b3d27403f5d29cf2cca647324fbadb3c744d59349407",
-      "coverage": "Figures 1–3(a–e), Sections 3, 4.1–4.3; 8-slide source-to-slide coverage matrix",
+      "user_review": "approved_visual",
       "accepted_revision": "R2",
-      "freeze": true
+      "freeze": true,
+      "package_sha256": "31e3b8f36eff23ce9df6b3d27403f5d29cf2cca647324fbadb3c744d59349407",
+      "coverage": "Figures 1–3(a–e), Sections 3, 4.1–4.3; 8-slide source-to-slide coverage matrix"
     },
     {
       "case": 78,
@@ -48,18 +47,17 @@
       "connectors": 392,
       "source_picture_objects": 0,
       "min_font_pt": 14,
+      "min_metadata_font_pt": 12,
       "pptx_sha256": "dc01c22e5eee24595dbfd532059897e593062336ca140bf395b92c7c00eafed8",
       "pdf_sha256": "4ce543aba30715de9080e4b8ddac8ff4f5db719b096f15fa9f9655d165b80a32",
       "focus": "14pt minimum diagram typography; corrected label wrapping; orthogonal CPU/GPU buses; node-edge connector clipping; 3-column topology layout; no separator lines across workflow modules.",
       "revision": "R6",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "pending",
-      "freeze": false,
+      "user_review": "approved",
+      "accepted_revision": "R6",
+      "freeze": true,
       "package_sha256": "2b8ea76f91a9dfb2c11b959cf66a7b1575e4b62ea9beac406f42135414fabd17",
       "coverage": "Figures 1–5; editable vector reconstructions on slides 11–18; all 14 Figure 3 topologies; 8-slide typography and connector repair coverage",
-      "min_metadata_font_pt": 12,
-      "previous_revision": "R5",
-      "r5_status": "returned_for_typography_and_connector_cleanup",
       "delivery_filename": "PPT-Skill_Case78_R6_typography_and_connector_repair.zip",
       "rendered_pages": 18,
       "out_of_bounds_shapes": 0,
@@ -68,18 +66,36 @@
     {
       "case": 79,
       "paper": "MetaGPT",
-      "slides": 5,
-      "native_shapes": 101,
-      "connectors": 30,
-      "source_picture_objects": 3,
-      "min_font_pt": 12,
-      "pptx_sha256": "49d656eff9bf609a0c72aa636a56cbafa99ff017f6dfaf5a7fb1e1951c8ed524",
-      "pdf_sha256": "ca7e237ccae2789f14c76d55ddc2b4972f4671019c24df4a3801a64c529be5d2",
-      "focus": "SOP role hierarchy; structured message pool and role subscriptions; executable feedback; original Figs.1–3 reference.",
+      "slides": 6,
+      "native_shapes": 237,
+      "connectors": 76,
+      "source_picture_objects": 0,
+      "min_font_pt": 14,
+      "min_metadata_font_pt": 12,
+      "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+      "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+      "source_pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+      "package_sha256": "e54c5d361f852e2d02e43fb82c9559bc53d9e807cbcf0c0ed4df761272b69b72",
+      "package_filename": "PPT-Skill_Case79_MetaGPT_R1_review.zip",
+      "focus": "Figures 1–3: SOP/role alignment, shared message pool and publish-subscribe, executable feedback, structured artifact pipeline.",
       "revision": "R1",
-      "r1_status": "rejected_detail_simplification",
-      "user_review": "queued_after_case78_approval",
-      "freeze": false
+      "r1_status": "technical_render_pass_internal_source_review_requests_R2",
+      "user_review": "pending",
+      "freeze": false,
+      "rendered_pages": 6,
+      "out_of_bounds_shapes": 0,
+      "coverage": "Figure 1 slides 1–2; Figure 2(A) slide 3; Figure 2(B) slide 4; Figure 3 slides 5–6",
+      "developer_review": {
+        "status": "R1_NEEDS_DETAIL_RESTORATION",
+        "source_visual_review": "completed against verified source PDF pages 2, 4 and 5",
+        "findings": [
+          "Figure 1: human input/acceptance-feedback lane and five MetaGPT phases are not fully distinguished from seven human SOP activities.",
+          "Figure 2(A): role-based publish and subscribe relations and complete message schema need restoration.",
+          "Figure 2(B): source-specific code/execution evidence and memory-feedback details are over-abstracted.",
+          "Figure 3: concrete software-development example and intermediate design/code/QA artifacts are reduced to generic role cards; text-grounded expansion must be distinguished from source-visible reconstruction."
+        ],
+        "plan": "docs/CASE79_METAGPT_R1_SOURCE_REVIEW_AND_R2_PLAN.md"
+      }
     },
     {
       "case": 80,
@@ -93,12 +109,17 @@
       "pdf_sha256": "fa4b2ecaceb954f993f7c7f79a10407739cc14b7a1e7dfbd2fe85caafcd6d22b",
       "focus": "Method pipeline; Physics-Attention slice/aggregate/token-attention/deslice; original learned slice and mesh/token visualizations; residual layer.",
       "revision": "R1",
-      "r1_status": "rejected_detail_simplification",
-      "user_review": "queued_after_case78_approval",
+      "r1_status": "queued_pending_case79_review",
+      "user_review": "not_started",
       "freeze": false
     }
   ],
   "aggregate": {
+    "scope": "accepted_visual_cases_only",
+    "cases": [
+      77,
+      78
+    ],
     "slides": 26,
     "native_shapes": 1450,
     "connectors": 496,
@@ -109,19 +130,21 @@
     "rendered_pages": 26
   },
   "limits": [
-    "Case77 R2 user visual approval is frozen; Case78 R6 awaits user visual approval.",
-    "LibreOffice render verified; Office 2016 native-host verification not performed.",
+    "Case77 R2 and Case78 R6 have user visual approval and are frozen.",
+    "Case79 R1 passes technical render/editability checks but internal source-fidelity review recommends R2; user approval is pending.",
+    "Case80 remains queued until Case79 review and revision disposition are complete.",
+    "LibreOffice rendering is verified; Office 2016 native-host verification has not been performed.",
     "Source-guided editable reconstruction is not pixel-perfect replication or independent scientific validation.",
-    "Case78 R6 diagram text is >=14pt; header descriptors and footer metadata remain 12pt.",
     "Case42 replacement reconstruction remains separate and open. No main merge."
   ],
   "github": {
     "branch": "feature/batch13-complex-architecture-20261201",
-    "latest_commit": "pending_R6_evidence_commit",
-    "main_unchanged": true
+    "main_unchanged": true,
+    "review_plan_commit": "5f3da03e91f63ce636b1779b4f3363f8014ac711",
+    "reproduction_doc_commit": "c82490298dc9663197c419197e81ed5b7d194771"
   },
   "user_feedback": {
     "date": "2026-12-01",
-    "decision": "Case77 R2 approved. Case78 R2/R3 were returned for image-only source pages; R5 returned for small text and connector/module overlaps. R6 corrects typography and connector routing. Cases79–80 remain queued."
+    "decision": "Case77 R2 approved. Case78 R6 approved after typography and connector-routing repairs. Case79 R1 has not been approved; Case80 remains queued."
   }
 }
