@@ -20,4 +20,4 @@ User feedback on R5: diagram text remained too small and some connectors overlap
 - PDF SHA-256: `4ce543aba30715de9080e4b8ddac8ff4f5db719b096f15fa9f9655d165b80a32`.
 - Package SHA-256: `2b8ea76f91a9dfb2c11b959cf66a7b1575e4b62ea9beac406f42135414fabd17`.
 
-Visual review found no remaining connector-through-label/module collisions in the corrected regions. Office 2016 native-host and independent scientific review remain pending. User approval of R6 is pending; keep cases 79–80 queued and do not merge main.
+Visual review found no remaining connector-through-label/module collisions in the corrected regions. Office 2016 native-host and independent scientific review remain pending. User approved R6 on 2026-12-01. Case 78 is frozen for the current batch. Case 79 may proceed on the existing feature branch; no main merge.
