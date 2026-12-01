@@ -1,0 +1,54 @@
+{
+  "schema_version": "ppt-skill.case77-r2.v1",
+  "date": "2026-12-01",
+  "status": "R2_RENDERED_AWAITING_USER_REVIEW",
+  "base_revision": "R1",
+  "revision": "R2",
+  "source": {
+    "paper": "VMamba: Visual State Space Model",
+    "source_url": "https://arxiv.org/pdf/2401.10166v4",
+    "source_pdf_sha256": "a003346525c77909e2a9c096b7d5bc8e4d7e2049deb1b597618b76f9e144a015",
+    "figures": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3(a–e)"
+    ],
+    "source_figure_sha256": {
+      "fig1": "75c970e9a829688fb80a0edd4a4da2402bd558ee15389dd2739d466eaeb83050",
+      "fig2": "0b8afb9324493fb9635933fc71eb3bcf3474f267cc3e19077be979a6bcec1c69",
+      "fig3": "509cf7a66723ca9e54a69d7cd70f3c2e134ea8821ea23929e0d2ace3dca2ef1b"
+    }
+  },
+  "repairs": [
+    "Four-stage backbone now carries H/4–H/32, C1–C4, L1–L4 and explicit downsampling placement; original input image retained.",
+    "Figure 1 full patch-correlation panel restored.",
+    "SS2D shows four explicit 2D traversals, four independent S6 blocks, inverse reordering and one shared cross-merge.",
+    "Continuous SSM equations, discretization, input-dependent S6 B/C/Delta and associative recurrence expanded.",
+    "Mamba, vanilla VSS and optimized VSS show separate branches, multiplicative gate and residual-add nodes.",
+    "All implementation and architectural ablation steps (a)–(g), metrics and ConvNeXt-T/Swin-T baselines restored in an editable table.",
+    "Full original Figure 3(a–e) and Figure 2 panels retained on separate source-coverage slides."
+  ],
+  "artifact": {
+    "filename": "PPT-Skill_Case77_R2_detail_restoration_review.zip",
+    "sha256": "31e3b8f36eff23ce9df6b3d27403f5d29cf2cca647324fbadb3c744d59349407",
+    "pptx_sha256": "6621b8a7b8e57349941cac74bac43e72c4bc032bc9f94d67f7087e3c98b38ef2",
+    "pdf_sha256": "29513a4fecbaa5122bde4aee3492eb41044c911f5a61ea4c45b1f9cbf65bcace",
+    "distribution": "Conversation artifact; GitHub stores evidence metadata, not the binary package."
+  },
+  "technical": {
+    "slides": 8,
+    "native_shapes": 304,
+    "connectors": 104,
+    "source_picture_objects": 4,
+    "min_explicit_font_pt": 12,
+    "out_of_bounds": 0,
+    "rendered_pages": 8,
+    "render_host": "LibreOffice PPTX→PDF→PNG"
+  },
+  "limits": [
+    "User approval pending.",
+    "Office 2016 native-host, projection-size and independent scientific review pending.",
+    "Original scientific figure panels are images; the core architecture, operators, equations, arrows and ablation table are editable native PowerPoint objects.",
+    "Cases78–80 remain untouched R1; next work starts only after sequential Case77 review."
+  ]
+}

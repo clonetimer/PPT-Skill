@@ -1,0 +1,12 @@
+{
+  "case": 77,
+  "paper": "VMamba",
+  "slides": 4,
+  "native_shapes": 163,
+  "connectors": 52,
+  "source_picture_objects": 3,
+  "min_font_pt": 12,
+  "pptx_sha256": "b94fda164ee4b450056635196ca84982e46e6a0fad4b1814299fd551217691c5",
+  "pdf_sha256": "4d7c9ee609a80728e7373a850a5f2fe0d2f3bf36527fec7bfbbe9cbf2016f6c1",
+  "focus": "Four-stage hierarchy; four-route SS2D scan/merge; native Mamba/vanilla/optimized VSS internals; original source comparison panels."
+}
