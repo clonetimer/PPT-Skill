@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill-b13-review.v1",
   "date": "2026-12-01",
-  "status": "CASE77_R2_ACCEPTED_CASE78_R6_ACCEPTED_CASE79_R1_INTERNAL_REVIEW_R2_REQUIRED_CASE80_QUEUED",
+  "status": "CASE77_R2_ACCEPTED_CASE78_R6_ACCEPTED_CASE79_R2_RENDERED_PENDING_USER_REVIEW_CASE80_QUEUED",
   "branch": "feature/batch13-complex-architecture-20261201",
   "source_intake": {
     "workflow_run": 46586182070,
@@ -66,35 +66,45 @@
     {
       "case": 79,
       "paper": "MetaGPT",
-      "slides": 6,
-      "native_shapes": 237,
-      "connectors": 76,
+      "slides": 10,
+      "native_shapes": 483,
+      "connectors": 97,
       "source_picture_objects": 0,
-      "min_font_pt": 14,
-      "min_metadata_font_pt": 12,
-      "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
-      "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+      "min_font_pt": 7.8,
+      "min_metadata_font_pt": 8.5,
+      "pptx_sha256": "15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60",
+      "pdf_sha256": "1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3",
       "source_pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
-      "package_sha256": "e54c5d361f852e2d02e43fb82c9559bc53d9e807cbcf0c0ed4df761272b69b72",
-      "package_filename": "PPT-Skill_Case79_MetaGPT_R1_review.zip",
-      "focus": "Figures 1–3: SOP/role alignment, shared message pool and publish-subscribe, executable feedback, structured artifact pipeline.",
-      "revision": "R1",
-      "r1_status": "technical_render_pass_internal_source_review_requests_R2",
+      "package_sha256": "e2a7951df339e3436e1c2b908a921b0470a39f4afe4ae8acc3fe04c7b0d46da7",
+      "package_filename": "PPT-Skill_Case79_MetaGPT_R2_review.zip",
+      "focus": "Figures 1–3 restored as a 10-slide editable reconstruction: three-part SOP/agent/human interaction; shared message pool and five fields; Engineer profile, memory, code and execution feedback; concrete 2048 PRD/design/tasks/code/QA/gameplay; exact program call sequence and class contracts.",
+      "revision": "R2",
+      "r1_status": "R1_immutable_internal_review_requested_R2",
       "user_review": "pending",
       "freeze": false,
-      "rendered_pages": 6,
+      "rendered_pages": 10,
       "out_of_bounds_shapes": 0,
-      "coverage": "Figure 1 slides 1–2; Figure 2(A) slide 3; Figure 2(B) slide 4; Figure 3 slides 5–6",
+      "coverage": "Figures 1–3; 10-slide source-to-slide matrix; all reproduced diagram objects native editable shapes/text/connectors.",
       "developer_review": {
-        "status": "R1_NEEDS_DETAIL_RESTORATION",
-        "source_visual_review": "completed against verified source PDF pages 2, 4 and 5",
-        "findings": [
-          "Figure 1: human input/acceptance-feedback lane and five MetaGPT phases are not fully distinguished from seven human SOP activities.",
-          "Figure 2(A): role-based publish and subscribe relations and complete message schema need restoration.",
-          "Figure 2(B): source-specific code/execution evidence and memory-feedback details are over-abstracted.",
-          "Figure 3: concrete software-development example and intermediate design/code/QA artifacts are reduced to generic role cards; text-grounded expansion must be distinguished from source-visible reconstruction."
+        "status": "R2_RENDERED_INTERNAL_QA_PENDING_USER_REVIEW",
+        "source_visual_review": "R2 rebuilt against verified high-resolution source figures 1–3",
+        "findings_addressed": [
+          "Figure 1 three-part composition and distinction between seven human SOP activities and five MetaGPT phases.",
+          "Figure 2(A) shared message pool, msgA–msgD, all five fields, publish/subscribe and tool strip.",
+          "Figure 2(B) Engineer profile, Memory/history, code artifact, execution/unit-test, feedback and §3.3 retry bound.",
+          "Figure 3 concrete 2048 request, program call flow, class contracts, PRD, competitive analysis, task package, code, QA and source gameplay snapshot."
         ],
-        "plan": "docs/CASE79_METAGPT_R1_SOURCE_REVIEW_AND_R2_PLAN.md"
+        "remaining": [
+          "User visual approval.",
+          "Independent scientific/domain review.",
+          "Office 2016 native-host open/save/export round-trip."
+        ]
+      },
+      "accepted_revision": null,
+      "r1_baseline": {
+        "pptx_sha256": "18e7fc6044a1e52aa937409db2da4c36e3b42c4e867e15a1c58319b31261efe9",
+        "pdf_sha256": "886390732f55338a60fa8d9b93db261201e72144f96b725a4c096890c6c68275",
+        "immutable": true
       }
     },
     {
@@ -131,8 +141,8 @@
   },
   "limits": [
     "Case77 R2 and Case78 R6 have user visual approval and are frozen.",
-    "Case79 R1 passes technical render/editability checks but internal source-fidelity review recommends R2; user approval is pending.",
-    "Case80 remains queued until Case79 review and revision disposition are complete.",
+    "Case79 R2 has completed LibreOffice render and internal technical audit; user visual approval remains pending.",
+    "Case80 remains queued until Case79 R2 receives user disposition.",
     "LibreOffice rendering is verified; Office 2016 native-host verification has not been performed.",
     "Source-guided editable reconstruction is not pixel-perfect replication or independent scientific validation.",
     "Case42 replacement reconstruction remains separate and open. No main merge."
@@ -140,11 +150,12 @@
   "github": {
     "branch": "feature/batch13-complex-architecture-20261201",
     "main_unchanged": true,
-    "review_plan_commit": "5f3da03e91f63ce636b1779b4f3363f8014ac711",
-    "reproduction_doc_commit": "c82490298dc9663197c419197e81ed5b7d194771"
+    "r2_audit": "dist/skill_tests/batch13/case79_metagpt_r2_audit.json",
+    "r2_coverage": "dist/skill_tests/batch13/case79_metagpt_r2_source_to_slide_coverage.json",
+    "r2_receipt": "dist/skill_tests/batch13/case79_metagpt_r2_receipt.json"
   },
   "user_feedback": {
     "date": "2026-12-01",
-    "decision": "Case77 R2 approved. Case78 R6 approved after typography and connector-routing repairs. Case79 R1 has not been approved; Case80 remains queued."
+    "decision": "Case77 R2 and Case78 R6 approved. Case79 R2 rendered and technically audited; user visual approval pending. Case80 remains queued."
   }
 }
