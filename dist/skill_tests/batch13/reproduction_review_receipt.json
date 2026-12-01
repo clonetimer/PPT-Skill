@@ -1,7 +1,7 @@
 {
   "schema_version": "ppt-skill-b13-review.v1",
   "date": "2026-12-01",
-  "status": "BATCH13_R1_REJECTED_ALL_CASES_CASE77_R2_READY_FOR_REVIEW",
+  "status": "CASE77_R2_ACCEPTED_CASE78_R2_PENDING_CASE79_80_QUEUED",
   "branch": "feature/batch13-complex-architecture-20261201",
   "source_intake": {
     "workflow_run": 46586182070,
@@ -33,26 +33,30 @@
       "focus": "Four-stage hierarchy; four-route SS2D scan/merge; native Mamba/vanilla/optimized VSS internals; original source comparison panels.",
       "revision": "R2",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "R2_pending",
+      "user_review": "accepted_visual",
       "picture_objects": 4,
       "package_sha256": "31e3b8f36eff23ce9df6b3d27403f5d29cf2cca647324fbadb3c744d59349407",
-      "coverage": "Figures 1–3(a–e), Sections 3, 4.1–4.3; 8-slide source-to-slide coverage matrix"
+      "coverage": "Figures 1–3(a–e), Sections 3, 4.1–4.3; 8-slide source-to-slide coverage matrix",
+      "accepted_revision": "R2",
+      "freeze": true
     },
     {
       "case": 78,
       "paper": "SMORE",
-      "slides": 6,
-      "native_shapes": 297,
-      "connectors": 82,
-      "source_picture_objects": 1,
+      "slides": 12,
+      "native_shapes": 617,
+      "connectors": 201,
+      "source_picture_objects": 5,
       "min_font_pt": 12,
-      "pptx_sha256": "8095c1a3210837aee616b257407b197f6bafeba5b801156dfc1444eb87af082b",
-      "pdf_sha256": "d6deb5db1b044002ee174c77f10f575afa05c34fbe0597f3898c51874e9eed34",
+      "pptx_sha256": "b505eb705505e8066321d775684f34a71d9537ab252e7dd889316bacf27eea36",
+      "pdf_sha256": "1770b280e1f15d867fbf5f138de455ad05446eb240e04d504fd886ed906128c1",
       "focus": "Natural-language logical query and grounded KG; bidirectional sampling; 12 query topologies; CPU/GPU pipeline; original Fig.3 taxonomy.",
-      "revision": "R1",
+      "revision": "R2",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "not_started_sequential_queue",
-      "freeze": false
+      "user_review": "R2_pending",
+      "freeze": false,
+      "package_sha256": "9f7e0fa026a6eb88acebffa33c24734c3b9af7ed6683f66abc20a8a6163151ab",
+      "coverage": "Figures 1–5, Equation 2, Table 1 and Sections 3.1–4.3; 12-slide source-to-slide matrix"
     },
     {
       "case": 79,
@@ -67,7 +71,7 @@
       "focus": "SOP role hierarchy; structured message pool and role subscriptions; executable feedback; original Figs.1–3 reference.",
       "revision": "R1",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "not_started_sequential_queue",
+      "user_review": "queued_after_case78_approval",
       "freeze": false
     },
     {
@@ -83,7 +87,7 @@
       "focus": "Method pipeline; Physics-Attention slice/aggregate/token-attention/deslice; original learned slice and mesh/token visualizations; residual layer.",
       "revision": "R1",
       "r1_status": "rejected_detail_simplification",
-      "user_review": "not_started_sequential_queue",
+      "user_review": "queued_after_case78_approval",
       "freeze": false
     }
   ],
@@ -116,7 +120,6 @@
   },
   "user_feedback": {
     "date": "2026-12-01",
-    "quote": "77-80例都简化了太多细节，请进行调整。顺序推进。",
-    "scope": "All four R1 candidates require detailed restoration. Work sequentially, Case77 first; cases78–80 R1 unchanged until Case77 review."
+    "decision": "Case77 R2 approved; proceed sequentially with case78 detailed restoration. R1 cases78–80 were rejected for over-simplification."
   }
 }

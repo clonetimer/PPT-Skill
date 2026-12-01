@@ -1,0 +1,62 @@
+[
+  {
+    "slide": 1,
+    "source": "Figure 1(A–C)",
+    "details": "Natural-language query, query operator plan and grounded KG."
+  },
+  {
+    "slide": 2,
+    "source": "Figure 2(A–B), §3.1",
+    "details": "Reverse query instantiation from answer root to anchor leaves."
+  },
+  {
+    "slide": 3,
+    "source": "Figure 2(C–E), §3.2",
+    "details": "Forward cache, backward verification, node cut and rejection."
+  },
+  {
+    "slide": 4,
+    "source": "Figure 3",
+    "details": "1p,2p,3p,2i,3i,ip,pi."
+  },
+  {
+    "slide": 5,
+    "source": "Figure 3",
+    "details": "Two 2u variants, 2in,3in,inp,pni,pin."
+  },
+  {
+    "slide": 6,
+    "source": "Equation 2, §3.2",
+    "details": "Minimax node-cut objective and dynamic-programming states."
+  },
+  {
+    "slide": 7,
+    "source": "Figure 4, §4.1",
+    "details": "Shared CPU embeddings and per-GPU dense parameters."
+  },
+  {
+    "slide": 8,
+    "source": "Figure 5, §4.2",
+    "details": "Four concurrent meta-threads and overlapped batch pipeline."
+  },
+  {
+    "slide": 9,
+    "source": "§4.2–4.3",
+    "details": "Shared negatives, masks, sparse/dense updates and distance kernels."
+  },
+  {
+    "slide": 10,
+    "source": "Table 1",
+    "details": "GQE/Q2B/BetaE model-specific embeddings and operators."
+  },
+  {
+    "slide": 11,
+    "source": "Figures 1–2",
+    "details": "Original source panels."
+  },
+  {
+    "slide": 12,
+    "source": "Figures 3–5",
+    "details": "Original source query taxonomy and system pipelines."
+  }
+]

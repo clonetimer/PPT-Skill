@@ -1,0 +1,64 @@
+{
+  "schema_version": "ppt-skill.case78-r2.v1",
+  "date": "2026-12-01",
+  "status": "R2_RENDERED_AWAITING_USER_REVIEW",
+  "base_revision": "R1",
+  "revision": "R2",
+  "source": {
+    "paper": "SMORE: Knowledge Graph Completion and Multi-hop Reasoning in Massive Knowledge Graphs",
+    "url": "https://arxiv.org/pdf/2110.14890v2",
+    "source_pdf_sha256": "67362de98d2f476b544a9a2f31671041011536477e4ca7992822683f98174d66",
+    "figures": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3 (14 query structures)",
+      "Figure 4",
+      "Figure 5"
+    ],
+    "sections": [
+      "3.1",
+      "3.2",
+      "4.1",
+      "4.2",
+      "4.3"
+    ],
+    "table": "Table 1"
+  },
+  "repair": [
+    "Restored query logic and grounded KG semantics from Figure 1.",
+    "Expanded root-to-leaf reverse instantiation and positive answer grounding from Figure 2.",
+    "Expanded forward caching, backward verification, node cut and rejection test; preserved Ω(C²) versus Ω(C) distinction.",
+    "Restored all 14 source query structures across two slides, including two distinct 2u variants, 2in and 3in, typed anchor/intermediate/answer nodes and hatch cuts.",
+    "Expanded minimax optimal node-cut objective and DP states u(v), s(v), o(v).",
+    "Expanded shared CPU embedding and per-GPU dense parameter training, AllReduce and asynchronous θE updates.",
+    "Restored four concurrent meta-threads, batch timeline, pinned-memory CPU↔GPU transfers, shared negatives and mask, sparse/dense updates and model-specific distance kernels.",
+    "Added multi-hop model comparison and full source Figure 1–5 reference panels."
+  ],
+  "artifact": {
+    "filename": "PPT-Skill_Case78_R2_detail_restoration_review.zip",
+    "sha256": "9f7e0fa026a6eb88acebffa33c24734c3b9af7ed6683f66abc20a8a6163151ab",
+    "pptx_sha256": "b505eb705505e8066321d775684f34a71d9537ab252e7dd889316bacf27eea36",
+    "pdf_sha256": "1770b280e1f15d867fbf5f138de455ad05446eb240e04d504fd886ed906128c1",
+    "distribution": "Conversation artifact; includes R1 baseline, editable R2, actual PDF/PNG, source figure crops, R1/R2 comparison, source coverage and builder."
+  },
+  "technical": {
+    "slides": 12,
+    "native_shapes": 617,
+    "connectors": 201,
+    "source_picture_objects": 5,
+    "min_explicit_font_pt": 12,
+    "out_of_bounds": 0,
+    "rendered_pages": 12,
+    "render_host": "LibreOffice PPTX→PDF→PNG 120dpi",
+    "source_query_patterns": 14,
+    "editable_query_patterns": 14
+  },
+  "limits": [
+    "User approval pending.",
+    "Some source figure panels are source-native raster references; core mechanisms and all 14 query patterns are editable.",
+    "Query topology glyphs are editable source-guided reconstructions; exact original Figure 3 remains included for visual comparison.",
+    "Office 2016 actual-host, independent scientific review and final print/projection-size review remain pending.",
+    "Cases79 and80 R1 remain untouched and queued sequentially after case78 approval.",
+    "No main merge."
+  ]
+}
