@@ -1,0 +1,32 @@
+[
+  {
+    "slide": 1,
+    "source_figure": "Figure 1",
+    "scope": "Seven human SOP stages mapped to the five MetaGPT roles and structured artifacts."
+  },
+  {
+    "slide": 2,
+    "source_figure": "Figure 1",
+    "scope": "Five role contracts: goals, inputs and structured outputs."
+  },
+  {
+    "slide": 3,
+    "source_figure": "Figure 2 left",
+    "scope": "Shared message pool, structured message fields, role-specific publish/subscribe and tool access."
+  },
+  {
+    "slide": 4,
+    "source_figure": "Figure 2 right",
+    "scope": "Engineer profile, execution feedback, memory retrieval, PRD/design/code comparison, debugging and maximum-three-retry bound."
+  },
+  {
+    "slide": 5,
+    "source_figure": "Figure 3",
+    "scope": "End-to-end SOP pipeline with PRD, system design, task package, implementation, QA evidence and human acceptance."
+  },
+  {
+    "slide": 6,
+    "source_figure": "Figure 3",
+    "scope": "Artifact dependency graph and role-specific input/output subscriptions."
+  }
+]
