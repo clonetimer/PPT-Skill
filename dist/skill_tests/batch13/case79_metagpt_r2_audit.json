@@ -1,0 +1,104 @@
+{
+  "schema_version": "ppt-skill.case79-r2-audit.v1",
+  "date": "2026-12-01",
+  "case": 79,
+  "paper": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+  "source_pdf_sha256": "17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac",
+  "source_figure_sha256": {
+    "Figure1_source_png": "fafc944458fffa4150a60d686254cdf9117be6fed52d7ae8b41289cd63d66133",
+    "Figure2_source_jpg": "f89f40ffec4c62dea5e6411f96e7d264c1af9341004e920abcfb1fa56fcc0334",
+    "Figure3_source_jpg": "9ffdf003205ce4e2e7846a1862dfc8ab59e8ec6f5296fd9ef3eae72c68f07c1c"
+  },
+  "revision": "R2",
+  "status": "R2_RENDERED_INTERNAL_QA_PENDING_USER_REVIEW",
+  "slides": 10,
+  "rendered_pages": 10,
+  "native_shapes": 483,
+  "connectors": 97,
+  "picture_objects": 0,
+  "text_runs": 384,
+  "minimum_explicit_font_pt": 7.8,
+  "maximum_explicit_font_pt": 21,
+  "out_of_bounds": [],
+  "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi",
+  "pptx_sha256": "28f0edf37f2f974be0fa1ead11960ea656194f41c104994eb64bea005724bd06",
+  "pdf_sha256": "109fd36d474ae90a6ed51841f460be0fc8cb071048ea8e1cc7e18eb32c8dbc08",
+  "limits": [
+    "Source-guided editable reconstruction, not pixel-perfect duplication.",
+    "Independent scientific/domain review and Office 2016 native-host round-trip remain pending.",
+    "User visual approval remains pending.",
+    "2048 board redraws the source figure snapshot; it is not a newly executed game or benchmark output."
+  ],
+  "per_slide": [
+    {
+      "slide": 1,
+      "shapes": 81,
+      "connectors": 19,
+      "pictures": 0,
+      "text_runs": 59
+    },
+    {
+      "slide": 2,
+      "shapes": 53,
+      "connectors": 11,
+      "pictures": 0,
+      "text_runs": 36
+    },
+    {
+      "slide": 3,
+      "shapes": 51,
+      "connectors": 9,
+      "pictures": 0,
+      "text_runs": 36
+    },
+    {
+      "slide": 4,
+      "shapes": 32,
+      "connectors": 1,
+      "pictures": 0,
+      "text_runs": 29
+    },
+    {
+      "slide": 5,
+      "shapes": 58,
+      "connectors": 13,
+      "pictures": 0,
+      "text_runs": 37
+    },
+    {
+      "slide": 6,
+      "shapes": 36,
+      "connectors": 6,
+      "pictures": 0,
+      "text_runs": 41
+    },
+    {
+      "slide": 7,
+      "shapes": 47,
+      "connectors": 10,
+      "pictures": 0,
+      "text_runs": 38
+    },
+    {
+      "slide": 8,
+      "shapes": 56,
+      "connectors": 3,
+      "pictures": 0,
+      "text_runs": 63
+    },
+    {
+      "slide": 9,
+      "shapes": 43,
+      "connectors": 18,
+      "pictures": 0,
+      "text_runs": 23
+    },
+    {
+      "slide": 10,
+      "shapes": 26,
+      "connectors": 7,
+      "pictures": 0,
+      "text_runs": 22
+    }
+  ]
+}
