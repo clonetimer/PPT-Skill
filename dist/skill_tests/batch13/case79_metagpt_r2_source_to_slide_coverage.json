@@ -1,0 +1,72 @@
+[
+  {
+    "slide": 1,
+    "source": "Figure 1",
+    "scope": "Three-part original composition: human SOP, five MetaGPT roles with artifacts and five programming phases, and human requirement / acceptance interaction.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 2,
+    "source": "Figure 1 + §3.1",
+    "scope": "Seven human SOP activities distinct from five MetaGPT phases; role-to-artifact handoff detail.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 3,
+    "source": "Figure 2(A)",
+    "scope": "Shared pool, msgA–msgD, Architect, Project Manager, Product Manager, QA Engineer, Engineer, publish/subscribe and tool strip.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 4,
+    "source": "Figure 2(A) + §3.2",
+    "scope": "Structured message fields, global availability, role-profile subscription and prerequisite activation; cross-figure examples explicitly identified.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 5,
+    "source": "Figure 2(B)",
+    "scope": "Engineer profile, Memory bar, history messages, code generation, executable feedback, unit tests, pass/fail and debug loop.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 6,
+    "source": "Figure 2(B) + §3.3",
+    "scope": "Code artifact, execution evidence, history context, correction cycle and text-grounded maximum-three-retry condition.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 7,
+    "source": "Figure 3",
+    "scope": "Concrete 2048 game instance: human input, Architect design, file list, PM PRD, Project Manager tasks and QA review.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 8,
+    "source": "Figure 3 + Appendix Table 8",
+    "scope": "Detailed PRD, competitive analysis, design context, task package, code, QA and exact source gameplay snapshot.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 9,
+    "source": "Figure 3 · Program call flow",
+    "scope": "Exact Main/Game/GUI/Database sequence, game loop and game-over alternate path.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  },
+  {
+    "slide": 10,
+    "source": "Figure 3 · Module contracts",
+    "scope": "Exact Game/GUI/Database class attributes and methods, relationships and seven-file inventory.",
+    "editability": "native PowerPoint shapes/text/connectors",
+    "review_status": "internal_r2_candidate"
+  }
+]
