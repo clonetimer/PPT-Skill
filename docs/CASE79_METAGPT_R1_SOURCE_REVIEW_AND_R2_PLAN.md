@@ -105,9 +105,9 @@ The targeted R2 restoration has been built as a separate immutable artifact. R1 
 - Editable deck: `Case79_MetaGPT_R2_editable.pptx`
 - Rendered PDF: `Case79_MetaGPT_R2_editable.pdf`
 - Review package: `PPT-Skill_Case79_MetaGPT_R2_review.zip`
-- PPTX SHA-256: `15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60`
-- PDF SHA-256: `1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3`
-- Package SHA-256: `e2a7951df339e3436e1c2b908a921b0470a39f4afe4ae8acc3fe04c7b0d46da7`
+- PPTX SHA-256: `28f0edf37f2f974be0fa1ead11960ea656194f41c104994eb64bea005724bd06`
+- PDF SHA-256: `109fd36d474ae90a6ed51841f460be0fc8cb071048ea8e1cc7e18eb32c8dbc08`
+- Package SHA-256: `8104be000065f88da6fd9558953db98c1ff3f15ac1b6d73f0dff0b29add9837b`
 - Source PDF SHA-256 verified against frozen intake: `17582e47647fac8eaa3681feade41c8408310c4133acc5c6823565fbe880e1ac`
 
 ### R2 coverage
