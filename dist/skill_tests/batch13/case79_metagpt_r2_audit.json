@@ -28,5 +28,77 @@
     "Independent scientific/domain review and Office 2016 native-host round-trip remain pending.",
     "User visual approval remains pending.",
     "2048 board redraws the source figure snapshot; it is not a newly executed game or benchmark output."
+  ],
+  "per_slide": [
+    {
+      "slide": 1,
+      "shapes": 81,
+      "connectors": 19,
+      "pictures": 0,
+      "text_runs": 59
+    },
+    {
+      "slide": 2,
+      "shapes": 53,
+      "connectors": 11,
+      "pictures": 0,
+      "text_runs": 36
+    },
+    {
+      "slide": 3,
+      "shapes": 51,
+      "connectors": 9,
+      "pictures": 0,
+      "text_runs": 36
+    },
+    {
+      "slide": 4,
+      "shapes": 32,
+      "connectors": 1,
+      "pictures": 0,
+      "text_runs": 29
+    },
+    {
+      "slide": 5,
+      "shapes": 58,
+      "connectors": 13,
+      "pictures": 0,
+      "text_runs": 37
+    },
+    {
+      "slide": 6,
+      "shapes": 36,
+      "connectors": 6,
+      "pictures": 0,
+      "text_runs": 41
+    },
+    {
+      "slide": 7,
+      "shapes": 47,
+      "connectors": 10,
+      "pictures": 0,
+      "text_runs": 38
+    },
+    {
+      "slide": 8,
+      "shapes": 56,
+      "connectors": 3,
+      "pictures": 0,
+      "text_runs": 63
+    },
+    {
+      "slide": 9,
+      "shapes": 43,
+      "connectors": 18,
+      "pictures": 0,
+      "text_runs": 23
+    },
+    {
+      "slide": 10,
+      "shapes": 26,
+      "connectors": 7,
+      "pictures": 0,
+      "text_runs": 22
+    }
   ]
 }
