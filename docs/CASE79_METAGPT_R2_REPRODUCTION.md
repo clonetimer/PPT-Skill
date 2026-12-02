@@ -18,9 +18,9 @@ Status: **R2 rendered; internal technical audit complete; user visual approval p
 - Rendered PDF: `Case79_MetaGPT_R2_editable.pdf`
 - Review package: `PPT-Skill_Case79_MetaGPT_R2_review.zip`
 - 10 editable slides, 16:9 canvas (13.333 × 7.5 in).
-- PPTX SHA-256: `15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60`.
-- PDF SHA-256: `1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3`.
-- ZIP SHA-256: `e2a7951df339e3436e1c2b908a921b0470a39f4afe4ae8acc3fe04c7b0d46da7`.
+- PPTX SHA-256: `28f0edf37f2f974be0fa1ead11960ea656194f41c104994eb64bea005724bd06`.
+- PDF SHA-256: `109fd36d474ae90a6ed51841f460be0fc8cb071048ea8e1cc7e18eb32c8dbc08`.
+- ZIP SHA-256: `8104be000065f88da6fd9558953db98c1ff3f15ac1b6d73f0dff0b29add9837b`.
 
 The binary PPTX/PDF/ZIP and rendered PNGs are conversation deliverables. GitHub stores source coverage, audit metadata, review notes and checksums; the full source PDF is not redistributed.
 
