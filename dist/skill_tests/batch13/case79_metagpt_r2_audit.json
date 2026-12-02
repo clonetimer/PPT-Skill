@@ -21,8 +21,8 @@
   "maximum_explicit_font_pt": 21,
   "out_of_bounds": [],
   "render_host": "LibreOffice PPTX→PDF→PNG at 120dpi",
-  "pptx_sha256": "15dcfd0698af9a92aa763810556457377cd5c97193cd307dad87245680855d60",
-  "pdf_sha256": "1d6edfb428fb08e0129cea4ea36991ce31fbc914fec35dfa69c611930f35c6b3",
+  "pptx_sha256": "28f0edf37f2f974be0fa1ead11960ea656194f41c104994eb64bea005724bd06",
+  "pdf_sha256": "109fd36d474ae90a6ed51841f460be0fc8cb071048ea8e1cc7e18eb32c8dbc08",
   "limits": [
     "Source-guided editable reconstruction, not pixel-perfect duplication.",
     "Independent scientific/domain review and Office 2016 native-host round-trip remain pending.",
