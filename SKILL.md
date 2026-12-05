@@ -14,6 +14,10 @@ description: >
 
 Produce technically accurate, readable academic-defense presentations. Select visual grammar from the actual source; do not impose a universal card template.
 
+## Integrated author-PDF / V8 development route
+
+The author-vector PDF recovery, source paint/text fidelity and optional V8 image-first workflows from PRs #10, #17 and #20 are retained in [the detailed workflow](docs/INTEGRATED_PDF_V8_WORKFLOW.md). Use the existing composition-first, source-grounding, native editability and actual-render review gates below regardless of route. Image-first is optional for composition-sensitive slides; exact source topology, text, and quantitative plots remain source/spec-first. Distinguish technical checks, scientific review, and native PowerPoint host acceptance. Development integration is not stable release approval.
+
 ## Principles
 1. Scientific topology, terminology, equations and evidence boundaries take priority.
 2. Prefer editable vector graphics and native PowerPoint text/shapes. When source-matched fidelity calls for a distinctive icon that native shapes would distort, use a provenance-recorded, licensed SVG asset (with a high-resolution transparent raster fallback if the PowerPoint renderer cannot embed that SVG). Keep scientific nodes, edges, labels and annotations editable.
