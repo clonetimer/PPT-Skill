@@ -102,6 +102,27 @@ class FigureSpecPptxProvenanceTests(unittest.TestCase):
         self.assertFalse(any("el_title" in name for name in names))
         self.assertFalse(any("el_graph" in name for name in names))
 
+    def test_plain_element_identity_mode_is_unique_and_keeps_legacy_geometry(self):
+        render(self.spec, self.svg_path, self.pptx_path)
+        legacy = Presentation(str(self.pptx_path)).slides[0]
+        geometry = [(s.shape_type, s.left, s.top, s.width, s.height) for s in legacy.shapes]
+        render(self.spec, self.svg_path, self.pptx_path, name_element_ids=True)
+        named = Presentation(str(self.pptx_path)).slides[0]
+        names = [s.name for s in named.shapes]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertIn("el_title", names)
+        self.assertIn("el_route", names)
+        self.assertIn("el_route__arrow", names)
+        self.assertIn("el_graph__edge-01", names)
+        self.assertIn("el_graph__node-03", names)
+        self.assertIn("el_wave__seg_2", names)
+        self.assertEqual(geometry, [(s.shape_type, s.left, s.top, s.width, s.height)
+                                    for s in named.shapes])
+        render(self.spec, self.svg_path, self.pptx_path,
+               preserve_source_ids=True, name_element_ids=True)
+        names = [s.name for s in Presentation(str(self.pptx_path)).slides[0].shapes]
+        self.assertIn("slide_title__el_title__text", names)
+
     def test_duplicate_source_element_ids_are_rejected(self):
         render(self.spec, self.svg_path, self.pptx_path, preserve_source_ids=True)
         duplicated = json.loads(self.spec_path.read_text(encoding="utf-8"))

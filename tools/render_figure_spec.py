@@ -71,8 +71,9 @@ def addline(sl,e,part="line",preserve_source_ids=False):
  if e.get("arrow"):
   ang=math.degrees(math.atan2(e["y2"]-e["y1"],e["x2"]-e["x1"]));z=e.get("arrow_size",.105)
   q=sl.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,Inches(e["x2"]-z/2),Inches(e["y2"]-z/2),Inches(z),Inches(z));tag_shape(q,e,"arrowhead",preserve_source_ids);q.rotation=ang+90;q.fill.solid();q.fill.fore_color.rgb=c;q.line.color.rgb=c;nofx(q)
-def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=True):
- # Explicit element IDs are the R2 default; source-provenance mode takes precedence.
+def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=False):
+ # Preserve legacy names by default. R2 and scientific composer opt in;
+ # source-provenance mode takes precedence over plain element identities.
  w=spec["canvas"]["width_in"]*DPI;h=spec["canvas"]["height_in"]*DPI;df=spec.get("style",{}).get("font","Times New Roman")
  out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}">','<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#43525B"/></marker></defs>',f'<rect width="{w:.0f}" height="{h:.0f}" fill="#FFFFFF"/>']
  prs=Presentation();prs.slide_width=Inches(spec["canvas"]["width_in"]);prs.slide_height=Inches(spec["canvas"]["height_in"]);sl=prs.slides.add_slide(prs.slide_layouts[6]);sl.background.fill.solid();sl.background.fill.fore_color.rgb=rgb("#FFFFFF")
@@ -170,5 +171,5 @@ def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=True):
  out.append("</svg>");Path(svg).parent.mkdir(parents=True,exist_ok=True);Path(svg).write_text("\n".join(out),encoding="utf-8")
  Path(pptx).parent.mkdir(parents=True,exist_ok=True);prs.save(pptx);clean_theme(Path(pptx))
 def main():
- a=argparse.ArgumentParser();a.add_argument("spec",type=Path);a.add_argument("--svg",type=Path,required=True);a.add_argument("--pptx",type=Path,required=True);a.add_argument("--preserve-source-ids",action="store_true");x=a.parse_args();render(json.loads(x.spec.read_text(encoding="utf-8")),x.svg,x.pptx,preserve_source_ids=x.preserve_source_ids)
+ a=argparse.ArgumentParser();a.add_argument("spec",type=Path);a.add_argument("--svg",type=Path,required=True);a.add_argument("--pptx",type=Path,required=True);names=a.add_mutually_exclusive_group();names.add_argument("--preserve-source-ids",action="store_true");names.add_argument("--name-element-ids",action="store_true");x=a.parse_args();render(json.loads(x.spec.read_text(encoding="utf-8")),x.svg,x.pptx,preserve_source_ids=x.preserve_source_ids,name_element_ids=x.name_element_ids)
 if __name__=="__main__":main()

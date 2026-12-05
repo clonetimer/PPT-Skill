@@ -275,7 +275,7 @@ class FigureReproductionR2Tests(unittest.TestCase):
         }
         svg = self.root / "stable_ids.svg"
         pptx = self.root / "stable_ids.pptx"
-        render(spec, svg, pptx)
+        render(spec, svg, pptx, name_element_ids=True)
         mapping = {
             "visual_units": {"root": {"element_ids": ["panel"]}},
             "source_marks": {"title": {"element_ids": ["title"]}},
@@ -284,6 +284,10 @@ class FigureReproductionR2Tests(unittest.TestCase):
         report = validate_rendered_mapping(pptx, mapping)
         self.assertTrue(report["passed"])
         self.assertGreaterEqual(report["actual_named_shape_count"], 4)
+        # Legacy output without the opt-in cannot satisfy the R2 identity gate.
+        render(spec, svg, pptx)
+        with self.assertRaisesRegex(ReproductionError, "missing stable FigureSpec element identities"):
+            validate_rendered_mapping(pptx, mapping)
 
 if __name__ == "__main__":
     unittest.main()
