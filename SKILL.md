@@ -2,6 +2,7 @@
 name: academic-defense-ppt
 metadata:
   version: 7.6.0-dev
+  scientific_figure_version: 7.7.0-dev
 description: >
   Plan and build source-grounded academic defense slides and editable research figures.
   Use for 科研答辩PPT、论文图重绘、科研绘图、学术汇报, academic defense slides,
@@ -13,6 +14,22 @@ description: >
 # Academic Defense PPT Skill
 
 Produce technically accurate, readable academic-defense presentations. Select visual grammar from the actual source; do not impose a universal card template.
+
+## Integrated author-PDF / V8 development route
+
+The author-vector PDF recovery, source paint/text fidelity and optional V8 image-first workflows from PRs #10, #17 and #20 are retained in [the detailed workflow](docs/INTEGRATED_PDF_V8_WORKFLOW.md). Use the existing composition-first, source-grounding, native editability and actual-render review gates below regardless of route. Image-first is optional for composition-sensitive slides; exact source topology, text, and quantitative plots remain source/spec-first. Distinguish technical checks, scientific review, and native PowerPoint host acceptance. Development integration is not stable release approval.
+
+## Integrated scientific figure and single-page workflow (7.7.0-dev)
+
+The scientific-object compiler, one-page region composer, source-grounded reproduction R2 and mandatory academic delivery gate from PR #22 are preserved in [the full development workflow](docs/INTEGRATED_SCIENTIFIC_V77_WORKFLOW.md). See also [Scientific Figure Planning](docs/SCIENTIFIC_FIGURE_PLANNING.md), [Single-page Academic](docs/SINGLE_PAGE_ACADEMIC.md) and [Academic Figure Delivery](docs/ACADEMIC_FIGURE_DELIVERY.md). Select source-specific scientific visual primitives and layout; use the mandatory R01–R08 delivery checks and the main composition-first gates together. An unresolved historical example must stay labeled as rejected, draft or pending, not as an approved benchmark. No route may bypass source provenance, scientific topology or actual delivered-render review.
+
+## Native object identity modes
+
+For historical-compatible rendering, the default renderer keeps PowerPoint's legacy object names. For R2 source-to-slide mapping, use `python tools/render_figure_spec.py spec.json --svg out.svg --pptx out.pptx --name-element-ids` (Python: `render(..., name_element_ids=True)`). The semantic scientific-figure and single-page builders opt in automatically. For AST provenance audits, use `--preserve-source-ids` instead; it preserves semantic, source-element and component identities. The modes change names, not drawing geometry. Do not run an R2 mapping audit on a legacy unnamed export.
+
+## Historical scientific illustration archive (Cases 01–79)
+
+Start from [the numbered historical case index](examples/INDEX.md) and [artifact manifest](examples/manifest.json) to study source-specific composition, visual grammar and revision lessons. The archive has 71 native-object PPTX candidates, six SVGs, one A/B comparison-only deck and one missing-original review record. Do not treat historical candidates as approved training references without checking the recorded status. Case 79 remains not approved. Verify original bytes with `python tools/verify_historical_cases.py`; do not regenerate or overwrite historical assets.
 
 ## Principles
 1. Scientific topology, terminology, equations and evidence boundaries take priority.
