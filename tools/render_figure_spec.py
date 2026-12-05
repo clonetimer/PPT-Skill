@@ -47,6 +47,7 @@ def tag_shape(shape,e,part,enabled=False):
   elif part.startswith("stack-layer-"):suffix=f"__layer_{int(part.split('-')[-1])}"
   elif part.startswith("grid-column-"):suffix=f"__v{int(part.split('-')[-1])}"
   elif part.startswith("grid-row-"):suffix=f"__h{int(part.split('-')[-1])}"
+  elif part in ("sensor-stem","sensor-foot") or part.startswith(("edge-","node-")):suffix="__"+part
   shape.name=str(e["id"])+suffix
   return shape
  role=e.get("semantic_id") or e.get("semantic_role") or "element"
@@ -70,8 +71,8 @@ def addline(sl,e,part="line",preserve_source_ids=False):
  if e.get("arrow"):
   ang=math.degrees(math.atan2(e["y2"]-e["y1"],e["x2"]-e["x1"]));z=e.get("arrow_size",.105)
   q=sl.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,Inches(e["x2"]-z/2),Inches(e["y2"]-z/2),Inches(z),Inches(z));tag_shape(q,e,"arrowhead",preserve_source_ids);q.rotation=ang+90;q.fill.solid();q.fill.fore_color.rgb=c;q.line.color.rgb=c;nofx(q)
-def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=False):
- name_element_ids=name_element_ids or bool(spec.get('regions'))
+def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=True):
+ # Explicit element IDs are the R2 default; source-provenance mode takes precedence.
  w=spec["canvas"]["width_in"]*DPI;h=spec["canvas"]["height_in"]*DPI;df=spec.get("style",{}).get("font","Times New Roman")
  out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}">','<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#43525B"/></marker></defs>',f'<rect width="{w:.0f}" height="{h:.0f}" fill="#FFFFFF"/>']
  prs=Presentation();prs.slide_width=Inches(spec["canvas"]["width_in"]);prs.slide_height=Inches(spec["canvas"]["height_in"]);sl=prs.slides.add_slide(prs.slide_layouts[6]);sl.background.fill.solid();sl.background.fill.fore_color.rgb=rgb("#FFFFFF")

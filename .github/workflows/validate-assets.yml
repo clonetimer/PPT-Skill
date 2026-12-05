@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify historical archive manifest, hashes and OOXML structure
+        run: python tools/verify_historical_cases.py
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check python-pptx jsonschema Pillow numpy pypdf fonttools
       - name: Install experimental PDF figure recovery dependencies
@@ -488,6 +490,19 @@ jobs:
           path: dist/ast_generalization/**
           if-no-files-found: warn
 
+      - name: Upload semantic figure examples
+        uses: actions/upload-artifact@v4
+        with:
+          name: scientific-figure-semantic-examples
+          path: dist/semantic_demo/
+          if-no-files-found: error
+      - name: Upload single-page academic example
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-page-academic-example
+          path: dist/single_page/ci/
+          if-no-files-found: error
+
   windows-script-parser:
     name: Check Office 2016 PowerShell syntax (no Office runtime)
     runs-on: windows-latest
@@ -528,15 +543,30 @@ jobs:
           if ($report.status -ne 'PREFLIGHT_PASS' -or $report.power_point_started -ne $false -or $report.input_count -ne 2) { throw 'Preflight success report is invalid.' }
           $badManifest = Join-Path $root 'bad-hashes.csv'
           @([pscustomobject]@{filename='deck-a.pptx';sha256=('0' * 64)},[pscustomobject]@{filename='deck-b.pptx';sha256=('0' * 64)}) | Export-Csv -NoTypeInformation -Encoding UTF8 -LiteralPath $badManifest
-          & $script -InputDirectory $input -OutputDirectory (Join-Path $root 'out-bad-hash') -ExpectedFileCount 2 -ExpectedBaseNames $names -ExpectedSha256Manifest $badManifest -ValidateOnly
-          if ($LASTEXITCODE -eq 0) { throw 'Bad SHA-256 manifest unexpectedly passed.' }
-          & $script -InputDirectory $input -OutputDirectory (Join-Path $root 'out-wrong-count') -ExpectedFileCount 3 -ExpectedBaseNames $names -ExpectedSha256Manifest $manifest -ValidateOnly
-          if ($LASTEXITCODE -eq 0) { throw 'Wrong input count unexpectedly passed.' }
+          function Assert-PreflightRejected {
+            param([string]$Destination,[int]$Count,[string]$Hashes,[string]$ExpectedMessage)
+            $caught = $null
+            try {
+              & $script -InputDirectory $input -OutputDirectory $Destination -ExpectedFileCount $Count -ExpectedBaseNames $names -ExpectedSha256Manifest $Hashes -ValidateOnly
+            } catch {
+              $caught = $_.Exception.Message
+            }
+            if (!$caught -or $caught -notlike "*$ExpectedMessage*") {
+              throw "Expected preflight rejection '$ExpectedMessage'; actual: '$caught'"
+            }
+            if (Test-Path -LiteralPath (Join-Path $Destination 'office2016_preflight_report.json')) {
+              throw "Rejected batch produced a success report: $Destination"
+            }
+            Write-Host "Expected rejection: $caught"
+          }
+          Assert-PreflightRejected (Join-Path $root 'out-bad-hash') 2 $badManifest 'PPTX SHA-256 mismatch'
+          Assert-PreflightRejected (Join-Path $root 'out-wrong-count') 3 $manifest 'Incomplete or contaminated batch'
           $outCollision = Join-Path $root 'out-collision'
           New-Item -ItemType Directory -Force -Path $outCollision | Out-Null
-          Set-Content -LiteralPath (Join-Path $outCollision 'deck-b_office_roundtrip.png') -Value 'prior-evidence'
-          & $script -InputDirectory $input -OutputDirectory $outCollision -ExpectedFileCount 2 -ExpectedBaseNames $names -ExpectedSha256Manifest $manifest -ValidateOnly
-          if ($LASTEXITCODE -eq 0) { throw 'Existing output collision unexpectedly passed.' }
+          $priorEvidence = Join-Path $outCollision 'deck-b_office_roundtrip.png'
+          Set-Content -LiteralPath $priorEvidence -Value 'prior-evidence'
+          Assert-PreflightRejected $outCollision 2 $manifest 'prior evidence already exists'
+          if ((Get-Content -Raw -LiteralPath $priorEvidence).Trim() -ne 'prior-evidence') { throw 'Prior evidence was modified.' }
           Write-Host 'R1 Office batch preflight PASS: valid batch accepted; bad hash, wrong count and output collision rejected; PowerPoint was never launched.'
 
 
@@ -563,16 +593,4 @@ jobs:
         with:
           name: ppt-skill-paddleocr-real-inference-smoke
           path: dist/vision_backend_smoke.json
-          if-no-files-found: error
-      - name: Upload semantic figure examples
-        uses: actions/upload-artifact@v4
-        with:
-          name: scientific-figure-semantic-examples
-          path: dist/semantic_demo/
-          if-no-files-found: error
-      - name: Upload single-page academic example
-        uses: actions/upload-artifact@v4
-        with:
-          name: single-page-academic-example
-          path: dist/single_page/ci/
           if-no-files-found: error

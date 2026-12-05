@@ -1,5 +1,9 @@
 # Academic Defense PPT Skill
 
+## Historical scientific illustrations — Cases 01–79
+
+[Browse all 79 numbered cases](examples/INDEX.md) · [artifact manifest and SHA-256](examples/manifest.json) · [recovery and integration report](docs/HISTORICAL_CASE_RECOVERY_20261205.md). The uploaded archive is preserved under `examples/case_001/`–`examples/case_079/`. Verify it with `python tools/verify_historical_cases.py`. These are development examples, not a 79-case acceptance claim. Case 01 lacks its original, Case 27 has only a comparison deck, and Case 79 is not approved.
+
 ## V8 — Image-first two-stage slide generation
 
 For visually complex defense slides, generate and review a single Image2 target image first, then reconstruct it as editable native PowerPoint objects. The per-slide workflow contract, prompt builder, PPTX audit, image comparison, and acceptance validator are documented in [the V8 Image-first workflow](docs/IMAGE_FIRST_WORKFLOW_V8.md).
