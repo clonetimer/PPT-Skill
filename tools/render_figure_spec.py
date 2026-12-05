@@ -38,7 +38,17 @@ def clean_theme(p):
  t.replace(p)
 def pts(e):return [(e["x"]+x*e["w"],e["y"]+y*e["h"]) for x,y in e["nodes"]]
 def tag_shape(shape,e,part,enabled=False):
- if not enabled:return shape
+ if not enabled:
+  if not e.get("_name_element_ids") or not e.get("id"):return shape
+  suffix=""
+  if part=="arrowhead":suffix="__arrow"
+  elif part.startswith("segment-"):
+   i=int(part.split("-")[-1]);suffix="" if i==1 else f"__seg_{i}"
+  elif part.startswith("stack-layer-"):suffix=f"__layer_{int(part.split('-')[-1])}"
+  elif part.startswith("grid-column-"):suffix=f"__v{int(part.split('-')[-1])}"
+  elif part.startswith("grid-row-"):suffix=f"__h{int(part.split('-')[-1])}"
+  shape.name=str(e["id"])+suffix
+  return shape
  role=e.get("semantic_id") or e.get("semantic_role") or "element"
  element_id=e.get("id") or "generated"
  shape.name=f"{role}__{element_id}__{part}"
@@ -60,11 +70,13 @@ def addline(sl,e,part="line",preserve_source_ids=False):
  if e.get("arrow"):
   ang=math.degrees(math.atan2(e["y2"]-e["y1"],e["x2"]-e["x1"]));z=e.get("arrow_size",.105)
   q=sl.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,Inches(e["x2"]-z/2),Inches(e["y2"]-z/2),Inches(z),Inches(z));tag_shape(q,e,"arrowhead",preserve_source_ids);q.rotation=ang+90;q.fill.solid();q.fill.fore_color.rgb=c;q.line.color.rgb=c;nofx(q)
-def render(spec,svg,pptx,preserve_source_ids=False):
+def render(spec,svg,pptx,preserve_source_ids=False,name_element_ids=False):
+ name_element_ids=name_element_ids or bool(spec.get('regions'))
  w=spec["canvas"]["width_in"]*DPI;h=spec["canvas"]["height_in"]*DPI;df=spec.get("style",{}).get("font","Times New Roman")
  out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}">','<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#43525B"/></marker></defs>',f'<rect width="{w:.0f}" height="{h:.0f}" fill="#FFFFFF"/>']
  prs=Presentation();prs.slide_width=Inches(spec["canvas"]["width_in"]);prs.slide_height=Inches(spec["canvas"]["height_in"]);sl=prs.slides.add_slide(prs.slide_layouts[6]);sl.background.fill.solid();sl.background.fill.fore_color.rgb=rgb("#FFFFFF")
- for e in spec["elements"]:
+ for original in spec["elements"]:
+  e=dict(original,_name_element_ids=True) if name_element_ids else original
   t=e["type"]
   if t=="image":
    image_path=Path(e["path"])
@@ -100,7 +112,7 @@ def render(spec,svg,pptx,preserve_source_ids=False):
    addline(sl,e,preserve_source_ids=preserve_source_ids)
   elif t=="polyline":
    out.append('<polyline points="'+" ".join(f'{x*DPI},{y*DPI}' for x,y in e["points"])+f'" fill="none" stroke="{e["color"]}" stroke-width="{e.get("sw",1.2)*DPI/72}" stroke-linecap="round" stroke-linejoin="round"/>')
-   for i,(a,b) in enumerate(zip(e["points"][:-1],e["points"][1:]),1):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"x1":a[0],"y1":a[1],"x2":b[0],"y2":b[1],"color":e["color"],"sw":e.get("sw",1.2)},f"segment-{i:02d}",preserve_source_ids)
+   for i,(a,b) in enumerate(zip(e["points"][:-1],e["points"][1:]),1):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"_name_element_ids":e.get("_name_element_ids"),"x1":a[0],"y1":a[1],"x2":b[0],"y2":b[1],"color":e["color"],"sw":e.get("sw",1.2)},f"segment-{i:02d}",preserve_source_ids)
   elif t=="polygon":
    ps=e["points"]
    out.append('<polygon points="'+" ".join(f'{x*DPI},{y*DPI}' for x,y in ps)+f'" fill="{e.get("fill","#FFFFFF")}" stroke="{e.get("stroke","#43525B")}" stroke-width="{e.get("sw",1)*DPI/72}"/>')
@@ -126,8 +138,8 @@ def render(spec,svg,pptx,preserve_source_ids=False):
     for layer in range(int(e.get("layers",5))-1,0,-1):
      b=sl.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x+off*layer),Inches(y-off*layer),Inches(ww),Inches(hh));tag_shape(b,e,f"stack-layer-{layer}",preserve_source_ids);b.fill.solid();b.fill.fore_color.rgb=rgb("#FFFFFF");b.line.color.rgb=rgb(e.get("border","#98A6AF"));b.line.width=Pt(.8);nofx(b)
    bg=sl.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(ww),Inches(hh));tag_shape(bg,e,"grid-base",preserve_source_ids);bg.fill.solid();bg.fill.fore_color.rgb=rgb(e.get("fill","#FBFCFD"));bg.line.color.rgb=rgb(e.get("border","#98A6AF"));bg.line.width=Pt(.8);nofx(bg)
-   for c in range(1,cols):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"x1":x+ww*c/cols,"y1":y,"x2":x+ww*c/cols,"y2":y+hh,"color":e.get("stroke","#D7DEE3"),"sw":e.get("sw",.4)},f"grid-column-{c:02d}",preserve_source_ids)
-   for r in range(1,rows):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"x1":x,"y1":y+hh*r/rows,"x2":x+ww,"y2":y+hh*r/rows,"color":e.get("stroke","#D7DEE3"),"sw":e.get("sw",.4)},f"grid-row-{r:02d}",preserve_source_ids)
+   for c in range(1,cols):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"_name_element_ids":e.get("_name_element_ids"),"x1":x+ww*c/cols,"y1":y,"x2":x+ww*c/cols,"y2":y+hh,"color":e.get("stroke","#D7DEE3"),"sw":e.get("sw",.4)},f"grid-column-{c:02d}",preserve_source_ids)
+   for r in range(1,rows):addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"_name_element_ids":e.get("_name_element_ids"),"x1":x,"y1":y+hh*r/rows,"x2":x+ww,"y2":y+hh*r/rows,"color":e.get("stroke","#D7DEE3"),"sw":e.get("sw",.4)},f"grid-row-{r:02d}",preserve_source_ids)
   elif t=="sensor":
    x,y,z=e["x"],e["y"],e.get("scale",1);v=e.get("variant",0);c=e.get("color","#43525B")
    if v==0:
@@ -145,12 +157,12 @@ def render(spec,svg,pptx,preserve_source_ids=False):
    else:
     s=sl.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,Inches(x+z*.06),Inches(y+z*.025),Inches(z*.09),Inches(z*.24))
    tag_shape(s,e,"sensor-body",preserve_source_ids);s.fill.solid();s.fill.fore_color.rgb=rgb("#E8F0F3");s.line.color.rgb=rgb(c);nofx(s)
-   addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"x1":x+z*.10,"y1":y+z*.20,"x2":x+z*.10,"y2":y+z*.30,"color":c,"sw":1},"sensor-stem",preserve_source_ids)
+   addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"_name_element_ids":e.get("_name_element_ids"),"x1":x+z*.10,"y1":y+z*.20,"x2":x+z*.10,"y2":y+z*.30,"color":c,"sw":1},"sensor-stem",preserve_source_ids)
    b=sl.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x+z*.015),Inches(y+z*.30),Inches(z*.18),Inches(z*.045));tag_shape(b,e,"sensor-foot",preserve_source_ids);b.fill.solid();b.fill.fore_color.rgb=rgb("#FFFFFF");b.line.color.rgb=rgb(c);nofx(b)
   elif t=="graph":
    ps=pts(e)
    for i,(a,b) in enumerate(e["edges"],1):
-    x1,y1=ps[a];x2,y2=ps[b];out.append(f'<line x1="{x1*DPI}" y1="{y1*DPI}" x2="{x2*DPI}" y2="{y2*DPI}" stroke="{e["edge"]}" stroke-width="{e.get("sw",.75)*DPI/72}"/>');addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"x1":x1,"y1":y1,"x2":x2,"y2":y2,"color":e["edge"],"sw":e.get("sw",.75)},f"edge-{i:02d}",preserve_source_ids)
+    x1,y1=ps[a];x2,y2=ps[b];out.append(f'<line x1="{x1*DPI}" y1="{y1*DPI}" x2="{x2*DPI}" y2="{y2*DPI}" stroke="{e["edge"]}" stroke-width="{e.get("sw",.75)*DPI/72}"/>');addline(sl,{"id":e.get("id"),"semantic_id":e.get("semantic_id"),"semantic_role":e.get("semantic_role"),"_name_element_ids":e.get("_name_element_ids"),"x1":x1,"y1":y1,"x2":x2,"y2":y2,"color":e["edge"],"sw":e.get("sw",.75)},f"edge-{i:02d}",preserve_source_ids)
    for i,(x,y) in enumerate(ps,1):
     rr=e.get("r",.045);out.append(f'<circle cx="{x*DPI}" cy="{y*DPI}" r="{rr*DPI}" fill="{e["fill"]}" stroke="#43525B" stroke-width="1.1"/>')
     s=sl.shapes.add_shape(MSO_SHAPE.OVAL,Inches(x-rr),Inches(y-rr),Inches(2*rr),Inches(2*rr));tag_shape(s,e,f"node-{i:02d}",preserve_source_ids);s.fill.solid();s.fill.fore_color.rgb=rgb(e["fill"]);s.line.color.rgb=rgb("#43525B");s.line.width=Pt(.55);nofx(s)
